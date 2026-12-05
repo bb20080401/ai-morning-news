@@ -26,13 +26,17 @@ API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 LIGHT_MODELS = [
     os.environ.get("GEMINI_LIGHT_MODEL", "").strip(),
-    "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-4-hydrogen",
 ]
 MAIN_MODELS = [
     os.environ.get("GEMINI_MAIN_MODEL", "").strip(),
-    "gemini-2.5-flash",
-    "gemini-2.5-pro",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
 ]
 
 
@@ -114,8 +118,8 @@ def call_gemini(
                     print(f"[WARN] {model} returned {exc.code}, retrying in {wait}s...")
                     time.sleep(wait)
                     continue
-                if exc.code == 404:
-                    print(f"[INFO] Model {model} unavailable (404), trying next...")
+                if exc.code in (400, 403, 404):
+                    print(f"[INFO] Model {model} unavailable ({exc.code}), trying next...")
                     break
                 raise last_err
             except Exception as exc:
