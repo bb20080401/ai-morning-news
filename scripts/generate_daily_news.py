@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
 import os
 import re
@@ -12,6 +13,7 @@ import shutil
 import time
 import urllib.error
 import urllib.request
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -33,9 +35,9 @@ LIGHT_MODELS = [
 ]
 MAIN_MODELS = [
     os.environ.get("GEMINI_MAIN_MODEL", "").strip(),
+    "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
     "gemini-4-hydrogen",
 ]
 
@@ -113,8 +115,16 @@ def call_gemini(
             except urllib.error.HTTPError as exc:
                 err_body = exc.read().decode("utf-8", errors="replace")
                 last_err = RuntimeError(f"HTTP {exc.code} ({model}): {err_body[:300]}")
-                if exc.code in (429, 500, 503):
-                    wait = 4 * (2 ** attempt)
+                if exc.code == 429:
+                    if "limit: 0" in err_body or "PerDay" in err_body:
+                        print(f"[INFO] Model {model} quota exhausted/zero (429), trying next...")
+                        break
+                    wait = 6 * (attempt + 1)
+                    print(f"[WARN] {model} returned 429, retrying in {wait}s...")
+                    time.sleep(wait)
+                    continue
+                if exc.code in (500, 503):
+                    wait = 6 * (attempt + 1)
                     print(f"[WARN] {model} returned {exc.code}, retrying in {wait}s...")
                     time.sleep(wait)
                     continue
@@ -197,31 +207,146 @@ def select_candidates_with_gemini(
     return result[:target_count]
 
 
+def _clean_text(text: str, max_chars: int = 7000) -> str:
+    """Normalize whitespace and truncate extracted article body."""
+    cleaned = re.sub(r"[ \t\r\f\v]+", " ", text)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()[:max_chars]
+
+
+def _urllib_fallback_fetch(url: str) -> dict[str, Any]:
+    """Simple HTTP fallback when Playwright cannot fetch or yields sparse text."""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            final_url = resp.geturl() or url
+            raw_html = resp.read().decode("utf-8", errors="replace")
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", raw_html, flags=re.IGNORECASE | re.DOTALL)
+        page_title = html_lib.unescape(title_m.group(1)).strip() if title_m else ""
+        stripped = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", raw_html, flags=re.IGNORECASE | re.DOTALL)
+        stripped = re.sub(r"<[^>]+>", "\n", stripped)
+        body_text = _clean_text(html_lib.unescape(stripped))
+        return {
+            "final_url": final_url,
+            "page_title": page_title,
+            "body_text": body_text,
+            "fetch_ok": len(body_text) >= 200 and "news.google.com" not in final_url,
+        }
+    except Exception as exc:
+        print(f"[WARN] urllib fallback failed for {url}: {exc}")
+        return {"final_url": url, "page_title": "", "body_text": "", "fetch_ok": False}
+
+
+def fetch_article_content(url: str, browser: Any = None) -> dict[str, Any]:
+    """Fetch real article URL (resolving Google News redirects) and extract body text."""
+    final_url = url
+    page_title = ""
+    body_text = ""
+
+    def _run_with_browser(br: Any) -> tuple[str, str, str]:
+        ctx = br.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            locale="ja-JP",
+            extra_http_headers={"Accept-Language": "ja,en-US;q=0.9,en;q=0.8"},
+        )
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            if "news.google.com" in page.url:
+                try:
+                    page.wait_for_url(lambda u: "news.google.com" not in u, timeout=8000)
+                except Exception:
+                    pass
+            f_url = page.url or url
+            p_title = page.title() or ""
+            raw_text = page.evaluate(
+                "() => (document.querySelector('article, main')?.innerText || document.body?.innerText || '')"
+            )
+            return f_url, p_title, _clean_text(str(raw_text or ""))
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+            try:
+                ctx.close()
+            except Exception:
+                pass
+
+    try:
+        if browser is not None:
+            final_url, page_title, body_text = _run_with_browser(browser)
+        else:
+            from playwright.sync_api import sync_playwright
+
+            with sync_playwright() as p:
+                br = p.chromium.launch()
+                try:
+                    final_url, page_title, body_text = _run_with_browser(br)
+                finally:
+                    br.close()
+    except Exception as exc:
+        print(f"[WARN] Playwright fetch failed for {url}: {exc}")
+
+    if len(body_text) < 200:
+        fb = _urllib_fallback_fetch(final_url if "news.google.com" not in final_url else url)
+        if len(fb["body_text"]) > len(body_text):
+            return fb
+
+    return {
+        "final_url": final_url,
+        "page_title": page_title,
+        "body_text": body_text,
+        "fetch_ok": len(body_text) >= 200 and "news.google.com" not in final_url,
+    }
+
+
 def research_and_write_article(
     api_key: str,
     candidate: dict[str, Any],
+    fetched: dict[str, Any],
     run_date: str,
     slot_num: int,
     edition_label: str,
 ) -> dict[str, Any]:
-    """Use Gemini with Google Search Grounding to verify primary sources and write article + infographic brief."""
+    """Use Gemini free tier JSON mode on fetched article text to write article + infographic brief."""
     article_id = f"{run_date.replace('-', '')}-morning-{slot_num}"
+    final_url = fetched.get("final_url") or candidate["URL"]
+    page_title = fetched.get("page_title") or candidate["タイトル"]
+    body_text = fetched.get("body_text") or candidate["概要"]
 
     prompt = f"""あなたは日本のITエンジニアリングマネージャ・SI責任者・AI推進者向けの「AI朝ニュース」専門記者です。
-以下の候補ニュースについて、必ず Google Search を使って一次情報（公式発表・公式ブログ・論文・リリースノート・大手報道）を確認した上で、記事とインフォグラフィック設計JSONを作成してください。
+以下の取得済み記事テキストと候補メタデータのみを根拠として、記事とインフォグラフィック設計JSONを作成してください。
 
 【候補ニュース】
 - タイトル: {candidate['タイトル']}
 - 情報源: {candidate['情報源']}
 - 公開日: {candidate['公開日']}
-- URL: {candidate['URL']}
-- 概要: {candidate['概要']}
+- 取得先URL: {final_url}
+- 取得ページタイトル: {page_title}
+- RSS概要: {candidate['概要']}
+
+【取得済み記事本文（抜粋・最大7000文字）】
+{body_text}
 
 【厳守事項】
-- 未確認の数値・日付・機能を創作しない。確認できた事実と企業主張・推測を明確に分ける。
+- 上記の取得済みテキスト・候補情報に無い数値・日付・機能・事実を絶対に創作しない。確認できた事実と企業主張・推測を明確に分ける。
+- `**出典**` のリンクURLには必ず取得先URL `{final_url}` を使うこと（例: `[{candidate['情報源']}（{candidate['公開日']}）]({final_url})`）。
 - `reader_markdown` は日本語で800〜1400文字程度とし、以下の見出し構成を必ず使うこと：
   **記事概要**
-  **出典**（Markdownリンク `[媒体名（日付）](URL)` を先頭に一次情報で記載）
+  **出典**
   **（何が起きたか・仕組みを表す具体的な小見出し）**
   **（比較・制約・トレードオフを表す小見出し、必要ならMarkdown表を含む）**
   **SI/AI業務との関わり**（実務上の判断基準を2つ以上と具体的な設計アクション）
@@ -248,7 +373,7 @@ def research_and_write_article(
   }}
 }}
 """
-    raw, model_used = call_gemini(api_key, MAIN_MODELS, prompt, use_search=True, json_mode=False)
+    raw, model_used = call_gemini(api_key, MAIN_MODELS, prompt, use_search=False, json_mode=True)
     print(f"[article {slot_num}] Used model: {model_used}")
     data = extract_json_block(raw)
 
@@ -316,22 +441,53 @@ def main() -> int:
     print(f"[select] Shortlisted {len(shortlist)} candidates")
 
     new_articles: list[dict[str, Any]] = []
-    for cand in shortlist:
-        if len(new_articles) >= ns.count:
-            break
-        slot_num = len(new_articles) + 1
+    try:
+        from playwright.sync_api import sync_playwright
+        pw_cm = sync_playwright()
+    except Exception:
+        pw_cm = None
+
+    with (pw_cm if pw_cm is not None else nullcontext(None)) as pw:
+        browser = pw.chromium.launch() if pw is not None else None
         try:
-            art = research_and_write_article(api_key, cand, run_date, slot_num, edition_label)
-            img_rel = art["infographic_url"].lstrip("./")
-            img_path = ns.site_dir / img_rel
-            ok = render_infographic(art["infographic_brief"], img_path, category=art["category"])
-            if not ok:
-                print(f"[WARN] Infographic render failed for {art['id']}")
-            new_articles.append(art)
-            time.sleep(2)
-        except Exception as exc:
-            print(f"[WARN] Failed candidate '{cand['タイトル']}': {exc}")
-            continue
+            for idx, cand in enumerate(shortlist):
+                if len(new_articles) >= ns.count:
+                    break
+                slot_num = len(new_articles) + 1
+                try:
+                    fetched = fetch_article_content(cand["URL"], browser=browser)
+                    remaining = len(shortlist) - idx - 1
+                    needed = ns.count - len(new_articles)
+                    if (
+                        "news.google.com" in fetched.get("final_url", "")
+                        and len(fetched.get("body_text", "")) < 250
+                        and remaining >= needed
+                    ):
+                        print(f"[SKIP] Unresolved Google News URL with sparse text: {cand['タイトル']}")
+                        continue
+                    print(
+                        f"[fetch {slot_num}] url={fetched.get('final_url', '')[:80]} "
+                        f"chars={len(fetched.get('body_text', ''))}"
+                    )
+                    art = research_and_write_article(
+                        api_key, cand, fetched, run_date, slot_num, edition_label
+                    )
+                    img_rel = art["infographic_url"].lstrip("./")
+                    img_path = ns.site_dir / img_rel
+                    ok = render_infographic(art["infographic_brief"], img_path, category=art["category"])
+                    if not ok:
+                        print(f"[WARN] Infographic render failed for {art['id']}")
+                    new_articles.append(art)
+                    time.sleep(5)
+                except Exception as exc:
+                    print(f"[WARN] Failed candidate '{cand['タイトル']}': {exc}")
+                    continue
+        finally:
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
 
     if len(new_articles) < 2:
         raise SystemExit(f"Only {len(new_articles)} articles succeeded; aborting feed update.")
