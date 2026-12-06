@@ -474,7 +474,9 @@ def main() -> int:
                     )
                     img_rel = art["infographic_url"].lstrip("./")
                     img_path = ns.site_dir / img_rel
-                    ok = render_infographic(art["infographic_brief"], img_path, category=art["category"])
+                    ok = render_infographic(
+                        art["infographic_brief"], img_path, category=art["category"], browser=browser
+                    )
                     if not ok:
                         print(f"[WARN] Infographic render failed for {art['id']}")
                     new_articles.append(art)

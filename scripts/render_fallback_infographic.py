@@ -12,6 +12,7 @@ import html
 import json
 import os
 import tempfile
+import textwrap
 from pathlib import Path
 from typing import Any
 
@@ -249,7 +250,9 @@ def build_infographic_html(brief: dict[str, Any], category: str = "") -> str:
 """
 
 
-def render_infographic(brief: dict[str, Any], out_path: Path, category: str = "") -> bool:
+def render_infographic(
+    brief: dict[str, Any], out_path: Path, category: str = "", browser: Any = None
+) -> bool:
     """Render infographic HTML to WebP (1280x720) atomically."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html_str = build_infographic_html(brief, category=category)
@@ -261,16 +264,30 @@ def render_infographic(brief: dict[str, Any], out_path: Path, category: str = ""
     png_tmp = out_path.with_suffix(".tmp.png")
     webp_tmp = out_path.with_suffix(".tmp.webp")
 
+    def _capture(br: Any) -> None:
+        page = br.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+        try:
+            page.goto(html_file.as_uri(), wait_until="load")
+            page.screenshot(path=str(png_tmp), type="png")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+
     try:
         try:
-            from playwright.sync_api import sync_playwright
+            if browser is not None:
+                _capture(browser)
+            else:
+                from playwright.sync_api import sync_playwright
 
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
-                page.goto(html_file.as_uri(), wait_until="load")
-                page.screenshot(path=str(png_tmp), type="png")
-                browser.close()
+                with sync_playwright() as p:
+                    br = p.chromium.launch()
+                    try:
+                        _capture(br)
+                    finally:
+                        br.close()
 
             from PIL import Image
             with Image.open(png_tmp) as im:
@@ -302,11 +319,12 @@ def _pillow_fallback(brief: dict[str, Any], out_path: Path, category: str) -> bo
         r"C:\Windows\Fonts\meiryob.ttc",
     ]
     font_path = next((f for f in font_candidates if Path(f).exists()), None)
-    title_font = ImageFont.truetype(font_path, 38) if font_path else ImageFont.load_default()
+    title_font = ImageFont.truetype(font_path, 36) if font_path else ImageFont.load_default()
     body_font = ImageFont.truetype(font_path, 24) if font_path else ImageFont.load_default()
 
-    draw.rectangle([36, 36, 1244, 160], fill="#ffffff", outline="#267c72", width=4)
-    draw.text((60, 56), str(brief.get("headline") or "AI News")[:34], fill="#14263d", font=title_font)
+    draw.rectangle([36, 36, 1244, 168], fill="#ffffff", outline="#267c72", width=4)
+    headline_wrapped = textwrap.fill(str(brief.get("headline") or "AI News"), width=28)
+    draw.multiline_text((60, 52), headline_wrapped, fill="#14263d", font=title_font, spacing=8)
 
     boxes = [
         ("BEFORE", brief.get("before", ""), 40),
@@ -315,11 +333,13 @@ def _pillow_fallback(brief: dict[str, Any], out_path: Path, category: str) -> bo
     ]
     for label, text, x in boxes:
         draw.rectangle([x, 200, x + 380, 560], fill="#ffffff", outline="#cbd5e1", width=3)
-        draw.text((x + 20, 220), label, fill="#267c72", font=body_font)
-        draw.text((x + 20, 270), str(text)[:45], fill="#14263d", font=body_font)
+        draw.text((x + 24, 224), label, fill="#267c72", font=body_font)
+        wrapped = textwrap.fill(str(text or ""), width=13)
+        draw.multiline_text((x + 24, 276), wrapped, fill="#14263d", font=body_font, spacing=10)
 
-    draw.rectangle([36, 590, 1244, 684], fill="#14263d")
-    draw.text((60, 618), str(brief.get("takeaway") or "")[:48], fill="#ffffff", font=body_font)
+    draw.rectangle([36, 586, 1244, 688], fill="#14263d")
+    takeaway_wrapped = textwrap.fill(str(brief.get("takeaway") or ""), width=42)
+    draw.multiline_text((60, 604), takeaway_wrapped, fill="#ffffff", font=body_font, spacing=8)
 
     tmp = out_path.with_suffix(".tmp.webp")
     img.save(tmp, format="WEBP", quality=88)
