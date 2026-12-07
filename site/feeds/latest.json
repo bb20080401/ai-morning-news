@@ -1,8 +1,142 @@
 {
-  "issueDate": "2026-12-06",
-  "issueTitle": "12月6日 朝のAIニュース",
+  "issueDate": "2026-12-07",
+  "issueTitle": "12月7日 朝のAIニュース",
   "notice": "新着5記事を公開しました（Gemini生成）。",
   "articles": [
+    {
+      "id": "20261207-morning-1",
+      "title": "ARC Prize 2026結果：Yi-Chia Chen氏がARC-AGI-2で91.25%を達成",
+      "category": "AIエージェント・設計",
+      "publishedAt": "2026-12-07",
+      "source": "explainx.ai",
+      "sourceDate": "2026-12-07",
+      "edition": "12月7日 朝",
+      "infographic_url": "./images/20261207-morning-1.webp",
+      "infographic_status": "fallback_diagram",
+      "infographic_brief": {
+        "headline": "ARC-AGI-2で91.25%を達成",
+        "sublabel": "AIベンチマーク",
+        "subject": "Yi-Chia Chen (Fields Model)",
+        "before": "昨年の最高スコアは24%にとどまる",
+        "intervention": "テスト時計算量とオフラインのオープンモデル活用",
+        "after": "最高91.25%を記録しベンチマークを突破",
+        "key_numbers": [
+          "91.25% (1位スコア)",
+          "4チームが85%超",
+          "24.03% (昨年スコア)"
+        ],
+        "takeaway": "テスト時計算量とオープンモデル活用で推論性能が劇的に向上した。",
+        "image_prompt": "16:9横長、明るい自然光とモダンなテック背景、上部に見出し『ARC-AGI-2で91.25%を達成』、中央にBefore→Intervention→Afterの視覚的構造図、右下に重要数字バッジを配置した日本語インフォグラフィック"
+      },
+      "reader_markdown": "**記事概要**\n2026年12月4日に終了した「ARC Prize 2026」において、Fields ModelのYi-Chia Chen氏がARC-AGI-2の非公開テストセットで91.25%を記録し、グランドプライズを受賞しました。昨年最高だった24.03%から驚異的な向上を見せ、コンテストでは4チームが85%の基準をクリアしました。\n\n**出典**\n[explainx.ai（2026-12-07）](https://explainx.ai/blog/arc-prize-2026-results-yi-chia-chen-fields-model-91-percent-arc-agi-2-grand-prize-december-2026)\n\n**テスト時計算量とオープンモデルによる推論性能の急上昇**\n昨年の最高スコア24.03%から今年の91.25%への跳ね上がりは、単一の答えを求めるだけでなく、エージェントがコードを書き、例題グリッドと照合して再試行する「テスト時計算量（Test-time compute）」の活用に起因します。また、Kaggleの制限下により有料APIが使えない制約の中、コンテスト環境で動作するオープンモデルがエンジンの役割を果たしました。\n\n**コンテストの最終結果と競技別の比較**\nARC-AGI-2と、エージェントがゲームのルールを解く対話型「ARC-AGI-3」の主要な結果は以下の通りです。\n\n| 競技・指標 | 1位のチーム | スコア | 備考 |\n|---|---|---|---|\n| ARC-AGI-2 (Private) | Yi-Chia Chen @ Fields Model | 91.25% | 4チームが85%超 |\n| ARC-AGI-3 (Efficiency) | Tufa Labs | 72.56% | 人間プレイに対する効率スコア |\n\nARC-AGI-3のグランドプライズ（70万ドル）は未受賞に終わりましたが、合計3,543チームがARC-AGI-2に、4,923チームがARC-AGI-3に参加しました。\n\n**SI/AI業務との関わり**\nシステムインテグレーションやAI推進の現場においては、以下の判断基準と設計アクションが求められます。\n1. 単一モデルの静的な精度依存から脱却し、エージェントによるコード生成と自動検証ループ（テスト時計算量）をアーキテクチャに組み込む。\n2. 外部有料APIに依存しない、限られた計算リソース環境（オフライン動作）でも実用的に稼働するオープンソースモデルの活用・評価基準を策定する。\n\n**出典**\n[explainx.ai（2026-12-07）](https://explainx.ai/blog/arc-prize-2026-results-yi-chia-chen-fields-model-91-percent-arc-agi-2-grand-prize-december-2026)"
+    },
+    {
+      "id": "20261207-morning-2",
+      "title": "米Speedy Sticks、AIアシスタント連携のMCPサーバーを提供開始",
+      "category": "SI・企業導入",
+      "publishedAt": "2026-12-07",
+      "source": "The Fast Mode",
+      "sourceDate": "2026-12-07",
+      "edition": "12月7日 朝",
+      "infographic_url": "./images/20261207-morning-2.webp",
+      "infographic_status": "fallback_diagram",
+      "infographic_brief": {
+        "headline": "MCPサーバーによるAI出張採血予約",
+        "sublabel": "AIエージェント・設計",
+        "subject": "Speedy Sticks",
+        "before": "Webや電話での個別予約・別システム連携",
+        "intervention": "Claude等から直接予約できるMCPサーバー導入",
+        "after": "チャット内で完結する出張採血の予約・見積り",
+        "key_numbers": [
+          "150ドル〜（訪問費用）",
+          "全米対応",
+          "Claude / ChatGPT対応"
+        ],
+        "takeaway": "MCP活用でAIアシスタントから実世界サービスを直接予約可能に",
+        "image_prompt": "16:9横長、明るい自然光とモダンなテック背景、上部に見出し『MCPサーバーによるAI出張採血予約』、中央にBefore→Intervention→Afterの視覚的構造図、右下に重要数字バッジを配置した日本語インフォグラフィック"
+      },
+      "reader_markdown": "**記事概要**\n米国のモバイル採血企業であるSpeedy Sticksは、ClaudeやChatGPTなどのAIアシスタントから直接、自宅やオフィスへの出張採血の予約や空き状況確認を行えるModel Context Protocol（MCP）サーバーの提供を開始した。患者、医療機関、テレヘルスプロバイダー、雇用主が、対話型インターフェースを通じてシームレスに採血手配を行える仕組みを実現している。\n\n**出典**\n[The Fast Mode（2026-12-07）](https://www.thefastmode.com/technology-solutions/51696-speedy-sticks-brings-mobile-phlebotomy-booking-into-ai-assistants-with-new-mcp-server)\n\n**MCPサーバーを活用したAI対話型インチャット予約の仕組み**\nSpeedy Sticksが提供するMCPサーバー（mcp.speedysticks.com/public/mcp など）を利用することで、AIアシスタントのチャット画面を離れることなく、郵便番号に基づくサービスエリアの確認、訪問費用の見積もり、予約の確定、追跡までの一連のプロセスを完結させることが可能になる。また、クリニック等は専用のアシスタントキーを用いて患者の検査オーダーや定期検査の指示を直接送信できるため、個別のスケジュール統合開発を行う必要がなくなる。\n\n**従来型予約システムとMCPベースの連携の差異**\n| 比較項目 | 従来型のWeb/電話予約 | MCPサーバーによるAI連携予約 |\n|---|---|---|>\n| ユーザーインターフェース | 専用Webサイトまたは電話窓口 | Claude, ChatGPT等のチャット画面 |\n| 予約ステップ | サイト検索・フォーム入力の手間 | 対話内での条件確認から予約まで完結 |\n| 医療機関の連携 | 個別システムによるスケジュール統合開発が必要 | 共通のMCPサーバー経由でオーダー可能 |\n| 訪問形態 | ラボセンターへの赴きが中心 | 自宅・オフィスなどへの出張採血に対応（全米） |\n\n**SI/AI業務との関わり**\n本事例は、AIエージェントが単なる情報検索の枠を超え、外部の物理サービスや業務バックエンドシステムと安全に直結する「Model Context Protocol（MCP）」の具体的なビジネス活用を示すものである。日本のITエンジニアリングマネージャーやSI責任者にとって、今後の実務における重要な判断基準と設計アクションは以下の通りである。\n\n1. **API公開からプロトコル統合へのパラダイムシフトの検討**: 従来のREST API公開にとどまらず、主要なLLMやAIアシスタントが直接ネイティブに解釈・接続できるMCPサーバーのアーキテクチャ採用を、自社サービス連携の選択肢に加える判断基準とする。\n2. **既存外部サービスとLLMのシームレスなブリッジ設計**: チャット対話内でのトランザクション処理（今回のケースでは料金提示から予約・追跡まで）を安全に実行するための認証・アクセス制御、およびセッション管理の設計を実装する。\n\n**出典**\n[The Fast Mode（2026-12-07）](https://www.thefastmode.com/technology-solutions/51696-speedy-sticks-brings-mobile-phlebotomy-booking-into-ai-assistants-with-new-mcp-server)"
+    },
+    {
+      "id": "20261207-morning-3",
+      "title": "StudioX AI、OpenID AuthZEN連携で企業ポリシーによるAIエージェント制御を実現",
+      "category": "AI安全・ガバナンス",
+      "publishedAt": "2026-12-07",
+      "source": "azcentral.com and The Arizona Republic",
+      "sourceDate": "2026-12-07",
+      "edition": "12月7日 朝",
+      "infographic_url": "./images/20261207-morning-3.webp",
+      "infographic_status": "fallback_diagram",
+      "infographic_brief": {
+        "headline": "AuthZENによるAIエージェント制御",
+        "sublabel": "AI安全・ガバナンス",
+        "subject": "StudioX AI",
+        "before": "AIエージェントの挙動制御が個別最適化",
+        "intervention": "OpenID AuthZEN 1.0による一元制御",
+        "after": "全社ポリシーサービスによる厳格な制限",
+        "key_numbers": [
+          "最大3秒の応答待機",
+          "30日間の決定ログ",
+          "1,300以上の統合機能"
+        ],
+        "takeaway": "企業ポリシーサービスでAIエージェントのツール呼び出しを直接統制可能に",
+        "image_prompt": "16:9横長、明るい自然光とモダンなテック背景、上部に見出し『AuthZENによるAIエージェント制御』、中央にBefore→Intervention→Afterの視覚的構造図、右下に重要数字バッジを配置した日本語インフォグラフィック"
+      },
+      "reader_markdown": "**記事概要**\nStudioX AIは2026年12月6日（現地時間）、エンタープライズ向けエージェントAIプラットフォーム「StudioX」において、OpenID AuthZEN Authorization API 1.0のサポートを追加したと発表した。これにより、企業がすでに導入している一元的なポリシーサービスを活用して、AIエージェントのツール呼び出しを制御できるようになる。\n\n**出典**\n[azcentral.com and The Arizona Republic（2026-12-07）](https://www.azcentral.com/press-release/story/159767/studiox-ai-adds-openid-authzen-so-company-policy-governs-ai-agents/)\n\n**OpenID AuthZENを用いたエージェント制御の仕組み**\nStudioX上で動作するアシスタント、ワークフロー、AIエージェントチームがツールを呼び出す際、StudioXは呼び出し前にOpenID AuthZEN標準に準拠したリクエスト（主体、アクション、リソース、コンテキスト）を企業のポリシーサービスへ送信する。ポリシーサービス側は「許可」または「拒否」の判定を返し、拒否された場合は呼び出しが実行されない。管理者はStudioXのエージェントポリシー設定において、従来のOpen Policy Agent（OPA）によるポリシーと、外部のAuthZENサービスのどちらを適用するかを選択できる。\n\n**監視モードから強制適用への移行と運用のトレードオフ**\n導入にあたっては、段階的な運用が可能となっている。主な機能や制約、トレードオフは以下の通りである。\n\n| 項目 | 仕様・デフォルト値 | 備考・トレードオフ |\n| :--- | :--- | :--- |\n| 監視と強制 | モニター（Monitor）と強制（Enforce） | モニター時はポリシーサービスが拒否する内容をログ記録のみし、強制時は拒否された呼び出しを実行しない |\n| タイムアウト処理 | 最大3秒待機。タイムアウト時の挙動は停止（デフォルト）または許可を選択可能 | 応答がない場合の可用性とセキュリティのバランス調整 |\n| 引数データの扱い | デフォルトでは引数の「名前」のみ送信。「値」は送信しない | 機密情報の外部ポリシーサービスへの漏洩を防ぐための設計 |\n| 監査ログ | 30日間の決定ログを記録 | 主体、ツール、判定、理由を記録（引数値は除外） |\n\n**SI/AI業務との関わり**\nSI責任者やAI推進者が実務で直面するガバナンスとセキュリティの課題において、本発表は2つの重要な判断基準を提供する。\n1. **既存システムとAIエージェントのポリシー一元化**: セキュリティチームがすでに信頼し、他の全社システムで利用している中央ポリシーサービスにAIエージェントを組み込むことで、システム全体で統一されたアクセス制御を維持できる。\n2. **逆方向のエンドポイント活用**: 必要に応じてStudioX側のAuthZEN決定エンドポイントを有効化し、他システムからStudioXのエージェントポリシーに対して判定を求めることも可能である。\n\n具体的な設計アクションとしては、機密データを扱う業務フローへの適用時に「引数値を含めないデフォルト設定の維持」や、導入初期における「Monitorモードでの挙動検証」をセキュリティ部門と合意した上で実装プロセスに組み込むことが求められる。\n\n**出典**\n[azcentral.com and The Arizona Republic（2026-12-07）](https://www.azcentral.com/press-release/story/159767/studiox-ai-adds-openid-authzen-so-company-policy-governs-ai-agents/)"
+    },
+    {
+      "id": "20261207-morning-4",
+      "title": "Towards Data Science、エンタープライズAIアーキテクチャの6つのパターンを公開",
+      "category": "AI基盤・モデル",
+      "publishedAt": "2026-12-07",
+      "source": "TechGig",
+      "sourceDate": "2026-12-07",
+      "edition": "12月7日 朝",
+      "infographic_url": "./images/20261207-morning-4.webp",
+      "infographic_status": "fallback_diagram",
+      "infographic_brief": {
+        "headline": "エンタープライズAIの6大アーキテクチャパターン",
+        "sublabel": "AI基盤・モデル",
+        "subject": "Towards Data Science",
+        "before": "PoC脱却後の可用性と監査性の欠如",
+        "intervention": "LiteLLM・MCP・OPAの導入",
+        "after": "堅牢な本番AI基盤とガバナンスの確立",
+        "key_numbers": [
+          "6つのアーキテクチャパターン",
+          "プラットフォームチーム向け"
+        ],
+        "takeaway": "本番運用に向けたAI設計パターンの標準化を推進する。",
+        "image_prompt": "16:9横長、明るい自然光とモダンなテック背景、上部に見出し『エンタープライズAIの6大アーキテクチャパターン』、中央にBefore→Intervention→Afterの視覚的構造図、右下に重要数字バッジを配置した日本語インフォグラフィック"
+      },
+      "reader_markdown": "**記事概要**\nTowards Data Scienceは2026年12月7日、初期の概念実証（PoC）の段階を過ぎたプラットフォームチーム向けに、エンタープライズAIシステムのアーキテクチャパターンを解説する実践ガイドを公開した。本ガイドでは、AIエージェントの運用やガバナンス、信頼性を高めるための6つの設計パターンに焦点を当てている。\n\n**出典**\n[TechGig（2026-12-07）](https://techgig.com/amp/news/ai/towards-data-science-publishes-guide-on-six-enterprise-ai-architecture-patterns/136511614)\n\n**エンタープライズAI設計における主要技術パターン**\n公開されたガイドでは、単なるプロトタイプから本番運用へ移行するプラットフォームチームに向けて、具体的な構成要素が詳細に解説されている。取り上げられている主な手法は以下の通りである。\n- **LiteLLM failover**: エージェントの可搬性と可用性を高めるためのフェイルオーバー構成\n- **Model Context Protocol (MCP) tool catalogs**: ツール連携を効率化するためのMCPツールカタログ\n- **Open Policy Agent (OPA) Rego rules**: システムの監査可能性とガバナンスを担保するためのOPAによるRegoルール\n\n**PoCから本番運用への移行におけるトレードオフ**\n初期のPoC段階では単一モデルでの動作確認で足りていたシステムも、エンタープライズ環境での本格稼働においては、可用性の担保（障害時の自動切り替え）や厳格な監査証跡の確保が必須となる。ガイドが示すアーキテクチャパターンは、こうした運用上の課題を解決するための構成要素を提供する一方で、導入・運用管理におけるプラットフォーム側のエンジニアリングコストを伴う点がトレードオフとなる。\n\n**SI/AI業務との関わり**\n本ガイドの内容は、日本のSIプロジェクトやAI推進において、以下の実務上の判断基準と設計アクションに直結する。\n1. **可用性・冗長性の評価基準**: 複数LLMの併用やAPI障害を見据えたLiteLLM等によるフェイルオーバー設計を標準要件に組み込む判断基準となる。\n2. **ガバナンス・監査性の担保**: OPA/Regoルールを活用し、AIエージェントの振る舞いやポリシー違反を機械的に検証・監査する仕組みを導入する設計アクションが求められる。\nプラットフォームチームは、これらのパターンを参考に、個別のAIアプリ実装から共通基盤レイヤーへのアーキテクチャ移行を推進する必要がある。\n\n**出典**\n[TechGig（2026-12-07）](https://techgig.com/amp/news/ai/towards-data-science-publishes-guide-on-six-enterprise-ai-architecture-patterns/136511614)"
+    },
+    {
+      "id": "20261207-morning-5",
+      "title": "中国MiniMax、計算制約を克服する2.7兆パラメータの「M4」を発表",
+      "category": "AI基盤・モデル",
+      "publishedAt": "2026-12-07",
+      "source": "Geopolitechs",
+      "sourceDate": "2026-12-07",
+      "edition": "12月7日 朝",
+      "infographic_url": "./images/20261207-morning-5.webp",
+      "infographic_status": "fallback_diagram",
+      "infographic_brief": {
+        "headline": "計算制約を克服するMiniMax M4の技術設計",
+        "sublabel": "AI基盤・モデル",
+        "subject": "MiniMax M4",
+        "before": "GPU・HBM不足と計算制約の深刻化",
+        "intervention": "MSA2・MFlashKV・異種混載基盤の導入",
+        "after": "RL訓練効率5倍向上と柔軟なハード活用",
+        "key_numbers": [
+          "2.7兆パラメータ",
+          "RL効率約5倍向上",
+          "1万基GPUクラスター"
+        ],
+        "takeaway": "計算制約下ではハード依存からの脱却とソフト最適化が不可欠",
+        "image_prompt": "16:9横長、明るい自然光とモダンなテック背景、上部に見出し『計算制約を克服するMiniMax M4の技術設計』、中央にBefore→Intervention→Afterの視覚的構造図、右下に重要数字バッジを配置した日本語インフォグラフィック"
+      },
+      "reader_markdown": "**記事概要**\n中国のAI企業MiniMaxは2026年12月6日、上海でのオープンデイにおいて、約1年をかけて開発した2.7兆パラメータのベースモデル「M4」を発表した。米国製半導体の輸出規制によるGPUやHBM（広帯域メモリ）の不足という計算制約の下、全社を挙げた組織再編（ファウンダーモード）を通じて、ソフトウェアとシステムエンジニアリングによる効率化を追求している。M4の事前学習完了後、大規模強化学習（RL）を用いて20以上のドメイン特化型専門モデルを訓練し、独自アーキテクチャで統合した。経営陣は現在のM4の内部評価点を50点としており、次回の訓練サイクルではRLへの計算資源の割り当てを現在の20%から50%へ引き上げる計画である。\n\n**出典**\n[Geopolitechs（2026-12-07）](https://www.geopolitechs.org/p/minimax-m4-pushing-the-frontiers)\n\n**計算制約を突破する独自アーキテクチャとシステム効率化**\nMiniMaxは、HBM不足やGPU不足に対処するため、複数の技術的アプローチを導入している。\n1. 第2世代スパース注意機構「MSA2」：複雑なエージェントタスクにおいて計算に関与すべきトークンデータが約0.2%であることに着目し、関連情報の抽出により計算プロセスを効率化する。\n2. 「MFlashKV」：GPUが現在の層を計算している間に、SSDから後続層に必要なデータをプリフェッチ（並行処理）することで、高価で容量に制限のあるHBMへの依存を軽減する。\n3. 強化学習（RL）専用のサービング基盤再設計：RLトレーニング効率を過去2ヶ月で約5倍に向上させた。1万基のGPUによるRLクラスターで、30〜40の実験を同時に実行可能にしている。\n\n**ヘテロジニアス（異種）コンピューティングと実務的トレードオフ**\n米国の輸出規制に対応するため、特定のAIチップサプライヤーに依存せず、多様な国内外のハードウェアを活用するヘテロジニアス・コンピューティング基盤を早期から開発している。これにより、異なるチップアーキテクチャ上で異なる専門モデルを稼働させることが可能となっている。\n\n| 項目 | 従来のアプローチ | MiniMax M4のアプローチ | 実務的効果・特徴 |\n| :--- | :--- | :--- | :--- |\n| メモリ依存 | 高価かつ制限のあるHBMへ常時依存 | MSA2とMFlashKVによるSSD活用の並行処理 | HBM容量の制約をソフトウェアで緩和 |\n| 訓練と推論の分離 | 一般ユーザー向けサービングと同一設計 | RL専用の予測可能なサービング基盤に再設計 | 訓練スループット約50%向上、タスク最適化で20%向上 |\n| ハードウェア戦略 | 単一チップサプライヤーへの依存 | ヘテロジニアス（異種）コンピューティング | 国内外の異なるAIアクセラレータを柔軟に活用 |\n\n**SI/AI業務との関わり**\n日本のSI責任者やAI推進者が本事例から得るべき実務上の判断基準と設計アクションは以下の通りである。\n- **判断基準1**: ハードウェアの制約（GPU不足やメモリ制限）に直面した際、ハードウェアの調達だけに頼るのではなく、スパース処理やデータプリフェッチなどのソフトウェア工学・システム再設計によって制約を突破できるかを検討する。\n- **判断基準2**: 特定のチップベンダーに依存しないヘテロジニアス・コンピューティングの設計思想を取り入れ、将来的なハードウェア調達リスクに対するアーキテクチャ上の柔軟性を確保する。\n- **設計アクション**: 大規模モデルやエージェントシステムの導入・運用において、汎用的な推論基盤と強化学習・バッチ処理用の基盤を分離・最適化し、スループットと実験速度を最大化するパイプラインを構築する。\n\n**出典**\n[Geopolitechs（2026-12-07）](https://www.geopolitechs.org/p/minimax-m4-pushing-the-frontiers)"
+    },
     {
       "id": "20261206-morning-1",
       "title": "OpenAIとAnthropic、AIによる暗号脆弱性発見を共同警告",
