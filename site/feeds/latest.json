@@ -1,8 +1,143 @@
 {
-  "issueDate": "2026-12-06",
-  "issueTitle": "12月6日 朝のAIニュース",
-  "notice": "新着5記事を公開しました（Gemini生成）。",
+  "issueDate": "2026-12-12",
+  "issueTitle": "12月12日 朝のAIニュース",
+  "notice": "新着5記事を公開しました。",
   "articles": [
+    {
+      "id": "20261212-morning-1",
+      "title": "OpenAIが新フラッグシップ「GPT-6.3 Astra」を公開、映像の直接音声解析と1日超の継続実行に対応",
+      "category": "AI企業・基盤モデル",
+      "publishedAt": "2026-12-12",
+      "source": "SiliconANGLE",
+      "sourceDate": "2026-12-11",
+      "edition": "12月12日 朝",
+      "infographic_url": "./images/20261212-morning-1.webp?v=20261212",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "GPT-6.3 Astraが音声直読と持続実行で作業コストを大幅圧縮",
+        "sublabel": "公式発表・段階展開",
+        "subject": "OpenAI GPT-6.3 Astra",
+        "before": "映像は文字起こし経由・1タスク$50級の高コスト",
+        "intervention": "音声波形の直接解析・映像圧縮再生・1日超のPersistent Mode導入",
+        "after": "Terminal-Bench 4.1で67.3%を$4.4で達成し応答速度も25%向上",
+        "key_numbers": [
+          "Terminal-Bench 4.1: 67.3%（$4.4/タスク）",
+          "API入力$8 / 出力$40 / キャッシュ$0.40（100万トークン）",
+          "API応答25%高速化・Plus/Pro/Business利用枠3倍"
+        ],
+        "takeaway": "高精度化と同時にタスク単価と長尺実行コストの桁を変える実用更新。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『GPT-6.3 Astraが音声直読と持続実行で作業コストを大幅圧縮』、右上バッジ『公式発表・段階展開』、中央に映像・音声の直接解析から1日超Persistent Modeを経て$4.4/タスクへ圧縮する図解"
+      },
+      "reader_markdown": "**記事概要**\nOpenAIは2026年12月11日（米国時間）、新フラッグシップLLM「GPT-6.3 Astra」の提供開始を発表しました。指示解釈の精度向上に加え、動画を文字起こしせず音声を直接解析する処理と、1日以上作業を継続できる「Persistent Mode（持続モード）」を備えています。\n\n**出典**\n[SiliconANGLE（2026-12-11）](https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/)\n\n**音声直接解析と持続実行の仕組み**\n従来モデルの動画処理は事前文字起こしに頼っていましたが、GPT-6.3 Astraは動画内の音声を直接解析します。声のトーン変化や環境音も動きの把握に活かし、片方向カメラのテニス動画から打球音と動きを合わせて軌道を3次元再構成した事例が報告されています。動画はまず圧縮して高速・低コストに処理し、精査が必要な箇所だけ非圧縮で再生します。さらにAPIと「Codex」には1日超の複雑課題向けのPersistent Modeが追加されました。\n\n**競合比較・価格設計と留意点**\nOpenAI公表値では9つのベンチマーク中7つでAnthropic「Fable 5.2」を上回り、タスク単価を大幅に抑えました。\n\n| 比較項目 | GPT-6.3 Astra | Claude Fable 5.2 |\n|---|---|---|\n| Terminal-Bench 4.1 正答率 | 67.3% | 65.8% |\n| タスクあたり平均費用 | 4.4ドル | 50ドル |\n| API単価（100万トークン） | 入力$8 / 出力$40 / キャッシュ$0.40 | — |\n\nChatGPTのPlus・Pro・Businessは利用上限が3倍、API応答は25%高速化とされます。ただしベンチマークは開発元公表値である点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **単価差を前提としたルーティング基準**: 長時間エージェントではキャッシュ（$0.40/100万トークン）活用率とリトライ費用を含めて採算を比較すべきです。\n2. **長時間実行の統制設計**: 現場動画解析や1日超のCodex実行では、途中チェックポイント保存と録音・映像の保存境界を設計に組み込む必要があります。\n\n**出典**\n[SiliconANGLE（2026-12-11）](https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/)"
+    },
+    {
+      "id": "20261212-morning-2",
+      "title": "AnthropicがMCPをAgentic AI Foundationへ寄贈、GoogleのA2Aと同じLinux Foundation傘下に統合",
+      "category": "AIエージェント・設計",
+      "publishedAt": "2026-12-12",
+      "source": "TechGig",
+      "sourceDate": "2026-12-12",
+      "edition": "12月12日 朝",
+      "infographic_url": "./images/20261212-morning-2.webp?v=20261212",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "MCPとA2AがLinux Foundation傘下に集約し接続標準を中立化",
+        "sublabel": "公式発表・中立標準化",
+        "subject": "Anthropic・OpenAI・Block・Google / Linux Foundation",
+        "before": "モデル各社ごとに分断しやすいツール接続・エージェント間連携仕様",
+        "intervention": "Agentic AI Foundation設立・MCP寄贈（A2Aと同系）・OAuth 2.1 + PKCE統合",
+        "after": "月9,700万DLのMCPと150超組織支持のA2Aが中立ガバナンス下で再利用可能に",
+        "key_numbers": [
+          "MCP SDK月間9,700万超DL・1万超サーバー稼働",
+          "A2A v1.0は150超組織が支持（2026年4月到達）",
+          "認可仕様にOAuth 2.1とPKCEを採用"
+        ],
+        "takeaway": "ツール接続（MCP）とエージェント間通信（A2A）が中立基盤で揃い、SI連携の共通土台が固まる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『MCPとA2AがLinux Foundation傘下に集約し接続標準を中立化』、右上バッジ『公式発表・中立標準化』、中央にAgentic AI FoundationのガバナンスハブへMCPとA2Aが合流しOAuth 2.1+PKCEで安全接続する構造図"
+      },
+      "reader_markdown": "**記事概要**\nAnthropicは、AIアプリと外部ツール・データ源をつなぐ「Model Context Protocol（MCP）」を、Linux Foundation傘下の新設基金「Agentic AI Foundation」へ寄贈しました。同組織はAnthropic、Block、OpenAIが共同設立したもので、6か月前にGoogleが同じくLinux Foundation系へ移管した「Agent2Agent（A2A）」と並び、主要規格が中立ガバナンス下へ集約されます。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/anthropic-donates-model-context-protocol-to-agentic-ai-foundation/136670282?utm_source=top_news&utm_medium=homepage)\n\n**統合ガバナンスと技術仕様の整理**\nMCPはJSON-RPCでAIアプリとツール・文脈を接続するオープン規格です。メンテナー報告によるとSDKの月間ダウンロード数は9,700万件超、ChatGPT・Claude・VS Code等で1万以上のサーバーが稼働しています。一方A2Aは2026年4月にv1.0へ到達し150超の組織が支持しています。今回の寄贈により、ツール接続層（MCP）とエージェント協調層（A2A）の双方がベンダー単独管理を離れて運用されます。\n\n**認可基盤の統合と開発上の留意点**\n連携実装を複数ホスト間で再利用でき、認可仕様にはOAuth 2.1とPKCEが組み込まれました。\n\n| 領域 | 規格名 | 規模・状況 | SI上の留意点 |\n|---|---|---|---|\n| ツール・データ接続 | MCP（JSON-RPC） | 月9,700万超SDK DL、1万超サーバー | モデル非依存化。権限範囲は実装者責任 |\n| エージェント連携 | A2A（v1.0） | 150超組織が支持（2026年4月） | 異種協調の共通語。監視設計が必要 |\n| 認可標準 | OAuth 2.1 + PKCE | 統合認可仕様 | トークン横流し抑止。社内API橋渡しが鍵 |\n\n規格が中立化しても社内APIの最小権限設計や監査ログは自動で担保されないため、権限制御が引き続き不可欠です。\n\n**SI/AI業務との関わり**\n1. **プロプライエタリ連携からの脱却基準**: ツール接続基盤は個別SDKではなくMCP（＋OAuth 2.1/PKCE）準拠を標準とし、複数AIホストで再利用できる構成を選ぶべきです。\n2. **A2AとMCPの境界分離設計**: 「外部API操作＝MCP」「エージェント間委譲＝A2A」と層を分け、認可トークン管理をゲートウェイに集約する実装が有効です。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/anthropic-donates-model-context-protocol-to-agentic-ai-foundation/136670282?utm_source=top_news&utm_medium=homepage)"
+    },
+    {
+      "id": "20261212-morning-3",
+      "title": "日立製作所とSakana AIが戦略提携、人間承認を必須とするOTインフラ防衛と国産ソブリンAIを開発",
+      "category": "大手SI・サイバー防御",
+      "publishedAt": "2026-12-12",
+      "source": "TechGig",
+      "sourceDate": "2026-12-12",
+      "edition": "12月12日 朝",
+      "infographic_url": "./images/20261212-morning-3.webp?v=20261212",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "日立とSakana AIがOTインフラ防衛と国産ソブリンAIで戦略提携",
+        "sublabel": "戦略提携・検証段階",
+        "subject": "日立製作所 × Sakana AI",
+        "before": "重要インフラの制御機器(OT)を守る脆弱性調査と機密データの外部非送信が課題",
+        "intervention": "Sakana Fugu Cyber×HMAX Cyberで改修案を作成し人間専門家が承認ゲートで判定＋国産Sawara計画",
+        "after": "鉄道・電力・製造の稼働維持とデータ主権を両立する防御体制へ",
+        "key_numbers": [
+          "全修正案に人間専門家の最終承認が必須",
+          "鉄道・エネルギー・製造のOT環境で検証",
+          "国産ソブリンAI「Sawara」小型版を2027年春予定"
+        ],
+        "takeaway": "重要インフラではAIが完全自動修正せず『調査・影響評価・パッチ作成までAI、反映判断は人間』の境界設計が鍵。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『日立とSakana AIがOTインフラ防衛と国産ソブリンAIで戦略提携』、右上バッジ『戦略提携・検証段階』、中央にソース検査と物理影響判定を行うAIから人間承認ゲートを通過して鉄道・電力・製造設備を守る二層構造図"
+      },
+      "reader_markdown": "**記事概要**\n日立製作所とSakana AIは重要インフラのセキュリティ強化と国内でのソブリンAI開発に向けた戦略提携を発表しました。AIが脆弱性探索から物理設備への影響評価、修正パッチ作成までを担いつつ、本番適用は必ず人間の専門家が承認する運用モデルを打ち出しています。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/hitachi-and-sakana-ai-form-alliance-to-build-infrastructure-security-tools/136670287?utm_source=top_news&utm_medium=homepage)\n\n**OTインフラ防衛と国産モデルの2本柱**\n第1の柱はサイバー防御で、「Sakana Fugu Cyber」と日立のOT（制御技術）知見を組み合わせます。AIがソースコードの弱点を走査し、実機や現場設備への影響を判定して修正パッチを作成したうえで、人間専門家が本番展開前に最終承認します。成果は日立の「HMAX Cyber」へ統合され、鉄道・エネルギー・製造環境で検証されます。第2の柱は機密データを扱う国内企業向けにゼロから学習するソブリンAIで、候補の「Sakana Sawara」は2027年春に小型版が計画されています。\n\n**自動化境界と非公開条件の整理**\n誤修正が設備停止に直結するOT領域では、AIの自律範囲と人間承認ゲートを明確に区切る設計が前提です。\n\n| トラック | 技術要素 | 対象・予定 | 未確定・非公開 |\n|---|---|---|---|\n| OT防衛 | Fugu Cyber ＋ HMAX Cyber ＋ 日立OT | 鉄道・電力・製造で検証 | 顧客提供開始日 |\n| ソブリンAI | ゼロから学習（候補：Sakana Sawara） | 小型版を2027年春予定 | 財務条件・価格 |\n\n財務条件や具体的な顧客展開時期は非公開であり、現段階では提携発表と開発計画の段階です。\n\n**SI/AI業務との関わり**\n1. **物理・基幹系のHuman-in-the-Loop基準**: OTや基幹系への改修提案はAIに行わせても、本番デプロイ直前には必ず人間の影響確認と承認ゲートを置く設計が標準となります。\n2. **データ主権を踏まえたモデル選定軸**: 外部へソースや稼働データを出せない顧客向けには、閉域運用できる国産・特化小規模モデルの検証枠を計画段階から組み込むべきです。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/hitachi-and-sakana-ai-form-alliance-to-build-infrastructure-security-tools/136670287?utm_source=top_news&utm_medium=homepage)"
+    },
+    {
+      "id": "20261212-morning-4",
+      "title": "Thinking Machinesが26.4BのLooped MoE基盤モデル「Inkling 2 Mini Base」をApache 2.0で公開",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-12",
+      "source": "MarkTechPost",
+      "sourceDate": "2026-12-11",
+      "edition": "12月12日 朝",
+      "infographic_url": "./images/20261212-morning-4.webp?v=20261212",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "中間層を3回循環するLooped MoE基盤モデルをApache 2.0で公開",
+        "sublabel": "公開リリース・基盤重み",
+        "subject": "Thinking Machines Inkling 2 Mini Base",
+        "before": "チャット整形済みの事後学習モデルは独自人格や学習研究の自由度を制約",
+        "intervention": "中間12層を3回共有ループ＋エキスパート2/3剪定と教師蒸留修復（20GB級・Apache 2.0）",
+        "after": "26.4B総数・実効5.4B活性で32GB+ VRAM単機から独自SFT/RL研究が可能に",
+        "key_numbers": [
+          "総パラメータ26.4B / 活性3.4B〜5.4B（3ループ）",
+          "24層中の中間12層を3回共有実行・512K文脈窓",
+          "約20GB（NVFP4+MXFP8混合）・32GB+ VRAM推奨"
+        ],
+        "takeaway": "チャット癖のない純粋な事前学習チェックポイントを、単一ワークステーション級GPUで研究・特化適応できる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『中間層を3回循環するLooped MoE基盤モデルをApache 2.0で公開』、右上バッジ『公開リリース・基盤重み』、中央に24層のうち中間12層が3周ループする構造と20GB軽量化・32GB+ VRAM稼働を表す技術図解"
+      },
+      "reader_markdown": "**記事概要**\nThinking Machines Labは2026年12月11日、事前学習のみの基盤モデル「Inkling 2 Mini Base」をApache 2.0で公開しました。総パラメータ数26.4Bに対し中間層を3回共有循環させるLooped MoE構造を採り、約20GBの重みで32GB以上のVRAM環境から動作します。\n\n**出典**\n[MarkTechPost（2026-12-11）](https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/)\n\n**Looped MoE構造と剪定・修復プロセス**\n24層のデコーダー型Transformerで各層128個中8個のエキスパートを選択し、中間12層を重み共有で3回繰り返すことで実質48層分の計算を適用します。1パスあたり3.4B、標準3パスで5.4Bパラメータが活性し、512Kトークンの文脈窓とテキスト＋画像入力（出力はテキスト）に対応します。初期学習後にエキスパートの3分の2を剪定し、社内大型モデルからの蒸留「ヒーリング」で性能を補っています。\n\n**純粋ベースモデルの制約と他モデル比較**\nSFTやRL前のチェックポイントのためチャットテンプレートや安全調整がなく、単体ベンチマークは公開されていません（SWE-bench Verified 79.2%等は事後学習版Inkling 2 Miniの数値です）。\n\n| 項目 | Inkling 2 Mini Base | Qwen3-30B-A3B-Base | Gemma 4 26B A4B (base) |\n|---|---|---|---|\n| 総数 / 活性 | 26.4B / 5.4B（3ループ） | 30.5B / 3.3B | 25.2B / 3.8B |\n| 構造 | Looped MoE 24層（中間12層×3） | MoE 48層 | MoE 30層 |\n| 文脈 / 入力 | 512K / テキスト+画像 | 32,768 / テキスト | 256K / テキスト+画像 |\n| 容量・資格 | 約20GB / Apache 2.0 | 非公開 / Apache 2.0 | 非公開 / Apache 2.0 |\n\nvLLM 1行起動やTinkerのLoRA微調整に対応しますが、Tinker料金は非開示です。\n\n**SI/AI業務との関わり**\n1. **ベース重み活用の判断基準**: 汎用チャット口調が妨げとなる特化タスクでは、Apache 2.0の純粋ベース重みから独自SFT/RLを設計する選択肢が有効です。\n2. **検証前提の導入設計**: 32GB+ VRAM単機（DGX Spark等）で検証できる一方、Base重み自体に安全調整はないため、実務投入前に自社でSFTと安全性評価を必ず実施すべきです。\n\n**出典**\n[MarkTechPost（2026-12-11）](https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/)"
+    },
+    {
+      "id": "20261212-morning-5",
+      "title": "OpenClaw公開1年の実態分析：生き残るAIエージェントは「汎用」ではなく「単一責務・検証可能」に収斂",
+      "category": "AIエージェント・運用",
+      "publishedAt": "2026-12-12",
+      "source": "TechGig",
+      "sourceDate": "2026-12-12",
+      "edition": "12月12日 朝",
+      "infographic_url": "./images/20261212-morning-5.webp?v=20261212",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "生き残るAIエージェントは汎用から単一責務・物理分離へ収斂",
+        "sublabel": "運用知見・12事例分析",
+        "subject": "OpenClaw 公開ショーケース12事例",
+        "before": "何でもこなす汎用アシスタント設計・共有キー直置き・宛先曖昧な自動実行",
+        "intervention": "1エージェント1責務＋外部メッセージ読取専用＋送信先明示＋APIキーワークスペース外分離",
+        "after": "出力検証が容易になり自動化寿命が伸長・他社課金変更時もモデル移植性で回避",
+        "key_numbers": [
+          "12件の本番稼働例を6領域で分析",
+          "1エージェント1責務（朝ブリーフィング・受信箱点検・オンコール等）",
+          "APIキー外部隔離＋シークレットスキャン併用"
+        ],
+        "takeaway": "AIエージェントが長く回り続ける条件は、賢さよりも『責務の狭さ・結果の検証しやすさ・権限と鍵の物理分離』にある。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『生き残るAIエージェントは汎用から単一責務・物理分離へ収斂』、右上バッジ『運用知見・12事例分析』、中央に汎用型の破綻対比と、単一責務・読取専用・宛先固定・鍵外部隔離の4防壁を通過して長期稼働する現場図解"
+      },
+      "reader_markdown": "**記事概要**\n自律エージェント基盤「OpenClaw」の公開1年に合わせ、公開ショーケースから選ばれた実稼働12事例の分析が報じられました。家庭・健康・開発・マーケティング・中小企業・学習の6領域で生き残っていた構築例に「汎用アシスタント」はほぼなく、単一責務への特化が共通していました。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/software-devops/openclaw-users-converge-on-narrow-agent-roles-after-public-year/136670303?utm_source=top_news&utm_medium=homepage)\n\n**「単一責務」と「検証可能性」が寿命を延ばす仕組み**\n成功例は「朝ブリーフィング」「受信箱点検」「オンコール支援」のように1エージェントへ1つの狭い役割だけを割り当てていました。責務を狭めることで出力の正誤を人間が素早く検証でき、結果として自動化の継続期間が延びると整理されています。なお8月末のv2.0で複数人共有セッションが加わり、4月のAnthropicによる外部ツール課金変更後には複数モデルを切り替えられる移植性ルーティングが広がりました。\n\n**長期稼働を支えるセキュリティ規律**\n運用中のエージェントには初期設計から厳格な分離ルールが組み込まれています。\n\n| 設計項目 | 避けられた構成 | 稼働12事例の共通規律 |\n|---|---|---|\n| 責務範囲 | 何でも行う汎用型 | 1エージェント＝1単一責務（検証可能単位） |\n| 外部連携 | 自動書き込み許可 | 外部メッセージは原則「読み取り専用」 |\n| 定期通知 | 曖昧・動的な宛先 | 定期ジョブは「明示的な受信者」を必須化 |\n| 鍵・モデル | 領域内キー直置き固定 | APIキーは作業領域外へ分離＋スキャン、複数プロバイダー対応 |\n\nClawHubスキルのセキュリティ監査も並行し、機能・鍵・送信先の分離が定着しています。\n\n**SI/AI業務との関わり**\n1. **PoC分割の判断基準**: 本番導入では「万能秘書」を避け、数十秒で結果を検収できる単一責務単位へエージェントを分割すべきです。\n2. **鍵隔離と移植性の標準設計**: 作業領域外へのAPIキー隔離、読取専用権限、プロバイダー切替の抽象化層を初期要件として組み込むことが長期運用の鍵になります。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/software-devops/openclaw-users-converge-on-narrow-agent-roles-after-public-year/136670303?utm_source=top_news&utm_medium=homepage)"
+    },
     {
       "id": "20261206-morning-1",
       "title": "OpenAIとAnthropic、AIによる暗号脆弱性発見を共同警告",
