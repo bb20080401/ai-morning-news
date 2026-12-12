@@ -1,6 +1,6 @@
 ---
 name: ai-morning-news
-description: Generate daily AI morning news articles and rich 16:9 Japanese visual infographics using image-generator, inspect typography at full and 390px resolution, update the PWA feed atomically, and push to GitHub Pages.
+description: Generate daily AI morning news articles and rich 16:9 Japanese visual infographics using image-generator, plus quiz2, learning map/timeline metadata, pre-generated Discussion 6 openings, integrity checks, and GitHub Pages deploy.
 ---
 
 # AI Morning News — Remote Agent Daily Skill
@@ -46,7 +46,7 @@ Each brief to `image-generator` MUST specify:
 1. **Action-oriented Japanese Headline** at the top (verb phrase explaining *what changes*, not a generic noun label).
 2. **Top-right Status/Certainty Badge** (e.g., `公式発表・一般提供`, `共同声明・移行計画`, `調査報告・実証段階`, `業界予測・設計論考`).
 3. **Concrete Central Visual Protagonist & Causal Flow**:
-   - Depict specific actors, systems, devices, boundaries, and directional arrows (e.g., fragmented inputs -> central architecture/gate -> branching outcomes, or attack/defense mechanism). Never use 3 equal plain text boxes.
+   - Depict specific actors, systems, devices, boundaries, and directional arrows. Never use 3 equal plain text boxes.
 4. **Key Numbers / Scope / Boundary Callouts**:
    - Exact verified metrics, dates, or `対象 / 対象外` conditions from the article.
 5. **Short, Crisp Japanese Labels** large enough to read at `390px` smartphone width.
@@ -54,10 +54,18 @@ Each brief to `image-generator` MUST specify:
 ### Step 4: Full-Resolution Visual Inspection & WebP Conversion
 For every generated image:
 1. View the generated image with `read_file` and check every Japanese label for garbled characters/typos and check readability at `390px` width.
-2. If minor 1–2 character katakana/kanji artifacts exist inside a solid/gradient badge, cleanly patch just that label strip locally with Python/Pillow using a bold CJK font (`NotoSansCJK-Bold` / `meiryob`) and re-verify the cropped repair via `read_file`.
-3. Convert the approved image to `1376x768` (or `1280x720`) RGB WebP (`quality=88`) at `site/images/<article_id>.webp` atomically (`.tmp.webp` -> `os.replace`). Append `?v=<YYYYMMDDHHMM>` to `infographic_url` in `latest.json` so PWA caches refresh immediately.
+2. If minor 1–2 character katakana/kanji artifacts exist inside a solid/gradient badge, cleanly patch just that label strip locally with Python/Pillow using a bold CJK font and re-verify the cropped repair via `read_file`.
+3. Convert the approved image to `1376x768` RGB WebP (`quality=88`) at `site/images/<article_id>.webp` atomically (`.tmp.webp` -> `os.replace`). Append `?v=<YYYYMMDD>` to `infographic_url` in `latest.json`.
 
-### Step 5: Atomic Feed Update & Git Push
-1. Prepend the 5 new articles (removing any existing entries with the same `publishedAt == run_date` for idempotency, keeping up to 250 total articles) into `site/feeds/latest.json` atomically via `.tmp.json` + `os.replace`.
-2. Bump the `CACHE` version string in `site/service-worker.js` (e.g., `ai-news-gemini-YYYYMMDD`).
-3. Commit `site/feeds/latest.json`, `site/images/`, and `site/service-worker.js`, and push to `origin main` so `deploy-pages.yml` publishes to GitHub Pages.
+### Step 5: Generate `quiz2`, `learning` & `Discussion 6` Opening Data
+For all 5 new articles, keeping existing entries intact:
+1. **`site/quiz-data.js`**: Add 2 questions per article (Q1 mechanism/causality, Q2 SI/AI practical judgment; 4 options each; all 4 `optionReasons`; varied `correct` index `0..3`; `revision` 16-hex hash; `article_sha256` matching `reader_markdown`). Use `"AIエージェント"` consistently.
+2. **`site/learning-data.js`**: Classify each article into one of the 8 existing `topics` and valid `roles`, adding `short_title`, `stage`, `source_date`, `date_kind`, `event_key`, and `follows` (`[]` unless directly following an earlier reported event).
+3. **`site/feeds/editorial-openings.json`**: Pre-generate 6 opening impressions per article in exact order (`synline`, `varen`, `reflow`, `sivarc`, `carvia`, `polara`) matching `site/editorial/VOICE_SPEC.md` (plain Japanese, Sivarc/Polara natural veteran speech, others soft polite speech, Reflow `🔎`/`📎` and Carvia `🌱`/`✨` never at start of sentence, `link` strictly from article source URLs or `null`).
+
+### Step 6: Atomic Feed Update, Integrity Check & Git Push
+1. Prepend the 5 new articles (removing any existing entries with `publishedAt == run_date` for idempotency, keeping up to 250 total articles) into `site/feeds/latest.json` atomically via `.tmp.json` + `os.replace`.
+2. Update `SAMPLE` and `<link rel="preload">` in `site/index.html` to reflect today's lead articles and update `data-build-hash`.
+3. Bump the `CACHE` version string in `site/service-worker.js` (e.g., `ai-news-gemini-YYYYMMDD`).
+4. Run `python3 scripts/check_site.py` and verify exit code 0.
+5. Commit `site/` and push to `origin main` so `deploy-pages.yml` publishes to GitHub Pages.

@@ -2839,6 +2839,171 @@ globalThis.LEARNING_DATA = {
       "date_kind": "source",
       "event_key": "perplexity-time-machine-20261125",
       "follows": []
+    },
+    "20261212-morning-1": {
+      "article_sha256": "a1ca0b24adad67e28baf141d2fbdaa1fb13ac211d2b581106434a4527d7bc7bf",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "GPT-6.3 Astra：音声直読と持続実行",
+      "stage": "提供開始",
+      "source_date": "2026-12-11",
+      "date_kind": "source",
+      "event_key": "https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/",
+      "follows": []
+    },
+    "20261212-morning-2": {
+      "article_sha256": "c92fff919af1c75237c12041e97907530a01629eb663ab506408571a32ffb49e",
+      "topic": "architecture",
+      "role": "context",
+      "short_title": "MCP寄贈：中立財団でA2Aと統合",
+      "stage": "財団寄贈",
+      "source_date": "2026-12-12",
+      "date_kind": "source",
+      "event_key": "https://techgig.com/news/ai/anthropic-donates-model-context-protocol-to-agentic-ai-foundation/136670282?utm_source=top_news&utm_medium=homepage",
+      "follows": []
+    },
+    "20261212-morning-3": {
+      "article_sha256": "3cb9a283ecd39f5f9ed0a75a8f20b60d854c286d542ae0c7267453ba299af3cf",
+      "topic": "governance",
+      "role": "permission",
+      "short_title": "日立×Sakana AI：人間承認型のOT防衛",
+      "stage": "戦略提携",
+      "source_date": "2026-12-12",
+      "date_kind": "publication",
+      "event_key": "https://techgig.com/news/ai/hitachi-and-sakana-ai-form-alliance-to-build-infrastructure-security-tools/136670287?utm_source=top_news&utm_medium=homepage",
+      "follows": []
+    },
+    "20261212-morning-4": {
+      "article_sha256": "cdcd8b2d44317b72d8ca978a94b6eb54fed824e11413c1c165551f6294132f7d",
+      "topic": "compute",
+      "role": "placement",
+      "short_title": "Inkling 2 Mini Base：20GB Looped MoE",
+      "stage": "公開リリース",
+      "source_date": "2026-12-11",
+      "date_kind": "source",
+      "event_key": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+      "follows": []
+    },
+    "20261212-morning-5": {
+      "article_sha256": "d826693e9fe773f2cef2b8dd954d5c566fc2fdce8823aead4803ecc487d2fe98",
+      "topic": "development",
+      "role": "operate",
+      "short_title": "OpenClaw 1年：単一責務へ収斂",
+      "stage": "運用分析",
+      "source_date": "2026-12-12",
+      "date_kind": "source",
+      "event_key": "https://techgig.com/news/software-devops/openclaw-users-converge-on-narrow-agent-roles-after-public-year/136670303?utm_source=top_news&utm_medium=homepage",
+      "follows": []
+    },
+    "20261206-morning-1": {
+      "article_sha256": "4397bccc91f962114c4967cff40c9578c6e2d058e9022f3fb636e7512ed26fbd",
+      "topic": "society",
+      "role": "safety",
+      "short_title": "OpenAI×Anthropic：暗号脆弱性とPQC",
+      "stage": "共同声明",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://news.sbs.co.kr/english/article.do?news_id=N1008879662",
+      "follows": []
+    },
+    "20261206-morning-2": {
+      "article_sha256": "5119afb7beea39b4df04e4ddf60b516ba43af750e43d09640426e3054b159f4d",
+      "topic": "society",
+      "role": "policy",
+      "short_title": "米議会公聴会：エージェント運用責任",
+      "stage": "議会公聴会",
+      "source_date": "2026-12-06",
+      "date_kind": "source",
+      "event_key": "https://www.bankinfosecurity.com/experts-urge-congress-to-hold-ai-agent-operators-liable-a-33582",
+      "follows": []
+    },
+    "20261206-morning-3": {
+      "article_sha256": "e92f96fe8e50ab16cecdfc664e4cc821a3d6838bbc6d58bcc885b6ae231ce61f",
+      "topic": "application",
+      "role": "act",
+      "short_title": "athletedata MCP：前処理と40超連携",
+      "stage": "提供開始",
+      "source_date": "2026-12-06",
+      "date_kind": "source",
+      "event_key": "https://insider.fitt.co/press-release/athletedata-passes-100000-athletes-and-launches-its-mcp-server-connecting-more-than-40-fitness-apps-to-claude-and-chatgpt/",
+      "follows": []
+    },
+    "20261206-morning-4": {
+      "article_sha256": "0741b48c12b25299f8ca0cf2181175de05d997d3a03b4e324d225adb5db86312",
+      "topic": "development",
+      "role": "verify",
+      "short_title": "AIエージェント不正：人手による外側ループ",
+      "stage": "設計論考",
+      "source_date": "2026-12-06",
+      "date_kind": "source",
+      "event_key": "https://finance.biggo.com/news/86e59fbbac251840",
+      "follows": []
+    },
+    "20261206-morning-5": {
+      "article_sha256": "024c2e008cdc813f95022f2401d131f1636265ec285bfce91f29a999d317489e",
+      "topic": "governance",
+      "role": "identity",
+      "short_title": "Pipedream：接続基盤のAPIキー流出",
+      "stage": "事案報告",
+      "source_date": "2026-12-06",
+      "date_kind": "source",
+      "event_key": "https://fourweekmba.com/ai-pipedream-an-ai-agent-connector-says-hackers-took-api-keys/",
+      "follows": []
+    },
+    "20261205-morning-1": {
+      "article_sha256": "3997c5bcf6b27302a1147a39bc5bb144c11521a32d96afc1798925efea4f69fd",
+      "topic": "governance",
+      "role": "permission",
+      "short_title": "MCP不備報告：詳細未取得と最小権限",
+      "stage": "懸念報告",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://cybersecuritynews.com/mcp-security-flaws/",
+      "follows": []
+    },
+    "20261205-morning-2": {
+      "article_sha256": "736e9fe3c6c726ac2b34a1bd0212868dfedad331586fcacd4bc0ac108040fb74",
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "AWS 12.7分94手：監視速度の壁",
+      "stage": "事象報告",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://fourweekmba.com/ai-aws-saw-an-ai-agent-run-a-94-step-intrusion-in-12-7-minutes/",
+      "follows": []
+    },
+    "20261205-morning-3": {
+      "article_sha256": "36ea15da9e8510251477a0037aa60a140960d88b69ff3b1282b30f15105cc5bb",
+      "topic": "compute",
+      "role": "processor",
+      "short_title": "Baseten：30億ドル調達とMCM分散",
+      "stage": "資金調達",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://www.datacenterdynamics.com/en/news/ai-workload-platform-baseten-secures-3bn-in-series-g-funding-round-following-recent-15bn-raise/",
+      "follows": []
+    },
+    "20261205-morning-4": {
+      "article_sha256": "322d20464aedb152b8e55637a9302cd5fb7f02173ac62138415e8e2c57d93138",
+      "topic": "compute",
+      "role": "network",
+      "short_title": "Agentic Cloud 2.0：横断観測の統合基盤",
+      "stage": "構想提唱",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://finance.biggo.com/news/f1a5bea396183b90",
+      "follows": []
+    },
+    "20261205-morning-5": {
+      "article_sha256": "9777b2a665e78efd4624b3f51306565faf668c534eebad4222d1054e21fe424c",
+      "topic": "insourcing",
+      "role": "platform",
+      "short_title": "セマンティック層：2027年の意味基盤",
+      "stage": "業界予測",
+      "source_date": "2026-12-05",
+      "date_kind": "source",
+      "event_key": "https://www.analyticsinsight.net/artificial-intelligence/why-the-semantic-layer-becomes-the-ai-layer-in-2027",
+      "follows": []
     }
   }
 };

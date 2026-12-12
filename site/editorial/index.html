@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja" data-build-hash="20261212-editorial-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="AIニュースの記事をもとに、6人の編集部メンバーが実務への意味を話し合います。">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>AIニュース · 6人の編集部</title>
+</head>
+<body>
+  <main class="app" aria-label="AIニュース編集部 グループチャット">
+    <header class="topbar">
+      <a id="backToArticleLink" class="round-button back-button" href="../" aria-label="AIニュースへ戻る" title="AIニュースへ戻る">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>
+        <span>AIニュース</span>
+      </a>
+      <div class="group-pill">
+        <span class="avatar-stack">
+          <button class="avatar profile-avatar" type="button" data-member-profile="synline" aria-label="Synlineのプロフィール" title="Synlineのプロフィール"><span class="avatar-art avatar-art--synline" aria-hidden="true"></span></button>
+          <button class="avatar profile-avatar" type="button" data-member-profile="varen" aria-label="Varenのプロフィール" title="Varenのプロフィール"><span class="avatar-art avatar-art--varen" aria-hidden="true"></span></button>
+          <button class="avatar profile-avatar" type="button" data-member-profile="reflow" aria-label="Reflowのプロフィール" title="Reflowのプロフィール"><span class="avatar-art avatar-art--reflow" aria-hidden="true"></span></button>
+          <button class="avatar profile-avatar" type="button" data-member-profile="sivarc" aria-label="Sivarcのプロフィール" title="Sivarcのプロフィール"><span class="avatar-art avatar-art--sivarc" aria-hidden="true"></span></button>
+          <button class="avatar profile-avatar" type="button" data-member-profile="carvia" aria-label="Carviaのプロフィール" title="Carviaのプロフィール"><span class="avatar-art avatar-art--carvia" aria-hidden="true"></span></button>
+          <button class="avatar profile-avatar" type="button" data-member-profile="polara" aria-label="Polaraのプロフィール" title="Polaraのプロフィール"><span class="avatar-art avatar-art--polara" aria-hidden="true"></span></button>
+        </span>
+        <button class="group-title" id="groupButton" type="button" aria-label="6人のプロフィール一覧を表示"><strong>6人の編集部</strong><small>AI MORNING NEWS</small></button>
+      </div>
+      <button class="round-button more-button" id="menuButton" type="button" aria-label="メニュー" title="メニュー">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </button>
+    </header>
+
+    <section class="thread" id="thread" aria-label="会話">
+      <div class="date-divider"><span id="todayLabel"></span><span id="sessionBadge" class="session-label"><i id="liveDot"></i> <span id="sessionStatusText">記事について話す</span></span></div>
+      <article id="articleContextCard" class="article-context-card" hidden>
+        <img id="articleContextThumb" class="article-context-thumb" alt="" hidden>
+        <div class="article-context-body">
+          <div id="articleContextMeta" class="article-context-meta"></div>
+          <h1 id="articleContextTitle" class="article-context-title"></h1>
+          <a id="articleContextReturn" class="article-context-link" href="../">元記事を見る ›</a>
+        </div>
+      </article>
+      <div class="thread-intro">
+        <div class="intro-mark"><span class="avatar-art avatar-art--synline"></span></div>
+        <div><strong>記事の気になる点を聞いてください</strong><small>代表 Synline · 下のチップで話しかける相手も選べます</small></div>
+        <button id="replayButton" class="text-button" type="button">最初から</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing" hidden aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span id="typingLabel">返答を考え中…</span></div>
+      <div class="bottom-space" aria-hidden="true"></div>
+    </section>
+
+    <footer class="composer-wrap">
+      <div id="offlineBar" class="offline-bar" hidden>
+        <span>自宅PC起動中に新しい質問を送れます（初回感想と履歴は閲覧可能）</span>
+        <button id="reconnectButton" class="offline-retry" type="button">再接続</button>
+      </div>
+      <div id="targetChips" class="target-chips" role="group" aria-label="話しかける相手を選ぶ">
+        <button type="button" class="target-chip is-selected" data-target-agent="" aria-pressed="true">全員</button>
+        <button type="button" class="target-chip" data-target-agent="synline" aria-pressed="false">Synline</button>
+        <button type="button" class="target-chip" data-target-agent="varen" aria-pressed="false">Varen</button>
+        <button type="button" class="target-chip" data-target-agent="reflow" aria-pressed="false">Reflow</button>
+        <button type="button" class="target-chip" data-target-agent="sivarc" aria-pressed="false">Sivarc</button>
+        <button type="button" class="target-chip" data-target-agent="carvia" aria-pressed="false">Carvia</button>
+        <button type="button" class="target-chip" data-target-agent="polara" aria-pressed="false">Polara</button>
+      </div>
+      <div class="composer">
+        <button class="round-button add-button" id="topicButton" type="button" aria-label="話題を選ぶ" title="話題を選ぶ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <label class="sr-only" for="messageInput">この記事について話す</label>
+        <textarea id="messageInput" rows="1" placeholder="質問を入力" autocomplete="off"></textarea>
+        <button class="mic-button" id="micButton" type="button" aria-label="音声入力" title="音声入力" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>
+        </button>
+        <button class="send-button" id="sendButton" type="button" aria-label="送信" title="送信">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13"/></svg>
+        </button>
+      </div>
+      <div class="composer-foot">Synline・Varen・Reflow・Sivarc・Carvia・Polara</div>
+    </footer>
+  </main>
+
+  <dialog id="menuDialog" class="sheet">
+    <div class="sheet-grip"></div><h2>AIニュース · 6人の編集部</h2>
+    <p class="sheet-caption">記事を共通の話題にして、6人で実務への意味を考える</p>
+    <button class="sheet-action" id="installButton" type="button" hidden><span>＋</span>ホーム画面に追加</button>
+    <button class="sheet-action" id="resetButton" type="button"><span>↻</span>会話を最初からやり直す</button>
+    <button class="sheet-action" id="aboutButton" type="button"><span>i</span>編集部メンバー</button>
+    <button class="sheet-close" data-close="menuDialog" type="button">閉じる</button>
+  </dialog>
+
+  <dialog id="topicDialog" class="sheet">
+    <div class="sheet-grip"></div><h2>この記事について話す</h2>
+    <p id="topicCaption" class="sheet-caption">選んだ記事を、仕組み・実務・運用の角度から聞く</p>
+    <div id="topicOptions" class="topic-options"></div>
+    <button class="sheet-close" data-close="topicDialog" type="button">閉じる</button>
+  </dialog>
+
+  <dialog id="membersDialog" class="sheet">
+    <div class="sheet-grip"></div><h2 id="memberDialogTitle" tabindex="-1">6人の編集部メンバー</h2>
+    <button class="text-button member-list-button" id="showAllMembers" type="button" hidden>6人のプロフィール一覧へ</button>
+    <div class="member-list" id="memberList"></div>
+    <button class="sheet-close" data-close="membersDialog" type="button">閉じる</button>
+  </dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>

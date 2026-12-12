@@ -34,7 +34,14 @@
   if(state.locked)return `<section class="quiz-box is-open" data-quiz-article="${esc(id)}"><div class="quiz-toolbar"><span>回答済み</span>${action('close','閉じる','quiz-text-button')}</div></section>`;
   const q=active.questions[state.index],selected=state.answers[state.index],answered=selected!==null,correct=answered&&selected===q.correct;
   const options=q.options.map((option,i)=>`<button type="button" class="quiz-option${answered&&i===q.correct?' is-correct':''}${answered&&i===selected&&i!==q.correct?' is-selected-wrong':''}" data-quiz-action="answer" data-choice="${i}" aria-pressed="${i===selected}" ${answered?'disabled':''}><span class="quiz-letter">${'ABCD'[i]}</span><span>${esc(option)}</span>${answered&&i===q.correct?'<span class="quiz-mark" aria-label="正解">✓</span>':''}</button>`).join('');
-  const explanation=answered?`<div class="quiz-explanation" data-quiz-result tabindex="-1" role="status"><strong>${correct?'正解':`正解は ${'ABCD'[q.correct]}`}</strong><p>${esc(q.optionReasons[selected])}</p><p>${esc(q.explanation)}</p></div><div class="quiz-bottom">${state.index===1?action('previous','‹ 前の問題','quiz-text-button'):''}${state.index===0?action('next','次の問題 <span aria-hidden="true">›</span>','quiz-next'):''}</div>`:'';
+  const allReasons=answered?q.options.map((opt,i)=>{
+   const tag=i===q.correct?'正解':i===selected?'選択':'';
+   const cls=i===q.correct?'is-correct':i===selected?'is-wrong':'';
+   const reason=Array.isArray(q.optionReasons)?q.optionReasons[i]:'';
+   return `<li class="${cls}"><div class="quiz-reason-head"><span class="quiz-letter">${'ABCD'[i]}</span><span>${esc(opt)}</span>${tag?`<em>${tag}</em>`:''}</div>${reason?`<p>${esc(reason)}</p>`:''}</li>`;
+  }).join(''):'';
+  const otherReasons=answered?`<details class="quiz-other-reasons"><summary>他の選択肢の解説を見る</summary><ul class="quiz-reasons-list">${allReasons}</ul></details>`:'';
+  const explanation=answered?`<div class="quiz-explanation" data-quiz-result tabindex="-1" role="status"><strong>${correct?'正解':`正解は ${'ABCD'[q.correct]}`}</strong><p>${esc(q.optionReasons[selected])}</p><p>${esc(q.explanation)}</p>${otherReasons}</div><div class="quiz-bottom">${state.index===1?action('previous','‹ 前の問題','quiz-text-button'):''}${state.index===0?action('next','次の問題 <span aria-hidden="true">›</span>','quiz-next'):''}</div>`:'';
   return `<section class="quiz-box is-open" data-quiz-article="${esc(id)}">${finish}<div class="quiz-toolbar"><span>${state.index+1} / 2</span>${action('close','閉じる','quiz-text-button')}</div><h3 class="quiz-question" id="quiz-question-${esc(id)}">${esc(q.prompt)}</h3><div class="quiz-options" role="group" aria-labelledby="quiz-question-${esc(id)}">${options}</div>${explanation}</section>`;
  }
  return {progress,answer,next,result,renderBadge,render};

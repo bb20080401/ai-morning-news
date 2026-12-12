@@ -32,3 +32,16 @@
 .quiz-finish.is-perfect .quiz-finish-icon{font-size:32px}.quiz-finish-sparkle{margin-left:auto;color:#b78620;font-size:25px}
 @keyframes quiz-award-in{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.quiz-finish.is-perfect{animation:none}}
+.quiz-other-reasons{margin:10px 0 4px;border:1px solid #dfe8e4;border-radius:10px;background:#f8fbfa;padding:2px 10px}
+.quiz-other-reasons summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:13px;font-weight:700;color:#246b5c;cursor:pointer;list-style:none}
+.quiz-other-reasons summary::-webkit-details-marker{display:none}
+.quiz-other-reasons summary::after{content:"▾";font-size:13px;transition:transform .16s}
+.quiz-other-reasons[open] summary::after{transform:rotate(180deg)}
+.quiz-reasons-list{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:8px}
+.quiz-reasons-list li{padding:8px 10px;border:1px solid #e1e9e6;border-radius:8px;background:#fff;font-size:13px;line-height:1.55}
+.quiz-reasons-list li.is-correct{border-color:#74b9a3;background:#f2faf6}
+.quiz-reasons-list li.is-wrong{border-color:#d4a78b;background:#fff8f2}
+.quiz-reason-head{display:flex;align-items:flex-start;gap:7px;font-weight:650;color:#1b3246}
+.quiz-reason-head em{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:11px;padding:1px 6px;border-radius:999px;background:#e8f0ed;color:#246354}
+.quiz-reasons-list li.is-wrong .quiz-reason-head em{background:#fbeadf;color:#864d28}
+.quiz-reasons-list p{margin:5px 0 0 30px;color:#475c6e;font-size:12.5px;line-height:1.55}
