@@ -3004,6 +3004,71 @@ globalThis.LEARNING_DATA = {
       "date_kind": "source",
       "event_key": "https://www.analyticsinsight.net/artificial-intelligence/why-the-semantic-layer-becomes-the-ai-layer-in-2027",
       "follows": []
+    },
+    "20261214-morning-1": {
+      "article_sha256": "d9672376ec687cb6982c3b2189e571cf67f0dc93a7ea61ec62f35256ac0d2a07",
+      "topic": "architecture",
+      "role": "recovery",
+      "short_title": "Grafana：観測モデルとAI自動検査",
+      "stage": "公式発表",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://itbrief.com.au/story/grafana-launches-ai-models-for-observability-checks",
+      "follows": [],
+      "team": "運用監視を自社実行モデルで担い、別の検査モデルでAIエージェントの全会話を自動採点する二層運用です。",
+      "customer_question": "エラーにならないAIの誤回答を、本番運用でどのように拾って人手確認へ回しますか？"
+    },
+    "20261214-morning-2": {
+      "article_sha256": "bf01a75dfe6b9a50b2356b39af6afff4a1a52b39f42ce5cb2938c8aeb5d3539a",
+      "topic": "insourcing",
+      "role": "platform",
+      "short_title": "Chrome Gemini：SKILL.mdと自動適用",
+      "stage": "機能展開",
+      "source_date": "2026-12-13",
+      "date_kind": "source",
+      "event_key": "https://tech.yahoo.com/ai/gemini/articles/google-makes-easier-automate-browser-214328479.html",
+      "follows": [],
+      "team": "現場担当者が会話からブラウザ用AIスキルを作り、SKILL.mdで再利用しつつ事前スキャンで安全を守る構成です。",
+      "customer_question": "現場が自作したSKILL.mdの自動適用範囲と、添付してよい社内資料の境界をどう管理しますか？"
+    },
+    "20261214-morning-3": {
+      "article_sha256": "1f50dd2d577d69481c71baa8fa6c9c518666f4f249d8b82c96a40ad3993e8047",
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "Group-IB：金融機関54時間AI侵入",
+      "stage": "事案公表",
+      "source_date": "2026-12-13",
+      "date_kind": "source",
+      "event_key": "https://wisevoter.com/world/2026/12/13/ai-agent-intrusion-financial-company-records",
+      "follows": [],
+      "team": "AIエージェントが侵入後の探索を自動加速させた実例であり、事実の境界を保ちつつ異常検知と区画分離を見直す材料です。",
+      "customer_question": "単一の認証経路から大量レコードへ到達できない区画分離と、短時間の異常アクセス自動遮断が入っていますか？"
+    },
+    "20261214-morning-4": {
+      "article_sha256": "0a5c7b81ef15c976b0c4d2ed2ad031f4ee98e852ad66663d8736d86b9e291661",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "StudioX：SHACL検証とSKOS語彙統合",
+      "stage": "公式発表",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://www.einnews.com/pr_news/959551919/studiox-ai-adds-w3c-shacl-and-skos-to-keep-ai-agent-data-true-to-the-model",
+      "follows": [],
+      "team": "AIエージェントの業務データ整合をW3C標準のSHACLとSKOSで外出しし、実行を止めずに不整合を報告する設計です。",
+      "customer_question": "AIエージェントのデータ不整合は『止めずに後で直す』業務と『即時ブロックする』業務をどう線引きしますか？"
+    },
+    "20261214-morning-5": {
+      "article_sha256": "65af6806e349675c9ac6f50bb0a1d0afa52044c72f7b98aa7102d587717ec8e8",
+      "topic": "society",
+      "role": "policy",
+      "short_title": "加州法案：AI計算資源の月次公開と制限",
+      "stage": "法案提出",
+      "source_date": "2026-12-13",
+      "date_kind": "source",
+      "event_key": "https://www.tokenpost.com/news/regulation/74328",
+      "follows": [],
+      "team": "AI出力の事後規制ではなく、開発に使う計算資源の配分公開と緊急ブレーキ権限を制度化しようとする動きです。",
+      "customer_question": "主要モデル提供元の規制や提供遅延が起きた場合でも業務を止めない代替モデル切替の計画はありますか？"
     }
   }
 };

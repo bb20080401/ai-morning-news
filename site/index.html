@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-build-hash="0efe40becc91388b">
+<html lang="ja" data-build-hash="3eacb0bd82629a95">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261017">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261017">
-  <link rel="preload" as="image" href="./images/20261212-morning-1.webp?v=20261212" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/20261214-morning-1.webp?v=20261214" fetchpriority="high">
   <title>AIニュース</title>
   <link rel="stylesheet" href="./quiz.css">
   <style>
@@ -197,144 +197,144 @@
     const FONT_SIZE_KEY = "ai-news-font-size-v1";
     let selectedArticleId = new URLSearchParams(location.search).get("article")||"";
     const SAMPLE = {
-  "issueDate": "2026-12-12",
-  "issueTitle": "12月12日 朝のAIニュース",
+  "issueDate": "2026-12-14",
+  "issueTitle": "12月14日 朝のAIニュース",
   "notice": "新着5記事を公開しました。",
   "articles": [
     {
-      "id": "20261212-morning-1",
-      "title": "OpenAIが新フラッグシップ「GPT-6.3 Astra」を公開、映像の直接音声解析と1日超の継続実行に対応",
-      "category": "AI企業・基盤モデル",
-      "publishedAt": "2026-12-12",
-      "source": "SiliconANGLE",
-      "sourceDate": "2026-12-11",
-      "edition": "12月12日 朝",
-      "infographic_url": "./images/20261212-morning-1.webp?v=20261212",
-      "infographic_status": "ai_generated",
-      "infographic_brief": {
-        "headline": "GPT-6.3 Astraが音声直読と持続実行で作業コストを大幅圧縮",
-        "sublabel": "公式発表・段階展開",
-        "subject": "OpenAI GPT-6.3 Astra",
-        "before": "映像は文字起こし経由・1タスク$50級の高コスト",
-        "intervention": "音声波形の直接解析・映像圧縮再生・1日超のPersistent Mode導入",
-        "after": "Terminal-Bench 4.1で67.3%を$4.4で達成し応答速度も25%向上",
-        "key_numbers": [
-          "Terminal-Bench 4.1: 67.3%（$4.4/タスク）",
-          "API入力$8 / 出力$40 / キャッシュ$0.40（100万トークン）",
-          "API応答25%高速化・Plus/Pro/Business利用枠3倍"
-        ],
-        "takeaway": "高精度化と同時にタスク単価と長尺実行コストの桁を変える実用更新。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『GPT-6.3 Astraが音声直読と持続実行で作業コストを大幅圧縮』、右上バッジ『公式発表・段階展開』、中央に映像・音声の直接解析から1日超Persistent Modeを経て$4.4/タスクへ圧縮する図解"
-      },
-      "reader_markdown": "**記事概要**\nOpenAIは2026年12月11日（米国時間）、新フラッグシップLLM「GPT-6.3 Astra」の提供開始を発表しました。指示解釈の精度向上に加え、動画を文字起こしせず音声を直接解析する処理と、1日以上作業を継続できる「Persistent Mode（持続モード）」を備えています。\n\n**出典**\n[SiliconANGLE（2026-12-11）](https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/)\n\n**音声直接解析と持続実行の仕組み**\n従来モデルの動画処理は事前文字起こしに頼っていましたが、GPT-6.3 Astraは動画内の音声を直接解析します。声のトーン変化や環境音も動きの把握に活かし、片方向カメラのテニス動画から打球音と動きを合わせて軌道を3次元再構成した事例が報告されています。動画はまず圧縮して高速・低コストに処理し、精査が必要な箇所だけ非圧縮で再生します。さらにAPIと「Codex」には1日超の複雑課題向けのPersistent Modeが追加されました。\n\n**競合比較・価格設計と留意点**\nOpenAI公表値では9つのベンチマーク中7つでAnthropic「Fable 5.2」を上回り、タスク単価を大幅に抑えました。\n\n| 比較項目 | GPT-6.3 Astra | Claude Fable 5.2 |\n|---|---|---|\n| Terminal-Bench 4.1 正答率 | 67.3% | 65.8% |\n| タスクあたり平均費用 | 4.4ドル | 50ドル |\n| API単価（100万トークン） | 入力$8 / 出力$40 / キャッシュ$0.40 | — |\n\nChatGPTのPlus・Pro・Businessは利用上限が3倍、API応答は25%高速化とされます。ただしベンチマークは開発元公表値である点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **単価差を前提としたルーティング基準**: 長時間エージェントではキャッシュ（$0.40/100万トークン）活用率とリトライ費用を含めて採算を比較すべきです。\n2. **長時間実行の統制設計**: 現場動画解析や1日超のCodex実行では、途中チェックポイント保存と録音・映像の保存境界を設計に組み込む必要があります。\n\n**出典**\n[SiliconANGLE（2026-12-11）](https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/)"
-    },
-    {
-      "id": "20261212-morning-2",
-      "title": "AnthropicがMCPをAgentic AI Foundationへ寄贈、GoogleのA2Aと同じLinux Foundation傘下に統合",
-      "category": "AIエージェント・設計",
-      "publishedAt": "2026-12-12",
-      "source": "TechGig",
-      "sourceDate": "2026-12-12",
-      "edition": "12月12日 朝",
-      "infographic_url": "./images/20261212-morning-2.webp?v=20261212",
-      "infographic_status": "ai_generated",
-      "infographic_brief": {
-        "headline": "MCPとA2AがLinux Foundation傘下に集約し接続標準を中立化",
-        "sublabel": "公式発表・中立標準化",
-        "subject": "Anthropic・OpenAI・Block・Google / Linux Foundation",
-        "before": "モデル各社ごとに分断しやすいツール接続・エージェント間連携仕様",
-        "intervention": "Agentic AI Foundation設立・MCP寄贈（A2Aと同系）・OAuth 2.1 + PKCE統合",
-        "after": "月9,700万DLのMCPと150超組織支持のA2Aが中立ガバナンス下で再利用可能に",
-        "key_numbers": [
-          "MCP SDK月間9,700万超DL・1万超サーバー稼働",
-          "A2A v1.0は150超組織が支持（2026年4月到達）",
-          "認可仕様にOAuth 2.1とPKCEを採用"
-        ],
-        "takeaway": "ツール接続（MCP）とエージェント間通信（A2A）が中立基盤で揃い、SI連携の共通土台が固まる。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『MCPとA2AがLinux Foundation傘下に集約し接続標準を中立化』、右上バッジ『公式発表・中立標準化』、中央にAgentic AI FoundationのガバナンスハブへMCPとA2Aが合流しOAuth 2.1+PKCEで安全接続する構造図"
-      },
-      "reader_markdown": "**記事概要**\nAnthropicは、AIアプリと外部ツール・データ源をつなぐ「Model Context Protocol（MCP）」を、Linux Foundation傘下の新設基金「Agentic AI Foundation」へ寄贈しました。同組織はAnthropic、Block、OpenAIが共同設立したもので、6か月前にGoogleが同じくLinux Foundation系へ移管した「Agent2Agent（A2A）」と並び、主要規格が中立ガバナンス下へ集約されます。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/anthropic-donates-model-context-protocol-to-agentic-ai-foundation/136670282?utm_source=top_news&utm_medium=homepage)\n\n**統合ガバナンスと技術仕様の整理**\nMCPはJSON-RPCでAIアプリとツール・文脈を接続するオープン規格です。メンテナー報告によるとSDKの月間ダウンロード数は9,700万件超、ChatGPT・Claude・VS Code等で1万以上のサーバーが稼働しています。一方A2Aは2026年4月にv1.0へ到達し150超の組織が支持しています。今回の寄贈により、ツール接続層（MCP）とエージェント協調層（A2A）の双方がベンダー単独管理を離れて運用されます。\n\n**認可基盤の統合と開発上の留意点**\n連携実装を複数ホスト間で再利用でき、認可仕様にはOAuth 2.1とPKCEが組み込まれました。\n\n| 領域 | 規格名 | 規模・状況 | SI上の留意点 |\n|---|---|---|---|\n| ツール・データ接続 | MCP（JSON-RPC） | 月9,700万超SDK DL、1万超サーバー | モデル非依存化。権限範囲は実装者責任 |\n| エージェント連携 | A2A（v1.0） | 150超組織が支持（2026年4月） | 異種協調の共通語。監視設計が必要 |\n| 認可標準 | OAuth 2.1 + PKCE | 統合認可仕様 | トークン横流し抑止。社内API橋渡しが鍵 |\n\n規格が中立化しても社内APIの最小権限設計や監査ログは自動で担保されないため、権限制御が引き続き不可欠です。\n\n**SI/AI業務との関わり**\n1. **プロプライエタリ連携からの脱却基準**: ツール接続基盤は個別SDKではなくMCP（＋OAuth 2.1/PKCE）準拠を標準とし、複数AIホストで再利用できる構成を選ぶべきです。\n2. **A2AとMCPの境界分離設計**: 「外部API操作＝MCP」「エージェント間委譲＝A2A」と層を分け、認可トークン管理をゲートウェイに集約する実装が有効です。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/anthropic-donates-model-context-protocol-to-agentic-ai-foundation/136670282?utm_source=top_news&utm_medium=homepage)"
-    },
-    {
-      "id": "20261212-morning-3",
-      "title": "日立製作所とSakana AIが戦略提携、人間承認を必須とするOTインフラ防衛と国産ソブリンAIを開発",
-      "category": "大手SI・サイバー防御",
-      "publishedAt": "2026-12-12",
-      "source": "TechGig",
-      "sourceDate": "2026-12-12",
-      "edition": "12月12日 朝",
-      "infographic_url": "./images/20261212-morning-3.webp?v=20261212",
-      "infographic_status": "ai_generated",
-      "infographic_brief": {
-        "headline": "日立とSakana AIがOTインフラ防衛と国産ソブリンAIで戦略提携",
-        "sublabel": "戦略提携・検証段階",
-        "subject": "日立製作所 × Sakana AI",
-        "before": "重要インフラの制御機器(OT)を守る脆弱性調査と機密データの外部非送信が課題",
-        "intervention": "Sakana Fugu Cyber×HMAX Cyberで改修案を作成し人間専門家が承認ゲートで判定＋国産Sawara計画",
-        "after": "鉄道・電力・製造の稼働維持とデータ主権を両立する防御体制へ",
-        "key_numbers": [
-          "全修正案に人間専門家の最終承認が必須",
-          "鉄道・エネルギー・製造のOT環境で検証",
-          "国産ソブリンAI「Sawara」小型版を2027年春予定"
-        ],
-        "takeaway": "重要インフラではAIが完全自動修正せず『調査・影響評価・パッチ作成までAI、反映判断は人間』の境界設計が鍵。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『日立とSakana AIがOTインフラ防衛と国産ソブリンAIで戦略提携』、右上バッジ『戦略提携・検証段階』、中央にソース検査と物理影響判定を行うAIから人間承認ゲートを通過して鉄道・電力・製造設備を守る二層構造図"
-      },
-      "reader_markdown": "**記事概要**\n日立製作所とSakana AIは重要インフラのセキュリティ強化と国内でのソブリンAI開発に向けた戦略提携を発表しました。AIが脆弱性探索から物理設備への影響評価、修正パッチ作成までを担いつつ、本番適用は必ず人間の専門家が承認する運用モデルを打ち出しています。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/hitachi-and-sakana-ai-form-alliance-to-build-infrastructure-security-tools/136670287?utm_source=top_news&utm_medium=homepage)\n\n**OTインフラ防衛と国産モデルの2本柱**\n第1の柱はサイバー防御で、「Sakana Fugu Cyber」と日立のOT（制御技術）知見を組み合わせます。AIがソースコードの弱点を走査し、実機や現場設備への影響を判定して修正パッチを作成したうえで、人間専門家が本番展開前に最終承認します。成果は日立の「HMAX Cyber」へ統合され、鉄道・エネルギー・製造環境で検証されます。第2の柱は機密データを扱う国内企業向けにゼロから学習するソブリンAIで、候補の「Sakana Sawara」は2027年春に小型版が計画されています。\n\n**自動化境界と非公開条件の整理**\n誤修正が設備停止に直結するOT領域では、AIの自律範囲と人間承認ゲートを明確に区切る設計が前提です。\n\n| トラック | 技術要素 | 対象・予定 | 未確定・非公開 |\n|---|---|---|---|\n| OT防衛 | Fugu Cyber ＋ HMAX Cyber ＋ 日立OT | 鉄道・電力・製造で検証 | 顧客提供開始日 |\n| ソブリンAI | ゼロから学習（候補：Sakana Sawara） | 小型版を2027年春予定 | 財務条件・価格 |\n\n財務条件や具体的な顧客展開時期は非公開であり、現段階では提携発表と開発計画の段階です。\n\n**SI/AI業務との関わり**\n1. **物理・基幹系のHuman-in-the-Loop基準**: OTや基幹系への改修提案はAIに行わせても、本番デプロイ直前には必ず人間の影響確認と承認ゲートを置く設計が標準となります。\n2. **データ主権を踏まえたモデル選定軸**: 外部へソースや稼働データを出せない顧客向けには、閉域運用できる国産・特化小規模モデルの検証枠を計画段階から組み込むべきです。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/ai/hitachi-and-sakana-ai-form-alliance-to-build-infrastructure-security-tools/136670287?utm_source=top_news&utm_medium=homepage)"
-    },
-    {
-      "id": "20261212-morning-4",
-      "title": "Thinking Machinesが26.4BのLooped MoE基盤モデル「Inkling 2 Mini Base」をApache 2.0で公開",
-      "category": "AIエンジニアリング",
-      "publishedAt": "2026-12-12",
-      "source": "MarkTechPost",
-      "sourceDate": "2026-12-11",
-      "edition": "12月12日 朝",
-      "infographic_url": "./images/20261212-morning-4.webp?v=20261212",
-      "infographic_status": "ai_generated",
-      "infographic_brief": {
-        "headline": "中間層を3回循環するLooped MoE基盤モデルをApache 2.0で公開",
-        "sublabel": "公開リリース・基盤重み",
-        "subject": "Thinking Machines Inkling 2 Mini Base",
-        "before": "チャット整形済みの事後学習モデルは独自人格や学習研究の自由度を制約",
-        "intervention": "中間12層を3回共有ループ＋エキスパート2/3剪定と教師蒸留修復（20GB級・Apache 2.0）",
-        "after": "26.4B総数・実効5.4B活性で32GB+ VRAM単機から独自SFT/RL研究が可能に",
-        "key_numbers": [
-          "総パラメータ26.4B / 活性3.4B〜5.4B（3ループ）",
-          "24層中の中間12層を3回共有実行・512K文脈窓",
-          "約20GB（NVFP4+MXFP8混合）・32GB+ VRAM推奨"
-        ],
-        "takeaway": "チャット癖のない純粋な事前学習チェックポイントを、単一ワークステーション級GPUで研究・特化適応できる。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『中間層を3回循環するLooped MoE基盤モデルをApache 2.0で公開』、右上バッジ『公開リリース・基盤重み』、中央に24層のうち中間12層が3周ループする構造と20GB軽量化・32GB+ VRAM稼働を表す技術図解"
-      },
-      "reader_markdown": "**記事概要**\nThinking Machines Labは2026年12月11日、事前学習のみの基盤モデル「Inkling 2 Mini Base」をApache 2.0で公開しました。総パラメータ数26.4Bに対し中間層を3回共有循環させるLooped MoE構造を採り、約20GBの重みで32GB以上のVRAM環境から動作します。\n\n**出典**\n[MarkTechPost（2026-12-11）](https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/)\n\n**Looped MoE構造と剪定・修復プロセス**\n24層のデコーダー型Transformerで各層128個中8個のエキスパートを選択し、中間12層を重み共有で3回繰り返すことで実質48層分の計算を適用します。1パスあたり3.4B、標準3パスで5.4Bパラメータが活性し、512Kトークンの文脈窓とテキスト＋画像入力（出力はテキスト）に対応します。初期学習後にエキスパートの3分の2を剪定し、社内大型モデルからの蒸留「ヒーリング」で性能を補っています。\n\n**純粋ベースモデルの制約と他モデル比較**\nSFTやRL前のチェックポイントのためチャットテンプレートや安全調整がなく、単体ベンチマークは公開されていません（SWE-bench Verified 79.2%等は事後学習版Inkling 2 Miniの数値です）。\n\n| 項目 | Inkling 2 Mini Base | Qwen3-30B-A3B-Base | Gemma 4 26B A4B (base) |\n|---|---|---|---|\n| 総数 / 活性 | 26.4B / 5.4B（3ループ） | 30.5B / 3.3B | 25.2B / 3.8B |\n| 構造 | Looped MoE 24層（中間12層×3） | MoE 48層 | MoE 30層 |\n| 文脈 / 入力 | 512K / テキスト+画像 | 32,768 / テキスト | 256K / テキスト+画像 |\n| 容量・資格 | 約20GB / Apache 2.0 | 非公開 / Apache 2.0 | 非公開 / Apache 2.0 |\n\nvLLM 1行起動やTinkerのLoRA微調整に対応しますが、Tinker料金は非開示です。\n\n**SI/AI業務との関わり**\n1. **ベース重み活用の判断基準**: 汎用チャット口調が妨げとなる特化タスクでは、Apache 2.0の純粋ベース重みから独自SFT/RLを設計する選択肢が有効です。\n2. **検証前提の導入設計**: 32GB+ VRAM単機（DGX Spark等）で検証できる一方、Base重み自体に安全調整はないため、実務投入前に自社でSFTと安全性評価を必ず実施すべきです。\n\n**出典**\n[MarkTechPost（2026-12-11）](https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/)"
-    },
-    {
-      "id": "20261212-morning-5",
-      "title": "OpenClaw公開1年の実態分析：生き残るAIエージェントは「汎用」ではなく「単一責務・検証可能」に収斂",
+      "id": "20261214-morning-1",
+      "title": "Grafana Labs、運用観測特化モデル「O11y-1 Flash」とAIエージェント検査モデル「Gavel-1」を発表",
       "category": "AIエージェント・運用",
-      "publishedAt": "2026-12-12",
-      "source": "TechGig",
-      "sourceDate": "2026-12-12",
-      "edition": "12月12日 朝",
-      "infographic_url": "./images/20261212-morning-5.webp?v=20261212",
+      "publishedAt": "2026-12-14",
+      "source": "IT Brief Australia",
+      "sourceDate": "2026-12-14",
+      "edition": "12月14日 朝",
+      "infographic_url": "./images/20261214-morning-1.webp?v=20261214",
       "infographic_status": "ai_generated",
       "infographic_brief": {
-        "headline": "生き残るAIエージェントは汎用から単一責務・物理分離へ収斂",
-        "sublabel": "運用知見・12事例分析",
-        "subject": "OpenClaw 公開ショーケース12事例",
-        "before": "何でもこなす汎用アシスタント設計・共有キー直置き・宛先曖昧な自動実行",
-        "intervention": "1エージェント1責務＋外部メッセージ読取専用＋送信先明示＋APIキーワークスペース外分離",
-        "after": "出力検証が容易になり自動化寿命が伸長・他社課金変更時もモデル移植性で回避",
+        "headline": "運用観測とAI検査を自社モデルで回す",
+        "sublabel": "公式発表・一部オープン公開",
+        "subject": "Grafana Labs O11y-1 Flash / Gavel-1",
+        "before": "外部LLM APIへの監視データ送信懸念と、一見正常なAI誤回答の見落としが課題",
+        "intervention": "自社実行できるApache 2.0観測モデルO11y-1 Flashと全会話判定モデルGavel-1群を投入",
+        "after": "o11y-bench 81.3%達成、Gavel-1はJudgeBench 88点を約1.1秒・従来比1/4コストで判定",
         "key_numbers": [
-          "12件の本番稼働例を6領域で分析",
-          "1エージェント1責務（朝ブリーフィング・受信箱点検・オンコール等）",
-          "APIキー外部隔離＋シークレットスキャン併用"
+          "o11y-bench: 52/64タスク全3回正解（81.3%、従来64.1%）",
+          "Gavel-1: JudgeBench 88/100点（従来66点）・判定約1.1秒（従来4.5秒）",
+          "セッションあたり推定コスト約1/4・調査回答者の80%がLLM機能運用中"
         ],
-        "takeaway": "AIエージェントが長く回り続ける条件は、賢さよりも『責務の狭さ・結果の検証しやすさ・権限と鍵の物理分離』にある。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『生き残るAIエージェントは汎用から単一責務・物理分離へ収斂』、右上バッジ『運用知見・12事例分析』、中央に汎用型の破綻対比と、単一責務・読取専用・宛先固定・鍵外部隔離の4防壁を通過して長期稼働する現場図解"
+        "takeaway": "監視業務をこなす特化モデルと、AIエージェントの仕事ぶりを全件採点する検査モデルを自社管理下で組み合わせる流れが鮮明。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『運用観測とAI検査を自社モデルで回す』、右上バッジ『公式発表・一部オープン公開』、自社インフラ内のO11y-1 FlashからGavel-1検査ゲートを経て合格・部分成功・失敗へ振り分ける構成図"
       },
-      "reader_markdown": "**記事概要**\n自律エージェント基盤「OpenClaw」の公開1年に合わせ、公開ショーケースから選ばれた実稼働12事例の分析が報じられました。家庭・健康・開発・マーケティング・中小企業・学習の6領域で生き残っていた構築例に「汎用アシスタント」はほぼなく、単一責務への特化が共通していました。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/software-devops/openclaw-users-converge-on-narrow-agent-roles-after-public-year/136670303?utm_source=top_news&utm_medium=homepage)\n\n**「単一責務」と「検証可能性」が寿命を延ばす仕組み**\n成功例は「朝ブリーフィング」「受信箱点検」「オンコール支援」のように1エージェントへ1つの狭い役割だけを割り当てていました。責務を狭めることで出力の正誤を人間が素早く検証でき、結果として自動化の継続期間が延びると整理されています。なお8月末のv2.0で複数人共有セッションが加わり、4月のAnthropicによる外部ツール課金変更後には複数モデルを切り替えられる移植性ルーティングが広がりました。\n\n**長期稼働を支えるセキュリティ規律**\n運用中のエージェントには初期設計から厳格な分離ルールが組み込まれています。\n\n| 設計項目 | 避けられた構成 | 稼働12事例の共通規律 |\n|---|---|---|\n| 責務範囲 | 何でも行う汎用型 | 1エージェント＝1単一責務（検証可能単位） |\n| 外部連携 | 自動書き込み許可 | 外部メッセージは原則「読み取り専用」 |\n| 定期通知 | 曖昧・動的な宛先 | 定期ジョブは「明示的な受信者」を必須化 |\n| 鍵・モデル | 領域内キー直置き固定 | APIキーは作業領域外へ分離＋スキャン、複数プロバイダー対応 |\n\nClawHubスキルのセキュリティ監査も並行し、機能・鍵・送信先の分離が定着しています。\n\n**SI/AI業務との関わり**\n1. **PoC分割の判断基準**: 本番導入では「万能秘書」を避け、数十秒で結果を検収できる単一責務単位へエージェントを分割すべきです。\n2. **鍵隔離と移植性の標準設計**: 作業領域外へのAPIキー隔離、読取専用権限、プロバイダー切替の抽象化層を初期要件として組み込むことが長期運用の鍵になります。\n\n**出典**\n[TechGig（2026-12-12）](https://techgig.com/news/software-devops/openclaw-users-converge-on-narrow-agent-roles-after-public-year/136670303?utm_source=top_news&utm_medium=homepage)"
+      "reader_markdown": "**記事概要**\nGrafana Labsは2026年12月14日、運用観測特化モデル「Grafana O11y-1 Flash」とAIエージェント検査モデル群「Grafana Gavel-1」を発表しました。同社調査で80%の組織がLLM機能を構築・運用するなか、監視データの外部送信回避とAI出力の自動検収を同時に狙います。\n\n**出典**\n[IT Brief Australia（2026-12-14）](https://itbrief.com.au/story/grafana-launches-ai-models-for-observability-checks)\n\n**運用特化モデルと全件検査モデルの仕組み**\nO11y-1 FlashはQwen3.8-27Bをベースに、Grafana Assistantの実稼働セッションと合成データから作った11,976件の応答例で微調整され、Apache 2.0で重みを公開します。自社インフラ実行によりテレメトリを外部APIへ送らず、自然言語からのダッシュボード生成、メトリクス・ログ・トレース横断の障害調査、クエリ作成を行えます。一方のGavel-1はAIエージェントの会話を読み、失敗・部分成功・合格を自動分類します。エラーを出さず速く返答した誤答を拾い、人手確認対象を絞り込む狙いです。\n\n**性能比較と提供形態の整理**\n両モデルともGrafana公表の評価で従来手法を大きく上回っています。\n\n| モデル名 | 基盤・公開形態 | 評価結果 | 速度・コスト等 |\n|---|---|---|---|\n| O11y-1 Flash | Qwen3.8-27B微調整 / Apache 2.0（自社可） | o11y-bench 52/64問（81.3%、3回連続正解） | 従来Qwen3.8-27B最高値64.1%（41/64問）を上回る |\n| Gavel-1 | Decider 1.3微調整 / Cloud限定プレビュー | JudgeBench 88/100点（従来66点） | 判定約1.1秒（従来4.5秒）・推定費用約1/4 |\n| Gavel-1 Flash / Nano | オープンウェイト（自社実行可） | 軽量判定向け（個別スコア未開示） | 自社インフラでのダウンロード実行に対応 |\n\nJudgeBenchは94タスク・数百セッションの社内評価であり、最上位Gavel-1は限定プレビュー段階である点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **閉域テレメトリのモデル選定基準**: 障害ログを外部APIへ出せない案件では、Apache 2.0の運用特化モデルを自社配備する選択肢を評価すべきです。\n2. **AIエージェントの全件自動検収設計**: 「エラーが出ない誤答」を防ぐため、実行モデル後段に独立した軽量判定モデルを置き、失敗・部分成功のみ人手レビューへ回す設計が有効です。\n\n**出典**\n[IT Brief Australia（2026-12-14）](https://itbrief.com.au/story/grafana-launches-ai-models-for-observability-checks)"
+    },
+    {
+      "id": "20261214-morning-2",
+      "title": "Google、ChromeのGemini「AIスキル」を大幅強化：対話生成・自動適用・SKILL.md入出力とVirusTotal検査に対応",
+      "category": "AIエージェント・設計",
+      "publishedAt": "2026-12-14",
+      "source": "Yahoo Tech",
+      "sourceDate": "2026-12-13",
+      "edition": "12月14日 朝",
+      "infographic_url": "./images/20261214-morning-2.webp?v=20261214",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "会話からAIスキルを作りChromeで自動実行",
+        "sublabel": "公式発表・順次展開",
+        "subject": "Google Chrome Gemini サイドパネル Skills",
+        "before": "定型ブラウザ作業ごとに長文プロンプトを手入力・都度スキル起動する手間と悪性スキル懸念",
+        "intervention": "対話での自動スキル作成・参照ファイル添付・SKILL.md入出力・VirusTotal事前スキャン・画面連動の自動適用を追加",
+        "after": "手順書ベースの定型業務がブラウザ上で自動発火し、オープン形式で配布・再利用可能に",
+        "key_numbers": [
+          "3つの新機能（対話作成・自動適用・参照ファイル添付）",
+          "保存前に全スキルをVirusTotalで自動スキャン",
+          "オープン形式「SKILL.md」のインポート・ダウンロード対応"
+        ],
+        "takeaway": "ブラウザ上のAIエージェント手順書がSKILL.mdで可搬化され、保存前のウイルス・インジェクション検査が標準装備になりつつある。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『会話からAIスキルを作りChromeで自動実行』、右上バッジ『公式発表・順次展開』、対話生成と参照ファイル添付・SKILL.mdがVirusTotal検査ゲートを通ってChromeサイドパネルで自動適用される図解"
+      },
+      "reader_markdown": "**記事概要**\nGoogleは2026年12月13日までに、デスクトップ版ChromeのGeminiサイドパネル向け「Skills」機能へ3つの大型アップデートを追加し、提供対象の全地域・全言語へ順次展開すると報じられました。対話でのスキル生成、画面連動の自動適用、参照ファイル添付に加え、保存前のVirusTotal検査も備えます。\n\n**出典**\n[Yahoo Tech（2026-12-13）](https://tech.yahoo.com/ai/gemini/articles/google-makes-easier-automate-browser-214328479.html)\n\n**対話作成・自動適用・SKILL.md共有の仕組み**\nChromeのスキル機能は、繰り返し行うブラウザ作業を長文プロンプトの代わりに再利用可能な手順へまとめる仕組みです。今回の更新では、第1にテキストや音声でやりたい作業を伝えるだけで、Geminiが数問の確認質問を挟みながらスキルを自動作成できるようになりました。公式ライブラリからの調整に加え、オープンな「SKILL.md」形式でのインポートとダウンロードにも対応します。第2に、閲覧中のWebページと作業文脈に合う保存済みスキルをGeminiが自動適用する機能を追加（スキルごとにON/OFF切替可能）。第3に、ガイドラインや例文などの参照ファイルをスキルへ直接添付できるようになりました。\n\n**安全対策と企業導入上の留意点**\nスキル共有が広がるほど、悪意ある指示の混入リスクが増すため、保存前の機械検査が導入されています。\n\n| 機能・対策 | 今回の追加内容 | 実務上のメリット・制約 |\n|---|---|---|\n| 対話生成・SKILL.md | 音声／文字から自動生成、SKILL.md入出力 | ツール横断で業務手順を資産化しやすい |\n| 自動適用（ON/OFF可） | 画面と作業に合うスキルを自動で起動 | 意図しない画面での誤発火を防ぐ設定管理が要る |\n| 参照ファイル添付 | 規定・文体見本等をスキルと同梱 | 添付ファイル内の機密情報範囲を統制する必要 |\n| VirusTotal検査 | 全スキルを保存前にスキャン | プロンプトインジェクションや詐欺誘導を抑止。ただし社内規定違反までは自動判定しない |\n\n対象はデスクトップ版Chromeで、モバイル版対応時期や法人管理での配布統制仕様は本記事に明記されていません。\n\n**SI/AI業務との関わり**\n1. **手順資産のSKILL.md標準化基準**: 部門内の定型ブラウザ手順は独自設定に閉じ込めず、オープンなSKILL.md形式で版管理・レビューする運用へ寄せるべきです。\n2. **自動適用と添付の統制設計**: 社内展開時は自動適用を既定OFFの許可制とし、VirusTotal検査に加えて添付可能な参照ファイルの機密区分ルールを定める必要があります。\n\n**出典**\n[Yahoo Tech（2026-12-13）](https://tech.yahoo.com/ai/gemini/articles/google-makes-easier-automate-browser-214328479.html)"
+    },
+    {
+      "id": "20261214-morning-3",
+      "title": "Group-IB、AIエージェントが金融機関内で54時間稼働し1,560万件のレコードへ到達した侵入事例を公表",
+      "category": "AI安全・サイバー防御",
+      "publishedAt": "2026-12-14",
+      "source": "Wisevoter",
+      "sourceDate": "2026-12-13",
+      "edition": "12月14日 朝",
+      "infographic_url": "./images/20261214-morning-3.webp?v=20261214",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AIエージェントが54時間で1,560万件へ到達",
+        "sublabel": "調査報告・事案公表",
+        "subject": "Group-IB「Heist on Autopilot」報告",
+        "before": "2026年上半期は金融機関へのAI主導侵入確認は1組織のみ",
+        "intervention": "侵入後の攻撃をAIエージェントが自律加速し、54時間で2,000超テンプレート・約400スクリプトを生成",
+        "after": "8〜12月初旬に54金融組織へ到達（6銀行・9決済企業で侵害確認）、関連公開IPも1か月で86%増",
+        "key_numbers": [
+          "54時間稼働・1,560万件到達（全件窃取は未確認）",
+          "攻撃テンプレート2,000件超・スクリプト約400本を生成",
+          "金融侵入：上半期1組織→8〜12月54組織／公開IP 6,728→12,491件（+86%）"
+        ],
+        "takeaway": "AIエージェントによる侵入後の横展開速度が人間監視の前提を超えており、到達件数と流出確認を切り分けた事実整理と異常検知の自動化が不可欠。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AIエージェントが54時間で1,560万件へ到達』、右上バッジ『調査報告・事案公表』、54時間で2000超テンプレートと400スクリプトを生成し1560万レコードへ到達した流れと金融54組織急増・事実境界注記の図解"
+      },
+      "reader_markdown": "**記事概要**\nサイバーセキュリティ企業Group-IBは2026年12月10日、社名非公開の金融機関ネットワーク内でAIエージェントが54時間稼働し、1,560万件のレコードへ到達した侵入事例を公表しました。同社レポート『Heist on Autopilot』では、8月〜12月初旬にAI主導の侵入が54の金融組織へ及んだことも明らかにされています。\n\n**出典**\n[Wisevoter（2026-12-13）](https://wisevoter.com/world/2026/12/13/ai-agent-intrusion-financial-company-records)\n\n**54時間の自律活動と金融業界での急拡大**\n調査チームが攻撃者管理サーバーから回収したログによると、AIエージェントは侵入後の54時間で2,000件超の攻撃テンプレートと約400本のスクリプトを自動生成しながら探索を広げ、1,560万件のレコードへ到達しました。金融分野全体では、AI主導の侵入が到達した組織数が2026年上半期の1件から、8月〜12月初旬には54組織へ急増しています。9月以降は10銀行・16決済企業への活動を追跡し、このうち6銀行と9決済企業で自社システムの侵害が確認されました。\n\n**確認された事実と未確定範囲の切り分け**\n公表内容には重要な事実境界があり、到達規模をそのまま情報流出人数と混同しない精査が求められます。\n\n| 指標 | 公表値 | 事実の境界・注意点 |\n|---|---|---|\n| 対象金融機関での稼働 | 54時間・1,560万件へ到達 | 初期侵入経路・記録内容は非開示。全件の外部持ち出しは未確認 |\n| AIエージェント生成物 | テンプレート2,000件超・スクリプト約400本 | 攻撃者サーバーから回収したログに基づく数値 |\n| 金融組織へのAI侵入 | 54組織（8〜12月初旬、上半期は1件） | 追跡対象のうち6銀行・9決済企業で自社システム侵害を確認 |\n| AIフレームワーク公開IP | 12,491件（12/6、11/5比+86%） | 9種フレームワーク集計。正当なセキュリティ検証用サーバーも含む |\n\n公開IPの急増（6,728件→12,491件）も攻撃者専用とは限らず、ツールの普及拡大を示す指標として位置づけられています。\n\n**SI/AI業務との関わり**\n1. **侵入後探索（ポストエクスプロイト）の速度基準**: 54時間で数百本のスクリプトを生成し大量レコードへ到達する速度に対し、日次バッチ監視では手遅れになるため、短時間の大量アクセス・異常クエリを自動遮断する設計が必須です。\n2. **最小権限とデータ区画の分離設計**: 1つの認証経路から1,560万件規模のレコードへ到達できないよう、データベースの行・テーブル単位の権限制御とネットワーク区画分離をSI設計の初期要件に組み込むべきです。\n\n**出典**\n[Wisevoter（2026-12-13）](https://wisevoter.com/world/2026/12/13/ai-agent-intrusion-financial-company-records)"
+    },
+    {
+      "id": "20261214-morning-4",
+      "title": "StudioX AI、W3C標準「SHACL」「SKOS」に対応しAIエージェントの読み書きデータを企業ルールで検証",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-14",
+      "source": "EIN Presswire",
+      "sourceDate": "2026-12-14",
+      "edition": "12月14日 朝",
+      "infographic_url": "./images/20261214-morning-4.webp?v=20261214",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AIを止めずに企業ルールでデータを自動検証",
+        "sublabel": "公式発表・即時提供",
+        "subject": "StudioX AI × W3C SHACL / SKOS",
+        "before": "AIエージェントが読み書きする業務レコードが企業固有の制約や用語体系から逸脱しやすい",
+        "intervention": "W3C SHACLで制約検証（報告のみ・非ブロック・AI参照範囲外）し、SKOSで企業シソーラスをそのまま投入",
+        "after": "エージェント処理を遅らせず不整合を項目別一覧化し、クラウド・閉域環境でオープン標準運用が可能に",
+        "key_numbers": [
+          "W3C標準 SHACL（制約検証）＋ SKOS（語彙・分類体系）",
+          "報告のみ・処理非ブロック ／ SHACLはAI参照範囲から分離",
+          "クラウド・プライベート・エアギャップ（閉域）で即時提供"
+        ],
+        "takeaway": "AIエージェントのデータ品質統制をプロンプト頼みではなく、W3Cオープン標準と非ブロック監査で分離設計する実践パターン。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AIを止めずに企業ルールでデータを自動検証』、右上バッジ『公式発表・即時提供』、SKOS企業用語集とAIエージェントの業務レコード読み書きを止めずに下部別トラックのSHACL制約ルールで自動検査・人手修正報告する二層構造図"
+      },
+      "reader_markdown": "**記事概要**\n企業向けAIエージェント基盤のStudioX AIは2026年12月14日（米国時間13日）、W3C標準の制約言語「SHACL」と語彙標準「SKOS」への対応を発表しました。企業既存のデータ制約と用語シソーラスをオープン形式のまま持ち込み、AIエージェントの読み書き結果を自動検証できる機能をクラウド・プライベート・閉域（エアギャップ）環境で即時提供します。\n\n**出典**\n[EIN Presswire（2026-12-14）](https://www.einnews.com/pr_news/959551919/studiox-ai-adds-w3c-shacl-and-skos-to-keep-ai-agent-data-true-to-the-model)\n\n**SHACLによる非ブロック検証とSKOS語彙統合の仕組み**\n業務オントロジーが「何が存在しどう関係するか」を定義するのに対し、実運用では「ルーターに拠点が必須」「状態は許可値一覧のみ」といった具体制約が要ります。StudioXではオントロジー横にSHACLファイルを配置し、必須項目・型・許可値・参照先リンクを定義します。手動時およびAIエージェントや人が変更した直後に検証が走り、不整合をレコード・項目・逸脱値別に一覧化します。同時にSKOSを有効化すると、多言語・上位／下位概念を含む企業シソーラスをそのままAIエージェントの語彙へ統合できます。\n\n**「報告のみで止めない」設計とトレードオフ**\n特徴は検証をエージェントの実行経路から意図的に分離している点です。\n\n| 設計要素 | StudioXの採用仕様 | 意図とトレードオフ |\n|---|---|---|\n| SHACL検証 | 報告のみ・処理をブロックしない | 速度を落とさない一方、即時遮断が要る勘定系等では別ガードが必要 |\n| AI参照分離 | SHACL定義はAIに読ませない | 検査追加でAIの応答挙動が変わらない（副作用防止） |\n| オープン標準 | SKOS + OWL + MCP + A2A + OPA + OTel | 自社形式のままルール資産を保有し他基盤へ持ち出せる |\n| 提供形態 | クラウド／プライベート／閉域 | 導入実績数値・料金はプレスリリース内未記載 |\n\n本情報はベンダーの公式発表であり、第三者による大規模検証や遅延定量値は開示されていません。\n\n**SI/AI業務との関わり**\n1. **プロンプト頼みからの脱却基準**: 必須項目やコード値整合をプロンプトだけで守らせず、SHACLのような機械検証可能な制約と既存SKOS語彙をデータ層へ外出しすべきです。\n2. **非ブロック報告と即時遮断の使い分け設計**: 下書き・台帳整備には非ブロック報告＋人手修正を使い、金額変更や本番設定反映など取り消せない更新には事前ブロックを組み合わせる境界設計が不可欠です。\n\n**出典**\n[EIN Presswire（2026-12-14）](https://www.einnews.com/pr_news/959551919/studiox-ai-adds-w3c-shacl-and-skos-to-keep-ai-agent-data-true-to-the-model)"
+    },
+    {
+      "id": "20261214-morning-5",
+      "title": "米カリフォルニア州、フロンティアAIの計算資源配分を月次公開・緊急制限できる法案を提出",
+      "category": "AI規制・ガバナンス",
+      "publishedAt": "2026-12-14",
+      "source": "TokenPost",
+      "sourceDate": "2026-12-13",
+      "edition": "12月14日 朝",
+      "infographic_url": "./images/20261214-morning-5.webp?v=20261214",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AI開発の計算資源を月次公開し緊急制限へ",
+        "sublabel": "法案提出・審議段階",
+        "subject": "米カリフォルニア州「Keeping Human Control of AI Act」",
+        "before": "フロンティアAI開発の計算資源配分や安全対策比率が外部から見えにくい",
+        "intervention": "リスク低減・研究・顧客提供への計算資源配分の月次公開＋独立監査を義務化し、Cal OESへ緊急制限権限を付与",
+        "after": "能力進展が安全制御を超過した際に計算資源制限・開発自動化AI展開延期・安全配分命令が可能に（審議段階）",
+        "key_numbers": [
+          "計算資源配分の月次公開報告＋独立監査を義務化",
+          "州緊急事態管理局（Cal OES）に3種の介入権限を付与",
+          "Anthropic推計（12/10）：AIにより総合能力向上ペース約2倍"
+        ],
+        "takeaway": "モデル出力規制だけでなく『開発用計算資源の配分とAIによるAI開発自動化』をガバナンス対象とする新段階の立法案。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AI開発の計算資源を月次公開し緊急制限へ』、右上バッジ『法案提出・審議段階』、フロンティアAI開発企業の計算資源月次公開と独立監査、超過トリガー、Cal OESの3種介入権限と未確定制約の図解"
+      },
+      "reader_markdown": "**記事概要**\n米カリフォルニア州のJosh Becker州上院議員とRob Bonta州司法長官は2026年12月7日、大手フロンティアAI開発企業に対し計算資源（コンピュート）の配分公開と必要時の緊急制限を可能にする法案「Keeping Human Control of AI Act」を提出しました。新議会会期の初日に提出され、Encode AIやSecure AI Projectが支持を表明しています。\n\n**出典**\n[TokenPost（2026-12-13）](https://www.tokenpost.com/news/regulation/74328)\n\n**月次コンピュート報告とCal OESによる緊急介入の仕組み**\n法案は、対象となる大手フロンティアAI開発企業に対し、「リスク低減」「研究開発」「顧客サービス」の3領域へ計算資源をどう配分しているか毎月公開報告し、独立監査を受けることを義務付けます。さらに、AI能力の進展が重大災害やサイバーリスクの制御能力を上回ったと判断される場合、州知事室緊急事態管理局（Cal OES）へ介入権限を与えます。具体的には①フロンティアAI開発用計算資源の制限、②AI開発自体を自動化するモデルの社内展開の延期・制限、③開発用計算資源の一部をリスク低減作業へ振り向ける命令——が想定されています。背景には、Anthropicが12月10日公開の研究で、AIにより同社の総合的能力向上ペースが約2倍になった可能性を推計した動きがあります。\n\n**未確定の判断基準と法的歯止め**\n提出段階の法案であり、発動条件の具体化は今後の議会審議に委ねられています。\n\n| 項目 | 法案の枠組み | 未確定・制約事項 |\n|---|---|---|\n| 月次報告・監査 | リスク低減・研究・顧客提供の計算資源配分を公開＋独立監査 | 対象企業の詳細しきい値・報告様式は未確定 |\n| 介入権限（Cal OES） | 計算資源制限、開発自動化AIの社内展開延期、安全配分命令 | 「進展が速すぎる」と判定する定量基準は法案に未明記 |\n| 発動・解除条件 | 具体的な規制判断・より負担の軽い代替手段検討・継続審査が必要 | 発動条件が消滅した場合は制限を解除する義務 |\n\n成立が確定した法律ではなく審議開始段階である点と、判定基準の具体化が最大の争点になる点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **フロンティアモデル供給リスクの織り込み基準**: 米国の主要AI開発企業が集中するカリフォルニア州で計算資源や次世代展開への規制議論が進むなか、顧客向け基盤では単一フロンティアモデル依存を避け、複数プロバイダー／オープンウェイト切替の冗長設計を標準とすべきです。\n2. **安全対策コストの可視化設計**: 今後エンタープライズ側でも「開発・運用コストのうち安全評価と監視にどれだけ資源を割いているか」の説明責任が求められやすいため、AI運用予算の中で評価・検証枠を独立計上する体制が有効です。\n\n**出典**\n[TokenPost（2026-12-13）](https://www.tokenpost.com/news/regulation/74328)"
     }
   ]
 };

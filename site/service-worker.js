@@ -1,4 +1,4 @@
-const CACHE = "ai-news-gemini-20261212-v2";
+const CACHE = "ai-news-gemini-20261214";
 const SHELL = [
   "./",
   "./article-format.js",
