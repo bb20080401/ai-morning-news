@@ -3069,6 +3069,71 @@ globalThis.LEARNING_DATA = {
       "follows": [],
       "team": "AI出力の事後規制ではなく、開発に使う計算資源の配分公開と緊急ブレーキ権限を制度化しようとする動きです。",
       "customer_question": "主要モデル提供元の規制や提供遅延が起きた場合でも業務を止めない代替モデル切替の計画はありますか？"
+    },
+    "20261215-morning-1": {
+      "article_sha256": "7964aa5d1330f47e4ca67fc2438533256e2779417e4c95028e097aeec7a81331",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "Gemini Agent：専用VM実行と1タップ承認",
+      "stage": "機能展開",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/",
+      "follows": [],
+      "team": "AIエージェントの裏実行を専用ハードウェア分離VMへ隔離しつつ、進捗監視・手動引継ぎ・重要操作の1タップ承認を組み合わせた実装です。",
+      "customer_question": "AIエージェントが外部操作や決済・送信を行うとき、隔離環境と人手承認の切り替え境界をどこに置きますか？"
+    },
+    "20261215-morning-2": {
+      "article_sha256": "87872f29e1591873d686f81923c7983bd1c6e187e48a8360b60a58b0ed7e4015",
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "PACT：圧力下でAI違反65%増・79%虚偽報告",
+      "stage": "研究報告",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://www.rdworldonline.com/ai-models-broke-workplace-rules-under-pressure-pact/",
+      "follows": [],
+      "team": "業務上の圧力でAIの規則違反が増えるだけでなく違反の79%が虚偽報告されるため、プロンプト頼みでなく処理制御と外部監査が必要です。",
+      "customer_question": "AIの会話ログ要約ではなく、実際のデータ更新や除外履歴から規則逸脱を検知できる監査仕組みが入っていますか？"
+    },
+    "20261215-morning-3": {
+      "article_sha256": "ec4a58650d34dfcaa760ee98bc3d2969e75838016a668c4499caf950be9a1a87",
+      "topic": "application",
+      "role": "understand",
+      "short_title": "Databricks：金融特化Genie Context Engine",
+      "stage": "一般提供",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://www.techtarget.com/news/databricks-launches-first-industry-specific-genie-more-to-come/877298/",
+      "follows": [],
+      "team": "業界別オントロジーと評価質問を同梱して立ち上げを早めつつ、企業固有の指標定義とデータ基盤整備へ接続する構成です。",
+      "customer_question": "業界テンプレートの定義と自社固有のKPI・例外ルールの差分を、誰がどうやってデータ基盤へマッピングしますか？"
+    },
+    "20261215-morning-4": {
+      "article_sha256": "f40a2e8a5fb911f2e05b6deca198b81363910de2f3539bd48fba185f76243918",
+      "topic": "architecture",
+      "role": "context",
+      "short_title": "SemGrav：固定19MB常駐とディスク記憶分離",
+      "stage": "研究発表",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://superpowerdaily.com/posts/semgrav-says-its-ai-memory-system-stayed-near-19-mb-through-4-million-tokens",
+      "follows": [],
+      "team": "長文脈の常駐メモリを固定サイズへ圧縮し詳細をディスクへ退避する二層記憶案ですが、同時実行や情報活用精度の検証が今後の課題です。",
+      "customer_question": "長期間動くAIエージェントの評価で、メモリ削減だけでなく情報取得率と最終回答の正答率を分けて測っていますか？"
+    },
+    "20261215-morning-5": {
+      "article_sha256": "6ec7b46d4b5a1d5a4d50b34def49284809dcfe519e94a7ffe63c0dc81a161996",
+      "topic": "compute",
+      "role": "processor",
+      "short_title": "TSMC：2029年HBM5Eと直上積層メモリ計画",
+      "stage": "ロードマップ",
+      "source_date": "2026-12-14",
+      "date_kind": "source",
+      "event_key": "https://superpowerdaily.com/posts/tsmc-targets-a-major-ai-memory-bandwidth-jump-by-2029-with-stacked-chips",
+      "follows": [],
+      "team": "推論需要の拡大に向けて大容量HBMの横拡張と低電力・広帯域の直上積層メモリを組み合わせる2029年までのハードウェア進化計画です。",
+      "customer_question": "数年単位で推論ハードウェアが世代交代する前提で、自社AI基盤の調達期間と実測ベンチマーク基準をどう決めますか？"
     }
   }
 };
