@@ -3134,6 +3134,71 @@ globalThis.LEARNING_DATA = {
       "follows": [],
       "team": "推論需要の拡大に向けて大容量HBMの横拡張と低電力・広帯域の直上積層メモリを組み合わせる2029年までのハードウェア進化計画です。",
       "customer_question": "数年単位で推論ハードウェアが世代交代する前提で、自社AI基盤の調達期間と実測ベンチマーク基準をどう決めますか？"
+    },
+    "20261223-morning-1": {
+      "article_sha256": "8fde629d51052b7d4a4a7651364f6857da357f1e58d8118113348386618217e9",
+      "topic": "governance",
+      "role": "permission",
+      "short_title": "DeepMind：AI操作の3層事前監視",
+      "stage": "初期評価",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://opentools.ai/news/google-deepmind-real-time-security-oversight-ai-agents",
+      "follows": [],
+      "team": "ツール呼出の前に決定的ルール・非LLM検査・LLM意味判定を重ね、通常作業を止めずに危険操作を抑える設計です。",
+      "customer_question": "AIエージェントの全ツール呼出に、LLM依存だけではない事前ルール検査と承認停止を入れていますか？"
+    },
+    "20261223-morning-2": {
+      "article_sha256": "46efe7b805b9cb9049052ff7d33018204a19e45693a1c46b5a7541857c5528e5",
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "OpenAI：Control Room安全承認必須化",
+      "stage": "運用公表",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://dataconomy.com/2026/12/23/openai-requires-safety-approval-for-all-research-inference/",
+      "follows": [],
+      "team": "全推論ジョブに安全ケース承認を技術的に強制し、監視障害でも止めるフェイルセーフ運用を徹底する体制です。",
+      "customer_question": "監視システムが止まったとき、AIエージェントをそのまま動かし続けず自動停止する設計になっていますか？"
+    },
+    "20261223-morning-3": {
+      "article_sha256": "86ce3b4b35641e996f528a43ce2ec69e04410dcf948a30c671f69310b7615c8f",
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "AI非常停止：78%が1時間内遮断不可",
+      "stage": "実態調査",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://hoodline.com/2026/12/ai-startups-built-a-kill-switch-for-rogue-agents-then-actually-had-to-use-it/",
+      "follows": [],
+      "team": "キルスイッチ単体では既送信タスクまで止まらないため、短命認証・狭権限・停止責任規程と組む実務です。",
+      "customer_question": "暴走したAIエージェントの権限を1時間以内に止められる仕組みと、停止権限者は決まっていますか？"
+    },
+    "20261223-morning-4": {
+      "article_sha256": "b3a470f55fc0b63a285db75f61a378847b8cf4ac7d8edba41aae3fd1f5698915",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "Google：未掲載SC用MCPサーバー稼働",
+      "stage": "非公式確認",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://dataconomy.com/2026/12/23/googles-unlisted-mcp-server-lets-ai-assistants-query/",
+      "follows": [],
+      "team": "AI検索の成果取得がMCPへ広がる一方、未掲載エンドポイントは仕様変動が起きるため検証利用に留めます。",
+      "customer_question": "公式サポート外のMCPや先行エンドポイントを、顧客の本番業務へ直接組み込んでいませんか？"
+    },
+    "20261223-morning-5": {
+      "article_sha256": "e46dc48cac02ca58b88ff55a02a77c0ea611e3d0b28b08e1587f3861713cd873",
+      "topic": "compute",
+      "role": "placement",
+      "short_title": "中古GPU過剰：規制波及と担保債務",
+      "stage": "市場報告",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
+      "follows": [],
+      "team": "輸出規制による注文取消が中古GPU価格とGPU担保債券へ波及する懸念が報じられ、調達先の信用評価が重要になっています。",
+      "customer_question": "利用するGPUクラウドや仲介元の財務健全性・価格変動・移行性を選定基準に入れていますか？"
     }
   }
 };
