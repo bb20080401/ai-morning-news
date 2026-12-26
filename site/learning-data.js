@@ -3199,6 +3199,71 @@ globalThis.LEARNING_DATA = {
       "follows": [],
       "team": "輸出規制による注文取消が中古GPU価格とGPU担保債券へ波及する懸念が報じられ、調達先の信用評価が重要になっています。",
       "customer_question": "利用するGPUクラウドや仲介元の財務健全性・価格変動・移行性を選定基準に入れていますか？"
+    },
+    "20261224-morning-1": {
+      "article_sha256": "c3eef8c9d4747b89241b7b46c9e420cbc1692ae2e5574189611bf6a58a6fcab6",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "CMU FlashCUA：PC操作AIを100ms化",
+      "stage": "研究公開",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/",
+      "follows": [],
+      "team": "再学習なしに量子化・操作言語RIL・QUIC差分転送など7層最適化でPC操作AIを約100ms化した研究ですが、10FPS向け学習不足による成功率差が残ります。",
+      "customer_question": "画面操作AIの評価で、応答速度だけでなくUI描画待ちを含む業務完遂率と専用GPU費用を商用APIと横並びで比べていますか？"
+    },
+    "20261224-morning-2": {
+      "article_sha256": "be50621387f6e12195846bab36994d684e992407b11902a4367b164dd7161dd9",
+      "topic": "architecture",
+      "role": "recovery",
+      "short_title": "Prime Intellect：1,024GPU自律運用",
+      "stage": "企業発表",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm",
+      "follows": [],
+      "team": "AIエージェントが1,024基H100の5.5日間学習を無介入運用したと報告されましたが、実障害件数や権限ログが非開示のため実力の外部検証はできません。",
+      "customer_question": "インフラ自律運用の導入判断で、稼働率だけでなく実障害件数・自動復旧内訳・操作権限ログの開示を求めていますか？"
+    },
+    "20261224-morning-3": {
+      "article_sha256": "4d5591237cc582f3038eba8e762372ad5dbc98f99c7ab5902fca46a149147a6a",
+      "topic": "society",
+      "role": "safety",
+      "short_title": "Claude 5.6：暗号防御で数学半数拒否",
+      "stage": "報道検証",
+      "source_date": "2026-12-24",
+      "date_kind": "source",
+      "event_key": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "follows": [],
+      "team": "現代暗号の悪用防止を優先した広域分類器が通常の数学研究まで半数近く遮断・旧モデル降格させ、安全と有用性の衝突が顕在化しました。",
+      "customer_question": "商用AIモデルの世代更新前に、自社業務の正常プロンプトが過剰拒否や旧世代降格されないか回帰検証していますか？"
+    },
+    "20261224-morning-4": {
+      "article_sha256": "9b19ca1503e7bf69d4dd5c31061f4b4cdfbe501989ee7b5553a35f70785fa8d7",
+      "topic": "governance",
+      "role": "permission",
+      "short_title": "TestMu AI：権限剥奪の事前ログ検証",
+      "stage": "機能提供",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://enterpriseai.economictimes.indiatimes.com/news/industry/testmu-ai-launches-revocation-assurance-to-test-whether-ai-agents-stop-when-their-access-is-cut/136987828",
+      "follows": [],
+      "team": "キー失効後も残る既発行トークンや子エージェント委任など4経路を、専用テストキー失効と接続先システム実ログ照合で事前検証する機能です。",
+      "customer_question": "AIエージェントの非常停止テストで、停止ボタン操作だけでなく接続先システムの実ログで残存アクセスゼロを証明していますか？"
+    },
+    "20261224-morning-5": {
+      "article_sha256": "2a10bd778001b530be62d9c335472c4dc9d9a83ca01bc10cde4b565344edf7d9",
+      "topic": "people",
+      "role": "roles",
+      "short_title": "28.1万求人：企業AI住み分けと固定化",
+      "stage": "実態調査",
+      "source_date": "2026-12-23",
+      "date_kind": "source",
+      "event_key": "https://www.reveliolabs.com/blog/enterprise-ai-adoption-job-postings",
+      "follows": [],
+      "team": "全体はClaude首位・米大企業はCopilot逆転という住み分けと、Claudeの複数併用傾向・Copilotの単独固定化が28.1万件の求人から見えました。",
+      "customer_question": "開発現場の複数AI併用と業務部門の既存基盤連携を分け、知識や手順資産を特定製品の外で管理する設計にしていますか？"
     }
   }
 };

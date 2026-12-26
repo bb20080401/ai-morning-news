@@ -1,8 +1,143 @@
 {
-  "issueDate": "2026-12-23",
-  "issueTitle": "12月23日 朝のAIニュース",
+  "issueDate": "2026-12-24",
+  "issueTitle": "12月24日 朝のAIニュース",
   "notice": "新着5記事を公開しました。",
   "articles": [
+    {
+      "id": "20261224-morning-1",
+      "title": "CMU「FlashCUA」、追加学習なしのQwen4-35Bを約100ms応答のPC操作AIへ高速化——単一B300でSkydive比最大2倍",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-24",
+      "source": "Wccftech",
+      "sourceDate": "2026-12-23",
+      "edition": "12月24日 朝",
+      "infographic_url": "./images/20261224-morning-1.webp?v=20261224",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "追加学習なしでPC操作AIを100ms応答へ高速化",
+        "sublabel": "研究公開・オープンソース",
+        "subject": "CMU FlashCUA（Qwen4-35B on NVIDIA B300）",
+        "before": "公開VLMによるPC操作エージェントは1秒超の遅延があり、リアルタイム操作には月500ドルの独自サービスが必要だった",
+        "intervention": "重み再学習なしにNVFP4量子化・融合メガカーネル・簡潔操作言語RIL・QUIC差分送信など7種の推論・通信最適化を適用",
+        "after": "単一B300で1,019 tok/s・約100ms応答とAim Trainer 2.3倍高速化を達成（ただしOSWorld-50成功率は75.8%で12pt超の差）",
+        "key_numbers": [
+          "単一B300：1,019 tok/s・約100ms応答（メモリ読込 6GB→3.7GB）",
+          "Aim Trainer：219ms（OpenAI Skydive 504ms比 2.3倍高速）",
+          "OSWorld-50：中央値6.36秒（Skydive 7.98秒）／成功率75.8% vs 88.3%"
+        ],
+        "takeaway": "PC操作AIの低遅延化はモデル再学習だけでなく量子化・操作言語・通信・文脈圧縮のシステム最適化で大きく縮むが、高頻度操作向けの学習不足は精度差として残る。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『追加学習なしでPC操作AIを100ms応答へ高速化』、右上バッジ『研究公開・オープンソース』、従来の1秒超ループからFlashCUAの7最適化（NVFP4・融合カーネル・RIL・QUIC差分・並列圧縮）を経て単一B300で100ms応答・219ms達成する流れと、成功率75.8%対88.3%の課題を対比した図解"
+      },
+      "reader_markdown": "**記事概要**\nカーネギーメロン大学（CMU）の研究チームは、オープンソース基盤「FlashCUA」を公開しました。公開モデル「Qwen4-35B」を追加学習なしで単一NVIDIA B300上に載せ、約100msのリアルタイムPC操作を実現しています。\n\n**出典**\n[Wccftech（2026-12-23）](https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/)\n\n**再学習せず7層のシステム最適化で100ms応答へ**\nOpenAIの「Skydive」最速版は月額500ドルのChatGPT Pro契約が必要で、従来の公開VLMは1秒超の遅延が壁でした。CMUのPranjal Aggarwal氏らは重みを変えず7領域を最適化。MoEのNVFP4量子化とAttentionのFP8化で読込量を6GB→約3.7GBへ削減し、融合メガカーネルと投機的デコード（6〜8トークン検証）で1,019 tok/sを達成しました。さらに最大50トークン費やすJSON/XML操作を10トークン未満の簡潔言語「RIL」へ置換（50ms→10ms未満）、10FPS時98%超が静止する画面をQUIC差分転送、撮像・推論・入力の非同期並列化と待機中の古い画面縮小を組み合わせています。\n\n**速度の優位と成功率・コストの制約**\n反応速度ではSkydiveを上回った一方、複数手順の正確性には課題が残ります。\n\n| 評価指標 | FlashCUA（Qwen4-35B） | OpenAI Skydive | 留意点 |\n|---|---|---|---|\n| Aim Trainer（30標的） | 平均219ms（2.3倍高速） | 平均504ms | 純粋な反応速度 |\n| OSWorld-50 完了時間 | 中央値6.36秒（平均16.1秒） | 最速7.98秒（通常20.7秒） | 複数手順の作業 |\n| OSWorld-50 成功率 | 75.8% | 最速88.3% | 10FPS向けRL未実施 |\n\n一部モデルでは縦40pxの座標ずれも報告され、専用B300 GPUの調達費も高価です。\n\n**SI/AI業務との関わり**\n1. **プロトコル冗長性の見直し基準**: エージェント遅延対策はモデル変更前に、JSONツール呼出の圧縮や差分転送など周辺I/O最適化を優先すべきです。\n2. **速度と完遂率の分離評価**: 画面操作PoCでは応答速度だけでなく、UI描画待ちを含む業務完遂率と専用GPU費用を商用APIと横並びで検証する必要があります。\n\n**出典**\n[Wccftech（2026-12-23）](https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/)"
+    },
+    {
+      "id": "20261224-morning-2",
+      "title": "Prime Intellect、1,024基H100の事前学習クラスタをAIエージェントで5.5日間無介入運用と発表——障害件数は非開示",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-24",
+      "source": "Tech Times",
+      "sourceDate": "2026-12-23",
+      "edition": "12月24日 朝",
+      "infographic_url": "./images/20261224-morning-2.webp?v=20261224",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AIエージェントが1,024基GPU学習を無介入運用",
+        "sublabel": "企業発表・一部非開示",
+        "subject": "Prime Intellect 運用エージェントとINTELLECT-5-mini",
+        "before": "1,024基規模のGPU事前学習は1台の故障で全体が止まるため、24時間体制の熟練インフラ監視が不可欠だった",
+        "intervention": "3名体制で運用エージェントが全GPU監視・異常調査・障害復旧を担い、別エージェントがGPUカーネル最適化を実施",
+        "after": "5.5日・Goodput 91.6%でINTELLECT-5-mini（87B/活性3.6B）を完了と報告。ただし実障害件数・モデル重み・権限は非開示",
+        "key_numbers": [
+          "1,024基H100・5.5日間（約132時間）・3名チームで無介入運用と報告",
+          "Goodput 91.6%（損失約11時間／業界平均目安約90%）",
+          "非開示項目：実障害件数・使用モデル・権限・重み/学習コード"
+        ],
+        "takeaway": "AIエージェントによる大規模インフラ運用は現実味を増したが、障害ログや権限範囲の開示なしに自律復旧の実力を鵜呑みにはできない。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AIエージェントが1,024基GPU学習を無介入運用』、右上バッジ『企業発表・一部非開示』、3名チームと運用AIエージェントが1,024基H100クラスタを5.5日間監視・復旧してINTELLECT-5-miniを学習する図と、開示数値（Goodput 91.6%）対非開示項目（障害件数・権限・重み）の対比パネル"
+      },
+      "reader_markdown": "**記事概要**\nPrime Intellectは2026年12月22日、1,024基のNvidia H100による5.5日間の事前学習をAIエージェントが監視・復旧し、インフラ面は人手介入なしで完走したと発表しました。一方、実障害件数やエージェント権限など重要条件は非開示です。\n\n**出典**\n[Tech Times（2026-12-23）](https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm)\n\n**3名チームと運用・最適化エージェントの分業**\n完成した「INTELLECT-5-mini」は総パラメータ870億（活性36億）で、5.5兆トークンを学習しました。事前学習チームは完了2か月弱前に編成された3名構成です。1体の運用エージェントが約132時間の本学習中ずっと全GPUを監視し、異常調査・評価・障害復旧を連携処理しました。別系統のエージェントはカスタムGPUカーネルの大半を記述・最適化しています。なお「無介入」は最終学習時のインフラ運用に限られ、事前研究は人との協働です。\n\n**Goodput 91.6%の評価と外部検証できない前提**\n同社は有効学習比率（Goodput）91.6%や効率を強調しますが、外部から検証できない前提が多く残ります。\n\n| 確認領域 | Prime Intellectの発表 | 外部検証上の制約 |\n|---|---|---|\n| 稼働率 | Goodput 91.6%（損失約11時間） | 算出定義と実障害件数・ログが非開示 |\n| 運用実体 | 監視・復旧・カーネル最適化を自律化 | 使用モデル・操作権限・待機要員が非開示 |\n| 予測効率 | 内部コード評価10位/28（1倍計算量） | 推計FLOPs依存、重み・コード未公開 |\n| 過去比較 | 5月試験では人手介入約100回 | 今回は難障害解決か平穏か判別不能 |\n\n前日12月21日にはAnthropicがClaude Opus 5.6で事前学習研究の支援遮断を導入しており、AIがAI開発を担う境界線も焦点です。\n\n**SI/AI業務との関わり**\n1. **自律運用実績の監査基準**: ベンダーの無介入主張を評価する際は、稼働率だけでなく実障害件数・自動復旧内訳・待機人員・権限ログの開示を必須にすべきです。\n2. **段階的な権限委任設計**: 本番インフラでは監視と原因切り分けから始め、再起動や構成変更は権限境界と監査証跡を定めて段階導入する設計が堅実です。\n\n**出典**\n[Tech Times（2026-12-23）](https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm)"
+    },
+    {
+      "id": "20261224-morning-3",
+      "title": "Anthropic「Claude Opus 5.6」の暗号解析防御が数学研究を広範に拒否——MathArenaの半数をブロック、研究者が反発",
+      "category": "AI安全・ガバナンス",
+      "publishedAt": "2026-12-24",
+      "source": "The Verge",
+      "sourceDate": "2026-12-24",
+      "edition": "12月24日 朝",
+      "infographic_url": "./images/20261224-morning-3.webp?v=20261224",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "暗号防御の過剰反応でClaude 5.6が数学の半数を拒否",
+        "sublabel": "報道・研究者検証",
+        "subject": "Anthropic Claude Opus 5.6 暗号解析ガードレール",
+        "before": "RSAや楕円曲線暗号の解読につながる数学的突破を恐れ、モデル公開時に保守的な分類器フィルタを導入",
+        "intervention": "暗号・数論・計算量理論・量子計算・代数幾何等を広く検知し、応答拒否または旧世代Opus 5.5へ強制ダウングレード",
+        "after": "ETHチューリッヒ研究者の予備試験でMathArenaの半数を拒否。MIT教授も20超の過去チャット全滅と抗議",
+        "key_numbers": [
+          "MathArena予備試験：約50%の数学問題をOpus 5.6が拒否",
+          "MIT教授：20超の過去チャットが通過せず／即座にOpus 5.5へ降格",
+          "対策方針：厳格開始→誤検知を段階緩和（Opus/Sonnet 5.5は継続提供）"
+        ],
+        "takeaway": "安全分類器を広めに掛ける設計は重大悪用リスクを抑える反面、正当な専門業務を大量に遮断し有料製品の価値を損ねるトレードオフを生む。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『暗号防御の過剰反応でClaude 5.6が数学の半数を拒否』、右上バッジ『報道・研究者検証』、数学研究者たちの正当な問いが広すぎる暗号防御分類器ゲートに阻まれ、MathArena約50%拒否や旧Opus 5.5への強制降格が起きる様子とAnthropicの方針（厳格開始→段階緩和）を図解"
+      },
+      "reader_markdown": "**記事概要**\nAnthropicが2026年12月21日に公開した「Claude Opus 5.6」「Sonnet 5.6」で、暗号解読を防ぐ安全フィルタが通常の数学研究まで広範に遮断しているとThe Vergeが報じました。ベンチマーク「MathArena」の予備試験では約半数が拒否されています。\n\n**出典**\n[The Verge（2026-12-24）](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)\n\n**暗号基盤を守る広域フィルタと強制ダウングレード**\nAnthropicは新世代モデルでLLM事前学習支援を遮断したほか、RSAや楕円曲線暗号の解読につながる発見を防ぐため、保守的な「暗号解析セーフガード」を導入しました。対象は暗号学、数論、計算量理論、量子アルゴリズムの大半と代数幾何・組合せ論の一部です。公開直後からトロント大のDaniel Litt教授が算術幾何の問いで即座に「Opus 5.5」へ降格されたと報告。MITのRyan Williams教授も20超の過去チャットが全滅したと抗議し、穏当な数論の質問まで遮断されたとの声が相次ぎました。\n\n**過剰拒否の実態とAnthropicの意図的トレードオフ**\n正当な研究まで止まる現象に対し、研究者とAnthropicの立場は対立しています。\n\n| 観点 | 研究者・利用者の報告 | Anthropicの見解・対応 |\n|---|---|---|\n| 誤検知規模 | ETHチューリッヒ予備試験でMathArena約50%拒否 | 価値ある作業を妨げる恐れを認識し意図的に厳格化 |\n| モデル挙動 | 無関係な問いでも拒否やOpus 5.5降格が発生 | Opus 5.5 / Sonnet 5.5は従来分類器で継続提供 |\n| 社内と公開 | 12/22公開GitHub「crypto-notes」解析も詰まる声 | 社内にも同様の制限を適用（一部防御研究のみ許可） |\n\nAnthropicは「1回の脱獄がネット全体のプライバシーを脅かし得るため、厳格開始し後から誤検知を減らす」と説明しています。\n\n**SI/AI業務との関わり**\n1. **モデル更新時の過剰拒否回帰テスト**: 世代更新では精度だけでなく、暗号・法務・セキュリティ等の正常プロンプトが誤遮断や旧モデル降格されないか事前検証すべきです。\n2. **旧世代ピン留めと代替経路の確保**: ベンダーの安全分類器強化で業務が止まらないよう、検証済みモデルの固定とフォールバック先を設計・契約へ組み込む必要があります。\n\n**出典**\n[The Verge（2026-12-24）](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)"
+    },
+    {
+      "id": "20261224-morning-4",
+      "title": "TestMu AI、AIエージェントの権限剥奪後に「本当に止まったか」をログ実証する「Revocation Assurance」を公開",
+      "category": "AIエージェント・安全",
+      "publishedAt": "2026-12-24",
+      "source": "ET Enterprise AI",
+      "sourceDate": "2026-12-23",
+      "edition": "12月24日 朝",
+      "infographic_url": "./images/20261224-morning-4.webp?v=20261224",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "権限剥奪後もAIが動き続けないか事前検証",
+        "sublabel": "公式発表・機能提供",
+        "subject": "TestMu AI（旧LambdaTest）Revocation Assurance",
+        "before": "キルスイッチでAPIキーを失効させても、キャッシュ済みトークンや別経路からエージェントが動き続ける盲点があった",
+        "intervention": "専用テストキーを2回のリクエスト間で失効させ、接続先システム自身のログに残存アクセスがないか自動検証",
+        "after": "インシデント発生前に「鍵を切った＝本当に止まった」の証跡を取得可能（料金や対応基盤・検知実績は未記載）",
+        "key_numbers": [
+          "検証方式：2リクエスト間で専用テストキーを失効→対象システムログ照合",
+          "残存アクセスの4経路：既発行トークン／保存秘密鍵／別アカウント／子エージェント",
+          "発表元：TestMu AI（旧LambdaTest）・Agent Assurance新機能"
+        ],
+        "takeaway": "AIエージェントの停止対策は『遮断ボタンを押すこと』と『接続先ログで完全停止を事前実証すること』を分けて検証する必要がある。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『権限剥奪後もAIが動き続けないか事前検証』、右上バッジ『公式発表・機能提供』、テストキーをリクエスト間で失効させた直後に起こり得る4つのすり抜け経路（有効トークン・保存鍵再取得・別サービス口座・子エージェント委任）と、対象システム側の実ログを照合して完全停止を証明するRevocation Assuranceの仕組み図"
+      },
+      "reader_markdown": "**記事概要**\nTestMu AI（旧LambdaTest）は2026年12月23日、AIエージェントの権限を剥奪した後に処理が本当に止まったかを事前検証する「Revocation Assurance」を発表しました。専用テストキーを失効させ、接続先システムのログを直接照合します。\n\n**出典**\n[ET Enterprise AI（2026-12-23）](https://enterpriseai.economictimes.indiatimes.com/news/industry/testmu-ai-launches-revocation-assurance-to-test-whether-ai-agents-stop-when-their-access-is-cut/136987828)\n\n**鍵を切っただけでは止まらない4つのすり抜け経路**\n企業は送金、データ更新、社内システム呼出などの実認証情報をAIエージェントへ付与し始めています。しかしTestMu AIのVipul Vermaエンジニアリング統括SVPは「アクセス遮断は一歩目に過ぎず、本当に止まったか知るのは別問題」と指摘します。主キーを切っても、①失効前に発行済みのトークンが期限まで有効なまま残る、②保存済みの秘密鍵から新トークンを再取得する、③別のAPIキーやサービスアカウントへ切り替える、④独自権限を持つサブエージェントへ処理を引き継ぐ、という4経路で動作が続く恐れがあるためです。\n\n**専用キー失効×対象システムログ検証の仕組みと未開示点**\n新機能は「Agent Assurance」の一部として、本番事故の前に停止の実効性をテストします。\n\n| 観点 | Revocation Assuranceの内容 | 導入時の確認事項 |\n|---|---|---|\n| テスト手順 | 専用テストキーを2リクエスト間で失効 | 本番キーを壊さずCI組込み可能か |\n| 判定根拠 | 接続先システム自身の実ログを検査 | ログ取得権限・監査証跡の保管 |\n| 想定対象 | 送金・レコード変更・社内API呼出 | 対応IAM・SaaS範囲は記事未記載 |\n| 商用条件 | 2026年12月23日に機能提供を発表 | 価格・導入実績や検知率は未公表 |\n\nAIの自己申告ではなく接続先ログを証跡にする設計が要点です。\n\n**SI/AI業務との関わり**\n1. **遮断テストの受入基準化**: キルスイッチ実装だけで完了とせず、4経路を含め「残存アクセスゼロ」を接続先ログで実証する受入試験を標準化すべきです。\n2. **単一失効ポイントの認証設計**: サービスアカウント乱立や長期トークンを禁じ、親権限失効時に子エージェント権限も連鎖失効する構成へ整える必要があります。\n\n**出典**\n[ET Enterprise AI（2026-12-23）](https://enterpriseai.economictimes.indiatimes.com/news/industry/testmu-ai-launches-revocation-assurance-to-test-whether-ai-agents-stop-when-their-access-is-cut/136987828)"
+    },
+    {
+      "id": "20261224-morning-5",
+      "title": "28.1万件の求人データ分析で判明した企業AI勢力図——全体はClaude 56%首位も米大企業はCopilot 54%が逆転、日本はChatGPT 40%",
+      "category": "人と組織・AI市場",
+      "publishedAt": "2026-12-24",
+      "source": "Revelio Labs",
+      "sourceDate": "2026-12-23",
+      "edition": "12月24日 朝",
+      "infographic_url": "./images/20261224-morning-5.webp?v=20261224",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "28.1万件の求人が示す企業AIの住み分けと固定化",
+        "sublabel": "データ分析・実態調査",
+        "subject": "Revelio Labs 企業AI求人分析（2026年6〜11月）",
+        "before": "支出調査や経営層アンケートだけでは、実際の採用現場が求めるAIツールとロックイン実態が見えにくかった",
+        "intervention": "数千万件の求人からAIツール名記載の約28.1万件（全体の1%未満）を抽出し、企業規模・職種・国・併用率で比較",
+        "after": "全体はClaude 56%首位だが米大企業はCopilot 54%が逆転。Claude求人の71%は他ツール併用、単独指定はCopilot 47%で固定化が最も強い",
+        "key_numbers": [
+          "全体28.1万件：Claude 56%・Copilot 43%・ChatGPT 25%（全体の1%未満）",
+          "米大企業260社（2.2万件）：Copilot 54%がClaude 48%を逆転（日本はChatGPT 40%・Gemini 30%）",
+          "併用vs固定化：Claude求人の71%が他ツール併用／Copilot求人の47%が単独指定"
+        ],
+        "takeaway": "開発現場中心のClaude普及と大企業業務基盤に根付くCopilot固定化は別の競争軸であり、多くの現場は複数ツール併用が前提になっている。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『28.1万件の求人が示す企業AIの住み分けと固定化』、右上バッジ『データ分析・実態調査』、全体（Claude 56%首位）と米大企業（Copilot 54%逆転）・職種別（IT/マーケ/財務法務）・日本（ChatGPT 40%・Gemini 30%）の比較チャート、さらにClaude 71%併用対Copilot 47%単独指定のロックイン対比図"
+      },
+      "reader_markdown": "**記事概要**\nRevelio Labsは2026年12月23日、2026年6〜11月の求人約28.1万件から企業AIツール需要を調べた分析を公開しました。全体ではClaudeが56%で首位ですが、米国大企業約260社ではMicrosoft Copilotが54%で逆転しています。\n\n**出典**\n[Revelio Labs（2026-12-23）](https://www.reveliolabs.com/blog/enterprise-ai-adoption-job-postings)\n\n**企業規模・職種・国別で逆転するAIツール需要**\n数千万件のうち主要12種のAIツール名を明記した求人は1%未満の約28.1万件でした。IT・データ職が約45%（12.6万件）を占め、Claude求人の約44%に「Claude Code」が登場するなど開発現場の需要が強く表れています。国別では米国（55%）・独（57%）・伯（66%）でClaude首位、加はCopilot優勢、日本はChatGPT 40%・Gemini 30%と独自の偏りを示しました。\n\n| 集計区分（求人件数） | Claude | Copilot | ChatGPT | 特徴 |\n|---|---|---|---|---|\n| 全企業（約28.1万件） | 56% | 43% | 25% | 開発者・Claude Code牽引 |\n| 米大企業260社（2.2万件） | 48% | 54% | 16% | コンサル除外で60%対45% |\n| IT・データ職（12.6万件） | 62% | 50% | 14% | 複数ツール併記が主流 |\n| マーケ・制作（3.3万件） | 54% | 16% | 50% | ClaudeとChatGPTが拮抗 |\n| 財務・法務（1.5万件） | 45% | 51% | 31% | 既存MS基盤が優勢 |\n\n**複数ツール併用が主流、最も固定化が強いのはCopilot**\nClaude求人の71%は他ツールを併記（31%がCopilot併用）し、特定ツールへの固定化は弱い傾向です。一方、単一ツールのみ記載する求人は全体の20%がCopilot単独（Claude 16%、ChatGPT 5%）で、Copilot求人の47%が単独指定でした。なおChatGPT言及の約7件に1件は応募時使用禁止の注意書きであり、課金支出調査（Ramp 11月：Anthropic 45.6%対OpenAI 40.6%）やVC調査とは測る対象が異なる点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **顧客層別の提案軸切替え**: 開発現場起点では複数AI併用を前提に共通スキル・MCPを整備し、大企業の間接部門では既存Microsoft基盤との統合を軸に提案すべきです。\n2. **資産のツール外分離設計**: 単一スイートへの固定化が進むほど移行費が増すため、業務知識・評価データ・手順資産は特定製品の外で管理する設計が有効です。\n\n**出典**\n[Revelio Labs（2026-12-23）](https://www.reveliolabs.com/blog/enterprise-ai-adoption-job-postings)"
+    },
     {
       "id": "20261223-morning-1",
       "title": "Google DeepMind、AIエージェントのリアルタイム安全監視を公開——3層検査で65.5%をLLMなしで判定",
@@ -3332,134 +3467,6 @@
         {
           "label": "期限",
           "text": "意見募集は11月15日まで"
-        }
-      ]
-    },
-    {
-      "id": "20261016-news-2",
-      "title": "IMF専務理事、AIの便益に安全策と倫理基盤を求める",
-      "category": "AI政策・経済",
-      "publishedAt": "2026-10-16",
-      "url": "https://www.reuters.com/technology/imf-chief-says-ai-risks-may-exceed-opportunities-without-safeguards-ethical-2026-10-16/",
-      "reader_markdown": "**記事概要**\nIMFのクリスタリナ・ゲオルギエワ専務理事は10月16日、十分な安全策と倫理的な基盤がなければ、AIのリスクが便益を上回り得ると述べました。バンコクで開かれたIMF・世界銀行年次総会では、企業の自主的な取り組みに政府や社会の関与を組み合わせる必要性が話題になりました。\n\n**背景と仕組み**\n発言はAIの利用を否定するものではありません。IMFはAIが経済を強める可能性を認める一方、期待した生産性向上が実現しない場合の金融面の揺り戻しにも触れています。普及の前提として、デジタル基盤、電力、適切な規制へのアクセスも挙げました。Anthropic共同創業者のJack Clark氏は、共通基準づくりは可能だが、完全な自主性だけに委ねるべきではないとの考えを示しました。\n\n**なぜ重要か**\n導入効果だけでなく、誰が安全性を検証し、事故を報告し、是正を決めるのかが経営課題になります。AIによる生産性向上が遅れれば投資負担が残り、急速に進めば雇用移行や格差への対応が必要になるという、異なるリスクも指摘されています。\n\n**実務への影響**\n企業では、利用目的ごとのリスク、人の確認、記録・監査、停止や修正の責任者を定め、効果と事故の双方を測ることが重要です。ただし、これは国際機関の会合で示された政策的な警告であり、新たな規制が決定したというニュースではありません。国ごとの制度や共通基準の具体化はこれからです。\n\n**SI/AI業務との関わり**\n政策上の論点は、AI案件の責任者、監査記録、事故対応を顧客と合意する際の確認軸になります。\n実装では人の確認と停止の手順を用意し、効果を測る指標と事故を把握する指標を分けて管理します。\n\n**出典**\n[Reuters（2026/10/16）](https://www.reuters.com/technology/imf-chief-says-ai-risks-may-exceed-opportunities-without-safeguards-ethical-2026-10-16/)",
-      "infographic_url": "./images/infographics-v4/20261016-news-2-v2.svg",
-      "email_infographic_caption": "IMFが示したAI活用の条件｜安全策、倫理、基盤、検証",
-      "edition": "10月16日",
-      "infographic_overview": [
-        {
-          "label": "警告",
-          "text": "安全策・倫理基盤が不十分ならリスクが便益超えも"
-        },
-        {
-          "label": "普及の前提",
-          "text": "デジタル基盤・電力・適切な規制"
-        },
-        {
-          "label": "企業の論点",
-          "text": "検証と是正の責任を明確に"
-        }
-      ]
-    },
-    {
-      "id": "20261016-news-3",
-      "title": "AIデータセンター投資、債務調達に市場の厳しい目",
-      "category": "AI基盤・経営",
-      "publishedAt": "2026-10-16",
-      "url": "https://www.marketscreener.com/news/coreweave-bond-rout-tests-market-s-math-on-ai-buildout-ce785cdadb8af124/",
-      "reader_markdown": "**記事概要**\nAI向けデータセンターを運営するCoreWeaveの社債が大きく売られ、AI基盤への投資を借入で拡大する企業に対し、投資家が資金回収の確かさを問い始めています。Reutersによると、6月に利回り9.675％で発行された同社債は、今週一時15％まで上昇しました。利回り上昇は、債券価格の下落と資金調達リスクへの警戒を反映します。\n\n**背景と仕組み**\nデータセンターやGPUの購入費は先に発生しますが、投資回収には数年かかる場合があります。借入への依存、金利上昇、建設の遅れ、GPUの陳腐化が重なると、施設稼働前に資金負担が膨らみます。顧客収入で借入を返済できるかが、株式より債券市場で強く意識されています。\n\n**なぜ重要か**\nAIの競争はモデル性能だけでなく、計算基盤を誰がどの資金で整備するかにも左右されます。資金提供が厳しくなれば、データセンター計画の延期、契約条件の見直し、設備投資の選別が起きる可能性があります。一方、今回の市場反応だけでAI需要全体が崩れたと結論づけることはできません。\n\n**実務への影響**\nAI基盤の調達・利用では、利用量や価格だけでなく、供給企業の資金調達、長期契約の履行能力、設備更新の負担、代替先への移行条件も確認したいところです。Reutersが伝えた社債利回りは特定企業の一時点の市場指標で、すべてのAI事業者の信用力を示すものではありません。今後は資金調達コストと、実際の顧客収入・稼働率の差が焦点です。\n\n**SI/AI業務との関わり**\nAI基盤を長期利用する案件では、単価に加え、供給の継続性と代替先への移行条件を調達時に確認します。\nモデルやデータの移行に必要な作業を把握し、基盤事業者の変更に備える運用計画を考えます。\n\n**出典**\n[Reuters（2026/10/16）](https://www.marketscreener.com/news/coreweave-bond-rout-tests-market-s-math-on-ai-buildout-ce785cdadb8af124/)\n[Reuters Morning Bid（2026/10/16）](https://www.reuters.com/podcasts/reuters-morning-bid/ais-debt-burden-2026-10-16/)",
-      "infographic_url": "./images/infographics-v4/20261016-news-3-v2.svg",
-      "email_infographic_caption": "AIデータセンター投資と債務｜資金の流れ、返済までの時間、市場の警戒",
-      "edition": "10月16日",
-      "infographic_overview": [
-        {
-          "label": "社債利回り",
-          "text": "6月 9.675％ → 今週一時 15％"
-        },
-        {
-          "label": "資金の時間差",
-          "text": "設備投資は先行、回収は数年後"
-        },
-        {
-          "label": "市場の焦点",
-          "text": "借入・金利・GPU陳腐化・収入"
-        }
-      ]
-    },
-    {
-      "id": "20261015-night-1",
-      "title": "Intel、Xeon向けLLM推論ソフトを発表",
-      "category": "AI基盤",
-      "publishedAt": "2026-10-15",
-      "url": "",
-      "source": "",
-      "reader_markdown": "**記事概要**\nIntelは10月14日、Intel Xeon上で大規模言語モデルを動かす「Inference Microservices」を発表しました。モデルごとのコンテナが起動時にCPUを判別し、Intelが検証した推論設定を選んで、OpenAI互換APIの背後でモデルを動かします。\n\n**Xeon上で動かす仕組み**\n企業がLLMを自社環境で動かすときは、モデルごとにCPU世代やメモリ配置に合わせた調整が必要です。この仕組みは、その設定をモデル用コンテナにまとめ、既存アプリから接続しやすくします。\n\n**既存サーバーの選択肢**\n推論基盤の競争は専用アクセラレーターの性能だけではありません。すでに保有するサーバーを生かし、導入時の専門作業を減らせるかも選定要因になります。\n\n**対象CPUと評価の視点**\n対象CPUは第4〜第6世代Xeonで、GPU対応は今後の計画です。性能はモデルと実機で変わるため、既存サーバーの空き容量、データ配置、更新・保守の責任を含め、自社タスクで測ります。\n\n**SI/AI業務との関わり**\n既存CPUサーバーを使う推論構成では、自社モデルと実機で速度・同時実行数・費用を測ります。\nGPUを増設する構成と比較し、空き資源の活用だけでなく監視、更新、保守の分担まで含めて選びます。\n\n**出典**\n[Intel Newsroom（2026/10/14）](https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-inference-microservices-tuned-llm-processors.html)",
-      "infographic_url": "./images/infographics-v4/20261015-night-1.svg",
-      "email_infographic_caption": "Xeon上でLLM推論を動かす仕組み｜構造・実務への影響・確認点",
-      "edition": "10月15日 夜",
-      "infographic_overview": [
-        {
-          "label": "対象",
-          "text": "第4〜6世代Xeon"
-        },
-        {
-          "label": "機能",
-          "text": "LLM推論設定を自動選択／OpenAI互換API"
-        },
-        {
-          "label": "今後",
-          "text": "GPU対応を計画"
-        }
-      ]
-    },
-    {
-      "id": "20261015-night-2",
-      "title": "国内で進む業務エージェントと自律型データ基盤",
-      "category": "AI企業",
-      "publishedAt": "2026-10-15",
-      "url": "",
-      "source": "",
-      "reader_markdown": "**記事概要**\nJAPAN AIは、約100種類の業務エージェントを提供する「JAPAN AI AGENT」が「PRO of the DX Award 2026」のAIエージェント部門で最優秀賞を受けたと発表しました。選定は2025年7月〜2026年6月のPRONI SaaSマーケットプレイスの利用実績に基づきます。primeNumberは10月15日、自律型データ基盤の提供を開始しました。\n\n**業務エージェントとデータ基盤**\nJAPAN AIは、営業・人事・経理などの業務で使い始めやすいエージェントを揃え、現場利用の入口を作ります。primeNumberの基盤はルール、KPI、接続先システムの変更を検知し、データ定義の修正案を提示します。顧客が決めた範囲内だけ自動反映し、範囲外は人の確認に回します。一方は業務で使うAI、もう一方はデータ定義を保つ基盤で、異なる課題に取り組んでいます。\n\n**現場利用とデータ維持**\nAIを使い始めても業務に定着しないことがあり、データ基盤を整えても利用先が広がらないことがあります。導入の入口と、正しいデータを保つ仕組みは別の課題です。\n\n**導入後に測ること**\n受賞実績は特定SaaS市場での利用状況を示すもので、全国の採用率や技術性能の比較ではありません。導入企業は継続利用、作業完了率、データ更新の遅れ、変更後の誤りを測り、現場利用とデータ運用を一緒に改善します。\n\n**SI/AI業務との関わり**\n業務AIとデータ基盤を組み合わせる案件では、処理の完了率と、参照データの鮮度を一緒に測ります。\nデータ更新後の誤りを追える記録を用意し、アプリ担当と基盤担当が同じ業務指標で改善する体制を設計します。\n\n**出典**\n[JAPAN AIの発表（2026/10/14）](https://prtimes.jp/main/html/rd/p/000000173.000124536.html)\n[PRONIの選定基準](https://www.proni.co.jp/news/10131/)\n[primeNumber公式発表（2026/10/15）](https://primenumber.com/news/47322/)",
-      "infographic_url": "./images/infographics-v4/20261015-night-2.svg",
-      "email_infographic_caption": "業務エージェントの入口とデータ基盤の土台｜構造・実務への影響・確認点",
-      "edition": "10月15日 夜",
-      "infographic_overview": [
-        {
-          "label": "JAPAN AI",
-          "text": "業務エージェント約100種／AI部門賞"
-        },
-        {
-          "label": "別件",
-          "text": "primeNumberが自律型データ基盤を提供開始"
-        },
-        {
-          "label": "注記",
-          "text": "利用実績ベースの受賞／両社の提携発表ではない"
-        }
-      ]
-    },
-    {
-      "id": "20261015-night-3",
-      "title": "NEC、VLMで災害画像の確認候補を絞る技術",
-      "category": "大手SI",
-      "publishedAt": "2026-10-15",
-      "url": "",
-      "source": "",
-      "reader_markdown": "**記事概要**\nNECは10月14日、画像と言葉を扱うAI（VLM）で小さく写る被害を見つけ、新たな被災パターンを追加できる技術を発表しました。東北大学岡谷研究室との共同研究で、東日本大震災の車載画像5,035枚から平均544枚を確認候補として抽出し、確認時間を約7時間から約45分に短縮しました。\n\n**画像候補を人が確認する流れ**\n災害直後には大量の現場画像が集まり、道路のひびや建物の一部損傷など画面の小さな領域に写る被害を見逃す可能性があります。NECは小領域を捉える技術と、新しい被害情報を追加学習しても既存能力を保つ技術を組み合わせています。\n\n**5,035枚から544枚へ**\nVLMが検索条件に合う被害画像を候補として抽出し、担当者が画像を確認して現地調査の順番を決めます。5,035枚から平均544枚に絞ることで、一枚ずつ全画像を確認する作業を減らせます。\n\n**災害対応での活用に向けて**\n担当者は平均544枚の候補画像を被害の種類ごとに仕分け、現地確認の優先順位を決めます。NECの検証では、5,035枚すべてを目視するのに約7時間かかった確認を、候補画像では約45分に短縮しました。NECは2027年度中の実用化を目指し、地上画像と衛星画像を組み合わせた広域の状況把握にも取り組みます。\n\n**SI/AI業務との関わり**\n災害対応システムへ組み込むなら、AIが候補を絞った後の、人による仕分けと現地確認まで設計します。\n被害を見落とす条件と確認作業の負担を合わせて評価し、画像検索の速度だけを受け入れ基準にしないようにします。\n\n**出典**\n[NEC公式発表（2026/10/14）](https://jpn.nec.com/press/202610/20261014_01.html)",
-      "infographic_url": "./images/infographics-v4/20261015-night-3.svg",
-      "email_infographic_caption": "災害画像 5,035枚から確認候補544枚へ｜構造・実務への影響・確認点",
-      "edition": "10月15日 夜",
-      "infographic_overview": [
-        {
-          "label": "技術",
-          "text": "VLMが小さな被害候補を抽出"
-        },
-        {
-          "label": "画像",
-          "text": "5,035枚から平均544枚に絞る"
-        },
-        {
-          "label": "検証",
-          "text": "社内7時間→45分／実用化目標2027年度"
         }
       ]
     }
