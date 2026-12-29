@@ -26,9 +26,13 @@ This skill executes the end-to-end daily AI Morning News generation inside an An
 
 ## Core Non-Negotiable Rules
 
-1. **Real AI-Generated Infographics ONLY (`image-generator` required)**:
-   - **NEVER** generate code-drawn 3-box cards, Pillow text boxes, or HTML/CSS slide templates.
-   - Every article **MUST** have a unique, 16:9 horizontal illustrated editorial infographic generated via the `image-generator` subagent, matching the visual storytelling density of the approved reference images in `site/images/20261124-morning-3.webp`, `site/images/20261125-morning-2.webp`, and `site/images/20261205-morning-5.webp`.
+1. **Real AI-Generated Editorial Artwork ONLY (`image-generator` required — NO flat 2D PowerPoint slides)**:
+   - **NEVER** generate code-drawn 3-box cards, Pillow text boxes, HTML/CSS slide templates, **OR flat 2D vector PowerPoint-style diagrams** (plain white/gray solid backgrounds, thin 1px outline boxes, generic monochrome line-art icons, numbered bullet-list cards).
+   - Every article **MUST** have a unique, 16:9 horizontal rich editorial infographic generated via the `image-generator` subagent, matching the visual craft, spatial depth, lighting, and storytelling density of the **4 mandatory gold-standard reference images** stored in `.agents/skills/ai-morning-news/references/`:
+     - `ref-1-3d-glass-infra.jpg`: **3D Glass Infrastructure** (isometric translucent hub, glowing optical conduits, frosted cards, sunlit glass atrium, dark bottom stat pills)
+     - `ref-2-photo-field-overlay.jpg`: **Photorealistic Scene + Step Overlay** (vivid full-bleed real-world editorial photo, crisp overlaid flow, bold bottom summary banner)
+     - `ref-3-cinematic-lab-3d.jpg`: **Cinematic 3D Lab / Hero Object** (dramatic lighting & atmosphere, luminous foreground centerpiece, high-contrast hero metric ribbon + red caveat pill)
+     - `ref-4-3d-architectural-story.jpg`: **3D Architectural Narrative** (sunlit glass interior, 3D protagonist/metaphor vs translucent 3D shield/gate, bottom-right framed visual card)
 2. **Exclude Error / Unverified Pages**:
    - Never write an article from a Cloudflare `Error 520`, `403`, paywall stub, or unresolved `news.google.com` redirect. Skip to another candidate with verified body text.
 3. **Fact Integrity**:
@@ -55,24 +59,29 @@ For each of the 5 selected news items (`YYYYMMDD-morning-1` .. `5`), write `read
 - `**出典**`
 
 ### Step 3: Design & Generate 16:9 Infographics via `image-generator`
-Before invoking `image-generator` (you can launch 5 `image-generator` subagents in parallel), read `site/images/20261205-morning-5.webp` and `site/images/20261125-morning-2.webp` for visual calibration.
+Assign each of the 5 daily articles one of the **4 mandatory gold-standard visual archetypes** in `.agents/skills/ai-morning-news/references/` (vary archetypes across the 5 articles so the daily feed never looks like one sterile repeated template):
+- `.agents/skills/ai-morning-news/references/ref-1-3d-glass-infra.jpg`
+- `.agents/skills/ai-morning-news/references/ref-2-photo-field-overlay.jpg`
+- `.agents/skills/ai-morning-news/references/ref-3-cinematic-lab-3d.jpg`
+- `.agents/skills/ai-morning-news/references/ref-4-3d-architectural-story.jpg`
 
-To stay safely inside the 5-hour baseline quota, instruct each `image-generator` subagent to call `generate_image` **ONCE only** per article (no internal multi-pass edit/retry loops).
+**CRITICAL**: Instruct every `image-generator` subagent (you can launch 5 in parallel) to **FIRST inspect its assigned reference image(s) via `read_file`**, pass it as style reference if supported, and call `generate_image` **ONCE only** per invocation (no internal multi-pass edit/retry loop).
 
 Each brief to `image-generator` MUST specify:
-1. **Action-oriented Japanese Headline** at the top (verb phrase explaining *what changes*, not a generic noun label).
-2. **Top-right Status/Certainty Badge** (e.g., `公式発表・一般提供`, `共同声明・移行計画`, `調査報告・実証段階`, `業界予測・設計論考`).
-3. **Concrete Central Visual Protagonist & Causal Flow**:
-   - Depict specific actors, systems, devices, boundaries, and directional arrows. Never use 3 equal plain text boxes.
-4. **Key Numbers / Scope / Boundary Callouts**:
-   - Exact verified metrics, dates, or `対象 / 対象外` conditions from the article.
-5. **Short, Crisp Japanese Labels** large enough to read at `390px` smartphone width.
+1. **Explicit Bans**: NO flat 2D vector PowerPoint slides, NO plain white/solid backgrounds, NO thin 1px outline rectangles, NO monochrome line-art icons, NO bullet-list text boxes.
+2. **Atmosphere, Spatial Depth & Lighting**: Real 3D isometric / photorealistic / frosted glassmorphism / sunlit architectural or cinematic lab backdrop matching the assigned `ref-1..4` image.
+3. **Action-oriented Japanese Headline** at the top (verb phrase explaining *what changes*, not a generic noun label) + crisp subheadline.
+4. **Top-right Status/Certainty Badge** (warm frosted-glass pill, e.g., `公式発表・一般提供`, `共同声明・移行計画`, `調査報告・実証段階`, `公式警告・法的争点`).
+5. **Concrete Hero Protagonist & Glowing Causal Flow**: Physical 3D devices, translucent glass gates, luminous optical conduits, characters/scenes, and frosted-glass cards.
+6. **High-Contrast Bottom Metric Ribbon / Caveat Pill**: Exact verified numbers, dates, or `対象 / 非対応` conditions readable at `390px` smartphone width.
 
-### Step 4: Full-Resolution Visual Inspection & WebP Conversion
+### Step 4: High-Resolution Visual Craft Gate & WebP Conversion
 For every generated image:
-1. View the generated image with `read_file` and check every Japanese label for garbled characters/typos and check readability at `390px` width.
-2. If minor 1–2 character katakana/kanji artifacts exist inside a solid/gradient badge, cleanly patch just that label strip locally with Python/Pillow using a bold CJK font and re-verify the cropped repair via `read_file`.
-3. Convert the approved image to `1376x768` RGB WebP (`quality=88`) at `site/images/<article_id>.webp` atomically (`.tmp.webp` -> `os.replace`). Append `?v=<YYYYMMDD>` to `infographic_url` in `latest.json`.
+1. View the generated image with `read_file(ImageOptions={"MediaResolution": "high"})` and compare it directly against `.agents/skills/ai-morning-news/references/ref-1..4-*.jpg`:
+   - **Visual Craft Check**: Reject and regenerate (up to 1 retry per article with stronger 3D/photo direction) if the output looks like a flat 2D white-background PowerPoint diagram, thin outline boxes, or sterile clipart instead of matching `ref-1..4`.
+   - **Japanese Typography Check**: Check every Japanese character for garbled kanji/katakana, typos, and readability at `390px` width.
+2. If only minor 1–2 character artifacts exist inside a clean solid/glass badge, cleanly patch just that label strip locally with Python/Pillow using a bold CJK font and re-verify the cropped repair via `read_file`. If major text garbling occurs, regenerate that image (up to 1 retry; per the Delivery Continuity Policy, never abort the whole daily delivery).
+3. Convert the approved image to `1376x768` RGB WebP (`quality=88`) at `site/images/<article_id>.webp` atomically (`.tmp.webp` -> `os.replace`). Append `?v=<YYYYMMDD>` (or `?v=<YYYYMMDD>r2` on same-day regeneration) to `infographic_url` in `latest.json` and bump `CACHE` in `service-worker.js`.
 
 ### Step 5: Generate `quiz2`, `learning` & `Discussion 6` Opening Data
 For all 5 new articles, keeping existing entries intact:
