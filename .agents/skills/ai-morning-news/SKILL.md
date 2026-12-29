@@ -24,6 +24,27 @@ This skill executes the end-to-end daily AI Morning News generation inside an An
 - **コマンドを連結しない**：`;`、`&&`、`||`、`if ($?)`、`Set-Location ...; ...` などの連結表現は自動権限照合（prefix matching）を壊すため禁止。各コマンドを 1 バイナリずつ単独で実行する（例：`py -3 scripts/prepare_daily_candidates.py ...`、`py -3 scripts/apply_daily_update.py --input-dir ...`、`py -3 scripts/check_site.py`、`git add site/`、`git commit -m "..."`、`git push origin main`）。
 - 毎日の `site/` 一括反映にはアドホックな一時スクリプトではなく、リポジトリ常設の `scripts/apply_daily_update.py` を使用する。
 
+## Reader Interest Profile & Editorial Selection Rules（読者の関心領域と選定基準）
+
+想定読者は、**エンタープライズ／SI領域のAIストラテジスト・AIアーキテクト・エンジニアリングマネージャー**。単なる開発TIPSやハードウェア速報ではなく、「AI時代のアーキテクチャ設計」「人とAIの協働・判断設計」「組織変革・ガバナンス」「業界の大きな動き」を毎朝の最優先軸にする。
+
+### 最優先で拾う5つの柱（毎朝ここからバランスよく選定）
+1. **AIエージェントのメモリ・アーキテクチャ・オーケストレーション**（多層メモリ、コンテキスト設計、マルチエージェント連携、権限制御・監査・キルスイッチ、MCP/A2Aの設計思想）
+2. **フロンティアモデル＆コーディングエージェントの進化と比較**（OpenAI / Anthropic Claude / Google Gemini、Claude Code / Codex / Antigravity 等の実務影響、長期間ベンチマークと実運用のギャップ、知能論）
+3. **人とAIの協働・判断設計・組織変革・人材育成**（責任分界、人間承認ループ、現場との信頼ギャップ、若手育成・エンジニアリングマネジメント、SIモデルの転換）
+4. **AI安全・ガバナンス・法規制・AI界隈で議論が起きている話題**（追従性/Sycophancy、暗号/セキュリティ境界、国家・国際規制、主要ラボの方針・資本動向）
+5. **日本国内のAI戦略・エンタープライズ／SIerの本格実装**（国家AI戦略、国内大手企業・SIerの業務自律化・組織変革事例）
+
+### 原則除外（低関心トピック）
+以下の話題は「数合わせの5件目」としても原則採用しない：
+- **GPU・半導体ハードウェア単体のドライバ／推論速度ベンチ／中古GPU市況**（例：特定ベンダーGPUのソフトウェア対応、単一GPUでのtok/s測定、中古GPU需給）
+- **特定IDE・特定言語のマイナーなプラグイン更新やバグ修正パッチノート**（例：GitHub Copilot for JetBrainsの小更新、特定言語SDKのIPv6バグ修正、Android CLI更新、Webフレームワークのマイナー版変更など）
+- **単体SEOツールや局所ライブラリの小改善**（業界・アーキテクチャ全体への示唆が大きい場合を除く）
+
+### 選定バランス
+- 一次情報（公式発表・論文・調査レポート）を優先しつつ、**AI界隈で議論が起きている話題**および**人・組織・日本企業への影響**を最低1件は含める。
+- 重大ニュースが少ない日でも、マイナーなパッチノートやハード速報で埋めず、評価研究・メモリ/設計論・組織調査・政策議論から実質的に判断へ効く話題を選ぶ。
+
 ## Core Non-Negotiable Rules
 
 1. **Real AI-Generated Editorial Artwork ONLY (`image-generator` required — NO flat 2D PowerPoint slides)**:

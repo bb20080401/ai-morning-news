@@ -3175,56 +3175,50 @@ globalThis.LEARNING_DATA = {
       "customer_question": "暴走したAIエージェントの権限を1時間以内に止められる仕組みと、停止権限者は決まっていますか？"
     },
     "20261223-morning-4": {
-      "article_sha256": "b3a470f55fc0b63a285db75f61a378847b8cf4ac7d8edba41aae3fd1f5698915",
-      "topic": "architecture",
-      "role": "execution",
-      "short_title": "Google：未掲載SC用MCPサーバー稼働",
-      "stage": "非公式確認",
+      "article_sha256": "f91138971d5aa8ee09db451e4d87d751fbfa17283bf1c5448ae680666eaf18e0",
+      "topic": "society",
+      "role": "policy",
+      "short_title": "米連邦AI規制の5原則",
+      "stage": "政策提言",
       "source_date": "2026-12-23",
-      "date_kind": "source",
-      "event_key": "https://dataconomy.com/2026/12/23/googles-unlisted-mcp-server-lets-ai-assistants-query/",
-      "follows": [],
-      "team": "AI検索の成果取得がMCPへ広がる一方、未掲載エンドポイントは仕様変動が起きるため検証利用に留めます。",
-      "customer_question": "公式サポート外のMCPや先行エンドポイントを、顧客の本番業務へ直接組み込んでいませんか？"
+      "date_kind": "発表日",
+      "event_key": "altman-federal-ai-agency-proposal-2026",
+      "follows": [
+        "20261223-morning-2"
+      ]
     },
     "20261223-morning-5": {
-      "article_sha256": "e46dc48cac02ca58b88ff55a02a77c0ea611e3d0b28b08e1587f3861713cd873",
-      "topic": "compute",
-      "role": "placement",
-      "short_title": "中古GPU過剰：規制波及と担保債務",
-      "stage": "市場報告",
-      "source_date": "2026-12-23",
-      "date_kind": "source",
-      "event_key": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
-      "follows": [],
-      "team": "輸出規制による注文取消が中古GPU価格とGPU担保債券へ波及する懸念が報じられ、調達先の信用評価が重要になっています。",
-      "customer_question": "利用するGPUクラウドや仲介元の財務健全性・価格変動・移行性を選定基準に入れていますか？"
+      "article_sha256": "186b1bb06098c8965837cfd2a5c54cd296bf1cc58f21559f19b3bc36e1fe7abc",
+      "topic": "people",
+      "role": "organization",
+      "short_title": "経営91%対現場49%の溝",
+      "stage": "実態調査",
+      "source_date": "2026-12-21",
+      "date_kind": "公表日",
+      "event_key": "ukg-frontline-ai-reality-gap-2026",
+      "follows": []
     },
     "20261224-morning-1": {
-      "article_sha256": "c3eef8c9d4747b89241b7b46c9e420cbc1692ae2e5574189611bf6a58a6fcab6",
+      "article_sha256": "09ea94448f70ddedee1d769b47fc741d486dd311a6aacb28170b2c1647eec4a6",
       "topic": "architecture",
-      "role": "execution",
-      "short_title": "CMU FlashCUA：PC操作AIを100ms化",
-      "stage": "研究公開",
-      "source_date": "2026-12-23",
-      "date_kind": "source",
-      "event_key": "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/",
-      "follows": [],
-      "team": "再学習なしに量子化・操作言語RIL・QUIC差分転送など7層最適化でPC操作AIを約100ms化した研究ですが、10FPS向け学習不足による成功率差が残ります。",
-      "customer_question": "画面操作AIの評価で、応答速度だけでなくUI描画待ちを含む業務完遂率と専用GPU費用を商用APIと横並びで比べていますか？"
+      "role": "context",
+      "short_title": "Claudeプロジェクト間連携",
+      "stage": "ベータ提供",
+      "source_date": "2026-12-22",
+      "date_kind": "発表日",
+      "event_key": "anthropic-claude-cross-project-messaging",
+      "follows": []
     },
     "20261224-morning-2": {
-      "article_sha256": "be50621387f6e12195846bab36994d684e992407b11902a4367b164dd7161dd9",
+      "article_sha256": "d68b646713514a8959b0b3899e5452c8096bf6a18676b3fdbfbef8811bac79f8",
       "topic": "architecture",
-      "role": "recovery",
-      "short_title": "Prime Intellect：1,024GPU自律運用",
-      "stage": "企業発表",
-      "source_date": "2026-12-23",
-      "date_kind": "source",
-      "event_key": "https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm",
-      "follows": [],
-      "team": "AIエージェントが1,024基H100の5.5日間学習を無介入運用したと報告されましたが、実障害件数や権限ログが非開示のため実力の外部検証はできません。",
-      "customer_question": "インフラ自律運用の導入判断で、稼働率だけでなく実障害件数・自動復旧内訳・操作権限ログの開示を求めていますか？"
+      "role": "context",
+      "short_title": "AI記憶・73%→33%減衰",
+      "stage": "設計論考",
+      "source_date": "2026-12-24",
+      "date_kind": "整理日",
+      "event_key": "agent-memory-adherence-decay-2026",
+      "follows": []
     },
     "20261224-morning-3": {
       "article_sha256": "4d5591237cc582f3038eba8e762372ad5dbc98f99c7ab5902fca46a149147a6a",
@@ -3266,56 +3260,53 @@ globalThis.LEARNING_DATA = {
       "customer_question": "開発現場の複数AI併用と業務部門の既存基盤連携を分け、知識や手順資産を特定製品の外で管理する設計にしていますか？"
     },
     "20261228-morning-1": {
-      "article_sha256": "389872ec0f90c8620da6a74b379820ecbb1e8b3a51473178a9810515129e3d52",
-      "topic": "compute",
-      "role": "processor",
-      "short_title": "D270：空冷PCIeで推論高速化",
-      "stage": "試作機検証",
-      "source_date": "2026-12-27",
-      "date_kind": "source",
-      "event_key": "https://mlq.ai/news/intel-gpu-d270-clears-2000-tokenssec-on-qwen4-with-vllm-sglang/",
-      "follows": [],
-      "team": "3D描画を省き最大480GBのLPDDR5Xを載せた空冷PCIeカードとOSS最適化で、長文脈推論の選択肢を広げる動きです。",
-      "customer_question": "長文脈エージェントの同時実行数に対し、量産機出荷後にvLLM/SGLangでどの構成を比較検証しますか？"
-    },
-    "20261228-morning-2": {
-      "article_sha256": "8e7a74cb56820e8fcd1b3b1ac10d050ef2b3fe0d270df792bc6343a0306a1463",
-      "topic": "development",
-      "role": "verify",
-      "short_title": "Android CLI：視覚・実機検証",
-      "stage": "機能拡充",
-      "source_date": "2026-12-27",
-      "date_kind": "source",
-      "event_key": "https://www.infoq.com/news/2026/12/android-cli-skills-updates/",
-      "follows": [],
-      "team": "IDEなしでComposeのPNG描画や実機操作・8ms描画計測を行えるようにし、エージェントの品質確認ループを閉じます。",
-      "customer_question": "モバイル開発のAI完了条件に、PNG視覚比較とCrashlytics参照権限の分離をどう組み込みますか？"
-    },
-    "20261228-morning-3": {
-      "article_sha256": "4e49d0a039eb1d8c54ea4bdb0c2dfdec9325c3a566275b94f2d5cd1f44ed3dae",
+      "article_sha256": "b72f73dbbc90459441ac3b8a343763abaf7b6fc8eb154db824b11d10f6ef8c40",
       "topic": "governance",
       "role": "permission",
-      "short_title": "JetBrains Copilot：実行統制",
-      "stage": "IDE更新",
-      "source_date": "2026-12-24",
-      "date_kind": "source",
-      "event_key": "https://appdevelopermagazine.com/copilot-for-jetbrains-update/",
-      "follows": [],
-      "team": "Cron定時実行と停止、ツール承認のComment/Copy、MCP追加入力対応により、IDE内エージェントの統制を強めます。",
-      "customer_question": "共有リモート開発環境の既定設定と、社内MCP接続時の承認フローをどう基準化しますか？"
+      "short_title": "Gemini暗号解読制限",
+      "stage": "方針更新",
+      "source_date": "2026-12-27",
+      "date_kind": "発表日",
+      "event_key": "google-gemini-cryptanalysis-safeguards",
+      "follows": [
+        "20261224-morning-3",
+        "20261206-morning-1"
+      ]
     },
-    "20261228-morning-4": {
-      "article_sha256": "83ef7c26cb5cd5ab2aa83c10d88572223286f9ffb4d6ee491b2064f3111b700f",
+    "20261228-morning-2": {
+      "article_sha256": "316b44209ab232ede1c623b98eac8c2d9f17d85a8cd29deef5a766139b6a558b",
       "topic": "architecture",
       "role": "execution",
-      "short_title": "MCP Ruby SDK：IPv6 OAuth修正",
-      "stage": "main統合",
+      "short_title": "DeepRSI 48時間評価",
+      "stage": "独立評価",
       "source_date": "2026-12-27",
-      "date_kind": "source",
-      "event_key": "https://forkast.news/mcp-ruby-sdk-changes-ipv6-handling-in-two-oauth-paths/",
-      "follows": [],
-      "team": "MCPのOAuth検証でRubyのIPv6表記差による接続失敗を修正しました。main統合と配布パッケージ反映の切り分けが要です。",
-      "customer_question": "閉域やローカルIPv6環境でMCP認証を動かす際、利用SDKの版数と疎通確認をどこで確認しますか？"
+      "date_kind": "公開日",
+      "event_key": "artificial-analysis-deeprsi-v1-1",
+      "follows": [
+        "20261206-morning-4"
+      ]
+    },
+    "20261228-morning-3": {
+      "article_sha256": "a0997f9bad2c2c01b557d4aa8799c6f6adc7e1c5c325e2a7be1647ccc8cfcbec",
+      "topic": "application",
+      "role": "judge",
+      "short_title": "AIの迎合82.6%失敗",
+      "stage": "査読研究",
+      "source_date": "2026-12-24",
+      "date_kind": "掲載日",
+      "event_key": "science-llm-medical-sycophancy",
+      "follows": []
+    },
+    "20261228-morning-4": {
+      "article_sha256": "10aa161b8585a34988c7deb6df14701a20f28a7de9369c1174590e769469295d",
+      "topic": "society",
+      "role": "investment",
+      "short_title": "日本160兆円AI戦略",
+      "stage": "閣議決定",
+      "source_date": "2026-12-25",
+      "date_kind": "決定日",
+      "event_key": "japan-160t-ai-growth-strategy-2026",
+      "follows": []
     },
     "20261228-morning-5": {
       "article_sha256": "0620e0dab28168d080b0a182a0652e7c1462a38aa19fd371d33f2cf559b2be01",

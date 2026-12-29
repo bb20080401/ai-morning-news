@@ -38,64 +38,43 @@ GENERAL_QUERIES = (
     "OpenAI when:1d",
     "Anthropic Claude when:1d",
     "Google Gemini AI when:1d",
-    "Meta Llama AI when:1d",
-    "NVIDIA AI when:1d",
-    "\"enterprise AI\" when:1d",
-    "\"AI governance\" when:1d",
-    "\"AI regulation\" when:1d",
-    "\"AI cybersecurity\" when:1d",
-    "生成AI when:1d",
-    "AI 規制 ガバナンス when:1d",
-    "企業 AI 導入 when:1d",
+    "Meta AI agent when:1d",
+    "\"enterprise AI\" governance when:1d",
+    "\"AI regulation\" policy when:1d",
+    "\"AI safety\" sycophancy alignment when:1d",
+    "\"AI workforce\" OR \"AI leadership\" when:1d",
+    "\"human judgment\" AI organization when:1d",
+    "生成AI エージェント 企業 導入 when:1d",
+    "AI ガバナンス 組織変革 人材育成 when:1d",
+    "NEC 日立 富士通 NTTデータ 生成AI when:1d",
+    "AI 国家戦略 規制 ガバナンス when:1d",
 )
 
 AI_ENGINEERING_QUERIES = (
     "\"AI agent\" architecture when:1d",
     "\"agentic AI\" architecture when:1d",
     "\"agent orchestration\" AI when:1d",
-    "\"AI agent runtime\" when:1d",
-    "\"agent runtime\" LLM when:1d",
+    "\"multi-agent\" AI collaboration when:1d",
+    "\"Claude Code\" OR \"OpenAI Codex\" OR \"Gemini Agent\" when:1d",
+    "\"coding agent\" benchmark enterprise when:1d",
     "\"context engineering\" AI when:1d",
     "\"context management\" LLM when:1d",
     "\"AI memory\" agent when:1d",
     "\"agent memory\" LLM when:1d",
-    "\"Model Context Protocol\" when:1d",
-    "\"MCP\" AI agent when:1d",
-    "\"agent protocol\" AI when:1d",
+    "\"Model Context Protocol\" enterprise architecture when:1d",
     "\"A2A\" AI agent protocol when:1d",
-    "\"AI evals\" when:1d",
-    "\"agent evaluation\" AI when:1d",
-    "\"AI observability\" when:1d",
-    "\"agent observability\" when:1d",
-    "\"AI monitoring\" LLM when:1d",
-    "\"LLM tracing\" when:1d",
-    "\"model serving\" AI when:1d",
-    "\"AI inference\" serving when:1d",
-    "\"inference platform\" AI when:1d",
-    "\"model routing\" LLM when:1d",
-    "\"AI data platform\" when:1d",
-    "\"AI knowledge platform\" when:1d",
-    "\"knowledge graph\" AI when:1d",
-    "\"graph engineering\" AI when:1d",
+    "\"AI evals\" OR \"agent evaluation\" benchmark when:1d",
+    "\"AI observability\" OR \"agent observability\" when:1d",
+    "\"AI governance\" agent permission audit when:1d",
+    "\"AI kill switch\" OR \"revocation\" agent when:1d",
+    "\"semantic layer\" OR \"knowledge graph\" AI when:1d",
     "\"ontology\" AI agent when:1d",
-    "\"semantic layer\" AI when:1d",
-    "\"retrieval augmented generation\" architecture when:1d",
-    "\"RAG\" evaluation AI when:1d",
-    "\"AI agent SDK\" when:1d",
-    "\"agent framework\" AI when:1d",
-    "\"AI SDK\" agent when:1d",
-    "\"tool calling\" AI agent when:1d",
-    "\"structured outputs\" AI when:1d",
-    "\"AI guardrails\" engineering when:1d",
-    "\"AI sandbox\" agent when:1d",
-    "AI エージェント 設計 when:1d",
-    "AI エージェント 実装 when:1d",
-    "AI エージェント 評価 when:1d",
-    "AI コンテキスト 設計 when:1d",
-    "AI メモリ 設計 when:1d",
-    "AI 推論 基盤 when:1d",
-    "AI 知識基盤 when:1d",
-    "AI データ基盤 when:1d",
+    "\"AI guardrails\" safety engineering when:1d",
+    "\"AI sandbox\" agent security when:1d",
+    "AI エージェント 設計 実装 when:1d",
+    "AI エージェント メモリ コンテキスト when:1d",
+    "AI エージェント 評価 監査 when:1d",
+    "AI 協働 判断設計 責任分界 when:1d",
 )
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -129,6 +108,12 @@ def normalize_title(title: str) -> str:
 
 def rss_url(query: str) -> str:
     encoded = urllib.parse.quote_plus(query)
+    if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", query):
+        return (
+            "https://news.google.com/rss/search?q="
+            + encoded
+            + "&hl=ja&gl=JP&ceid=JP:ja"
+        )
     return (
         "https://news.google.com/rss/search?q="
         + encoded
