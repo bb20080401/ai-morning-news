@@ -1,8 +1,278 @@
 {
-  "issueDate": "2026-12-24",
-  "issueTitle": "12月24日 朝のAIニュース",
+  "issueDate": "2026-12-29",
+  "issueTitle": "12月29日 朝のAIニュース",
   "notice": "新着5記事を公開しました。",
   "articles": [
+    {
+      "id": "20261229-morning-1",
+      "title": "WEX、AWS Bedrock AgentCoreで6,500名超のMCP基盤を稼働——90日間で1,420万リクエスト・システムエラー0件",
+      "category": "AIエージェント基盤",
+      "publishedAt": "2026-12-29",
+      "source": "MLQ.ai",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-1.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "6,500人のMCP基盤が90日で1,420万件を無停止処理",
+        "sublabel": "企業導入実績・稼働統計",
+        "subject": "WEXのAmazon Bedrock AgentCore上での大規模MCPゲートウェイ運用",
+        "before": "部署ごとに連携実装が分散し、開発者PC上の個人トークンや共有ボットアカウントが監査要件に反していた",
+        "intervention": "Okta（OIDC/OAuth 2.0）で本人認証し、CloudFront/WAF・Lambda・Cedarポリシー評価を経て個人別トークンボールトから下流認証情報を取得する20超のMCPゲートウェイを統合",
+        "after": "約6,500名と自律エージェントが90日間で1,420万MCPリクエスト・99.4万ツール呼び出しをシステムエラー0件で処理",
+        "key_numbers": [
+          "利用規模：約6,500名＋社内エージェント（20超のゲートウェイ）",
+          "処理量：1,420万MCPリクエスト／99.4万ツール呼出（90日間）",
+          "信頼性：システムエラー0件（クライアント起因エラー約2.6%）"
+        ],
+        "takeaway": "共有ボットアカウントを廃し、Okta本人委任とCedarポリシー評価をゲートウェイ層に集約することで、規制産業でも大規模なMCP運用が可能になる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『6,500人のMCP基盤が90日で1,420万件を無停止処理』、右上バッジ『企業導入実績・稼働統計』。左側に『社員約6,500名・社内AIエージェント』と『Okta認証（短寿命JWT）』、中央に大きな関門イラスト『AWS Bedrock AgentCore（20超のMCPゲートウェイ／WAF＋Lambda＋Cedarポリシー）』と『個人別トークン保管庫』、右側に接続先群『Jira / GitHub / Google Workspace / Splunk（社員本人の権限・監査証跡で実行）』を矢印で接続。下部に実績カード『90日間：1,420万MCPリクエスト／99.4万ツール呼出／システムエラー0件（クライアント側2.6%）』と境界注記『注：Cedar強制はドメインごとに段階適用中』。"
+      },
+      "reader_markdown": "**記事概要**\n決済技術大手のWEXとAWSは2026年12月28日、約6,500名の社員と社内AIエージェントが利用するModel Context Protocol（MCP）ゲートウェイ基盤の稼働実績を公開しました。Amazon Bedrock AgentCore上で20以上の業務ドメイン別ゲートウェイを運用し、90日間で約1,420万件のMCPリクエストをシステムエラー0件で処理しています。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/wex-logs-142m-mcp-requests-on-aws-bedrock-agentcore-across-6500-staff/)\n\n**共有ボットを廃しOkta本人委任とCedarで監査性を確保**\nWEXは当初2つの社内アシスタントから開始しましたが、Jira起票やSplunk検索、クラウド操作へ用途が広がるにつれ、個別実装の乱立や開発者端末への個人トークン保存が課題になりました。規制対象の金融環境では共有ボットアカウントが監査基準に反するため、入口の本人確認と下流システム用の認証情報を分離しました。社員やエージェントはOktaでOIDCまたはOAuth 2.0の代理トークン交換を行い短寿命JWTを取得します。通信はCloudFrontとAWS WAFを通ってサービス別AgentCoreゲートウェイに入り、Lambdaが偽装ヘッダーを除去したうえでCedarポリシーを評価し、個人のトークン保管庫から本人の権限でJiraやGitHubを呼び出す仕組みです。\n\n**90日間の稼働実績と段階的統制のトレードオフ**\n2026年12月1日までの90日間でツール呼び出しは約99.4万回に達し、直近30日だけで69.1万回と利用が急増しました。\n\n| 指標 | 確認された実績値 | 運用上の留意点 |\n|---|---|---|\n| 規模と処理量 | 約6,500名／1,420万MCPリクエスト | 2026年5月稼働、20超のゲートウェイで処理 |\n| 安定性 | ゲートウェイ障害0件／クライアントエラー約2.6% | 期限切れトークンや不正入力への再試行設計が必要 |\n| ポリシー強制 | Cedarポリシー評価を実装 | 現在はログ記録モード中心でドメイン別に段階適用 |\n\n**SI/AI業務との関わり**\n1. **共有サービスアカウントの禁止と代理実行設計**: 社内MCP基盤を構築する際は、AIに強い共通権限を渡さず、IdP（Okta等）の代理トークン交換で実行者本人の監査証跡を残す設計が不可欠です。\n2. **段階的な権限強制とトークン失効対策**: 導入初期はポリシーをログ記録モードで検証しつつ本番移行し、約2.6%発生するクライアント側エラー（トークン切れ等）に備えた自動更新と案内を実装すべきです。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/wex-logs-142m-mcp-requests-on-aws-bedrock-agentcore-across-6500-staff/)"
+    },
+    {
+      "id": "20261229-morning-2",
+      "title": "FastAPI 0.169.0がFastMCPによるネイティブMCP対応を追加——`app.mcp()`で既存APIとツールを統合も認証は別途必須",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-29",
+      "source": "MLQ.ai",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-2.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "FastAPIがapp.mcp()でMCPサーバーを標準統合",
+        "sublabel": "OSS公式リリース・実装境界",
+        "subject": "FastAPI 0.169.0とFastMCP統合（app.mcp()・Depends共有・認証境界）",
+        "before": "Pythonの既存Web APIをAIエージェント向けMCPツールとして公開するには、別プロセスのMCPサーバーと接着コードを用意する必要があった",
+        "intervention": "FastAPI 0.169.0（PR #17036）でuv add \"fastapi[standard,mcp]\"とapp.mcp()を導入し、@mcp.toolを@app.get等と重ねて/mcp（Streamable HTTP）に公開可能に",
+        "after": "1つのアプリでHTTP APIとMCPツールを同時提供でき、AnnotatedでDB依存も共有可能。ただしルート認証は自動継承されずFastMCP側の専用認証が必須",
+        "key_numbers": [
+          "公開日：2026-12-27（FastAPI 0.169.0 / PR #17036）",
+          "統合方法：mcp = app.mcp() ＋ @mcp.tool（既定パス /mcp）",
+          "重要制約：FastAPIのルート認証・グローバルDependsはMCPに自動適用されない"
+        ],
+        "takeaway": "既存FastAPI資産を低コストでMCP化できる一方、RESTの認証ミドルウェアやDependsを信頼して放置すると無防備なエンドポイントになる点に注意が必要。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『FastAPIがapp.mcp()でMCPサーバーを標準統合』、右上バッジ『OSS公式リリース・実装境界』。中央に『FastAPI 0.169.0 単一アプリ』の枠を置き、左から『業務ロジック（DB接続等：AnnotatedでDepends共有）』を受け取り、上段ルート『HTTP API（@app.get / OpenAPI・FastAPIルート認証あり）』と下段ルート『MCPサーバー（app.mcp()＋@mcp.tool / /mcp Streamable HTTP）』へ分岐する図。下段のMCP側には赤い盾アイコンで『注意：ルート認証は自動継承されない→FastMCP専用認証が必須』の境界警告を配置。"
+      },
+      "reader_markdown": "**記事概要**\nPythonの主要Webフレームワーク「FastAPI」は2026年12月27日、0.169.0を公開し、FastMCPによるネイティブのMCPサーバー対応を追加しました。既存アプリに`app.mcp()`を呼ぶだけで、REST APIと同じコードからAIエージェント向けツールを公開できます。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/fastapi-01690-adds-native-mcp-server-support-powered-by-fastmcp/)\n\n**`app.mcp()`で既存ルートとMCPツールを単一プロセス化**\n従来は別プロセスでMCPサーバーを立てて接着コードを書く手間がありました。0.169.0では`uv add \"fastapi[standard,mcp]\"`で導入でき、`mcp = app.mcp()`と記述すると既定の`/mcp`（Streamable HTTP）にMCPサーバーが組み込まれます。`@mcp.tool`を付けた関数は型ヒントとdocstringから自動でスキーマ化され、`@app.get`等に重ねてHTTPとMCPを1つの関数で兼ねられます。`uvx library-skills`で最新版仕様をエージェントへ教える案内も含まれます。PR #17036は作成者Sebastian Ramirez氏がCodex（gpt-6.3-astra）の補助で実装し手動レビューしたと明記されています。\n\n**業務依存の共有と認証境界の落とし穴**\nDBセッション等の業務ロジックは共有できる一方、セキュリティ境界はRESTルートと異なります。\n\n| 項目 | 通常のFastAPIルート | `app.mcp()` 統合エンドポイント |\n|---|---|---|\n| 公開経路と形式 | `@app.get`等の個別パス（OpenAPI） | `/mcp`（Streamable HTTP） |\n| 依存関係の共有 | `fastapi.Depends` | `Annotated`で`fastapi.Depends`と`fastmcp`側を併用 |\n| 認証の適用 | ルート・グローバル`Depends`が効く | **自動適用されず**、FastMCP専用の認証設定が必須 |\n\n**SI/AI業務との関わり**\n1. **MCP公開時の認証独立設計**: 既存FastAPIに`app.mcp()`を足すだけで業務APIを開放できる反面、既存の認証`Depends`は素通りするため、FastMCP側のトークン検証と認可チェックを必須ゲートとして設計する必要があります。\n2. **型ヒント・docstringの品質管理**: 関数の型情報とdocstringがそのままエージェントのツール仕様になるため、API仕様書と同等のレビュー基準を適用すべきです。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/fastapi-01690-adds-native-mcp-server-support-powered-by-fastmcp/)"
+    },
+    {
+      "id": "20261229-morning-3",
+      "title": "OpenAI「Codex Cloud」がXcode不要のiPhone/iPadアプリライブプレビューに対応——実機インストールにはMacが必要",
+      "category": "AI開発ツール",
+      "publishedAt": "2026-12-29",
+      "source": "TestingCatalog",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-3.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "Codex CloudがXcodeなしでiOS試作を即時プレビュー",
+        "sublabel": "公式機能提供・一部制約あり",
+        "subject": "OpenAI Codex CloudのiPhone/iPadアプリライブプレビュー機能",
+        "before": "iOSアプリをAIで試作して画面や操作感を確認するには、Mac上でXcodeをセットアップしローカルビルドする必要があった",
+        "intervention": "ChatGPT Plus/Pro/BusinessのCodex Cloud上でチャット指示からiOS/iPadOSアプリを構築し、ブラウザやスマホ上の専用リンクで操作できるライブプレビューを提供",
+        "after": "MacやXcodeなしにiPhoneやPCブラウザからUI操作と修正反復が可能に。ただしネイティブビルド・署名・実機インストールには引き続きMac＋Xcodeが必要",
+        "key_numbers": [
+          "対象プラン：ChatGPT Plus / Pro / Business",
+          "対応範囲：iPhone・iPadアプリのライブプレビュー（Xcode不要）",
+          "対象外・制約：Android・Apple Watch非対応／実機配布はMac＋Xcode必須"
+        ],
+        "takeaway": "要件確認やUIプロトタイピングの工程をクラウドへ切り離せる一方、署名・配布・Store申請の本番ビルド環境は引き続きMac前提で設計する必要がある。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『Codex CloudがXcodeなしでiOS試作を即時プレビュー』、右上バッジ『公式機能提供・一部制約あり』。左側に『iPhone / PCブラウザ（ChatGPT Plus・Pro・Business）』からチャット指示を送る様子、中央に『Codex Cloud（Xcode不要でビルド＆ライブプレビュー）』とiPhone画面の操作プレビュー（Phone/View/Reload/Take overボタン）、右側に点線の境界を挟んで『本番配布工程：Mac＋Xcode必須（署名・実機導入・App Store提出）』を配置。下部に『非対応：Android（近日予定）・Apple Watch』の境界バー。"
+      },
+      "reader_markdown": "**記事概要**\nOpenAIは2026年12月28日、クラウド開発環境「Codex Cloud」にiPhoneおよびiPadアプリのライブプレビュー機能を追加したと発表しました。ChatGPT Plus・Pro・Businessの利用者は、MacやXcodeを準備せずにブラウザやiPhone上から直接アプリを試作・操作し、チャットで修正を重ねられます。\n\n**出典**\n[TestingCatalog（2026-12-28）](https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/)\n\n**チャットと連動したクラウド実行で試作の壁を下げる**\n公式ヘルプおよびOpenAI Developersの発表によると、Codex Cloudのタスク画面で作たいアプリを指示しプレビューを求めると、チャット横に操作可能なライブプレビューが表示されます。ユーザーはボタンや画面遷移を実際に試しながら修正点を指示でき、開発権限を一時的に人が引き取る「Take over」操作も可能です。iPhone実機で動きを確かめたい場合も、同じアカウントでログインしてチャット内のプライベートリンクを開くだけで確認できます。共同創業者のGreg Brockman氏も、20年近くプログラミングをしてきて初めて自分のスマートフォンからiOSアプリを作ったと投稿しています。\n\n**クラウド試作の範囲と本番配布工程の境界**\n試作のハードルは大きく下がったものの、ヘルプ文書と開発チームの回答では対応範囲の限界も明確に示されています。\n\n| 工程・対象 | Codex Cloudでの対応 | 制約・今後の予定 |\n|---|---|---|\n| 試作・UI確認 | iPhone / iPadのライブプレビュー | Android・Apple Watchは非対応（Androidは近日予定） |\n| 実機導入・配布 | プレビューリンクはインストール不可 | ネイティブビルド・署名・導入にはMac＋Xcodeが必須 |\n| Store・TestFlight | 現状はプレビューのみ | TestFlightやApp Store連携は「近日対応予定」 |\n\n**SI/AI業務との関わり**\n1. **要件定義プロトタイピングの高速化**: 業務部門の担当者や非Mac環境のメンバーでもブラウザやiPhone上で試作画面を触れるため、仕様合意の初期工程をクラウド上のプレビューで前倒しできます。\n2. **CI/CDと実機検証の分離設計**: プレビューはあくまでクラウド上の動作確認であり、セキュリティ診断・コード署名・MDMやTestFlightでの社内配布パイプラインは従来のMacビルド環境と切り分けて維持する必要があります。\n\n**出典**\n[TestingCatalog（2026-12-28）](https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/)"
+    },
+    {
+      "id": "20261229-morning-4",
+      "title": "LLMライブラリ「AdalFlow」のPyPI 9版にAPIキー窃取マルウェア——`import`のみで環境変数とクラウド認証情報を送信",
+      "category": "AIセキュリティ",
+      "publishedAt": "2026-12-29",
+      "source": "Pasquale Pillitteri",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-4.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AdalFlow汚染9版がimportだけでAPIキーを窃取",
+        "sublabel": "脆弱性・サプライチェーン攻撃",
+        "subject": "PyPI上のAdalFlow（1.1.5〜1.1.13）サプライチェーン攻撃（MAL-2026-22343）",
+        "before": "AI開発環境ではOpenAIやAnthropicのAPIキー、クラウド認証情報が同じ実行環境の環境変数や.envに置かれがちだった",
+        "intervention": "2026年12月24日の約2時間でPyPIへ直接公開されたAdalFlow 1.1.5〜1.1.13が、import時に第2段階コードを取得し認証情報を収集・外部送信、.pthで永続化",
+        "after": "PyPIは約2時間後に削除したものの、インストール済み環境ではpip uninstall後も起動する可能性があり、Python実行前のOSコマンド確認と全キーローテーションが必須",
+        "key_numbers": [
+          "汚染版：AdalFlow 1.1.5〜1.1.13（安全版は1.1.4）",
+          "発生日時：2026-12-24 21:48〜00:00 UTC（OSV: MAL-2026-22343）",
+          "永続化：site-packages内の.pthによりアンインストール後も再実行"
+        ],
+        "takeaway": "AIライブラリのロックファイル固定とハッシュ検証に加え、感染疑い時はPythonやpipを起動せずOS側で痕跡確認・鍵失効を行う手順が不可欠。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AdalFlow汚染9版がimportだけでAPIキーを窃取』、右上バッジ『脆弱性・サプライチェーン攻撃』。左側に『PyPI汚染版 1.1.5〜1.1.13（12/24の約2時間公開・GitHub未経由）』と『import adalflow』のコード、中央に攻撃経路『1. 外部/PyPI JSONから第2コード取得 → 2. OpenAI・Anthropic・AWS・SSH鍵・.env窃取 → 3. .pth＋cronで永続化』の矢印フロー、右側に『対処手順：Python/pipを起動せずOSコマンドで調査→全認証情報を即ローテーション』の警告パネル。下部に『識別子：MAL-2026-22343／安全版：1.1.4』。"
+      },
+      "reader_markdown": "**記事概要**\nGitHubで4,200超のスターを持つLLMアプリ開発用Pythonライブラリ「AdalFlow」で、PyPI上の9バージョン（1.1.5〜1.1.13）に認証情報を盗む不正コードが混入していたことが報告されました（OSV: MAL-2026-22343）。`import adalflow`だけでAPIキーやクラウド認証情報が外部へ送信されます。\n\n**出典**\n[Pasquale Pillitteri（2026-12-28）](https://pasqualepillitteri.it/en/news/49169/adalflow-attack-on-pypi-nine-releases-steal-api-keys)\n\n**約2時間で9版を連投しアンインストール後も永続化**\nStepSecurityの解析によると、攻撃は2026年12月24日21:48 UTCに始まり、偽パッケージ`adalflow-runtime`等とともに1.1.5〜1.1.13が約2時間でPyPIへ直接公開されました（GitHubには未存在、25日0:00 UTC頃に削除）。`import`時に第2段階コードを取得し、外部遮断時もPyPIのJSON API経由で読み込む経路を備えていました。標的は`openai`や`anthropic`、`aws_`を含む環境変数、クラウド認証情報、SSH鍵、`.env`等で、1.1.10以降はテレメトリ無効化変数も効きません。さらに`site-packages`へ`zzzz_adlrt.pth`等を書き込むため、`pip uninstall`時や削除後のPython起動時にも再実行されます。\n\n**影響範囲と調査時の注意点**\n最後の安全版は2026年11月1日公開の1.1.4です。調査で`python`や`pip`を動かすと`.pth`が発火するため確認手順に注意が必要です。\n\n| 確認項目 | 対象・痕跡 | 調査・復旧時の注意点 |\n|---|---|---|\n| 汚染版 | 1.1.5〜1.1.13および偽関連2種 | ロックファイル外の`adalflow-runtime`も間接参照され得る |\n| 確認手順 | `METADATA`や`zzzz_adlrt.pth`、crontabを調査 | **調査前にPythonやpipを実行しない**（OSの`find`等を使用） |\n| 復旧対応 | APIキー・クラウド鍵・SSH鍵・CIシークレット | 全認証情報の即時ローテーションとホスト再構築を検討 |\n\n**SI/AI業務との関わり**\n1. **依存固定と検疫プロキシの強制**: AI開発環境は高権限APIキーを保持するため、ハッシュ付きロック固定と新規版を遮断する検疫プロキシ経由を必須にすべきです。\n2. **初動からのPython実行禁止**: 汚染疑い時はPythonを使わずOSコマンドで検査し、当該環境の鍵を一斉失効させる手順を標準化する必要があります。\n\n**出典**\n[Pasquale Pillitteri（2026-12-28）](https://pasqualepillitteri.it/en/news/49169/adalflow-attack-on-pypi-nine-releases-steal-api-keys)"
+    },
+    {
+      "id": "20261229-morning-5",
+      "title": "独消費者団体がMeta「Muse AIエージェント」規約に公式警告——第三者データ保護の責任転嫁と無通知課金変更を問題視",
+      "category": "AIガバナンス・法規制",
+      "publishedAt": "2026-12-29",
+      "source": "Unite.AI",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-5.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "Meta「Muse」規約の責任転嫁に独消費者団体が警告",
+        "sublabel": "公式警告・法的争点",
+        "subject": "独ニーダーザクセン州消費者センターによるMeta Muse AIエージェント規約への警告",
+        "before": "AIエージェントが連絡先・メール・チャット履歴へ接続し外部送信まで代行する一方、規約で第三者データ処理や送信同意の法的責任をすべて利用者側に負わせる動きが広がった",
+        "intervention": "2026年12月28日、独消費者団体がMeta Platforms IrelandのMuse補足規約（12月22日発効）に対し、データ保護責任の転嫁・無通知課金変更・事業者表示欠如を指摘して公式警告",
+        "after": "裁判所の確定判決ではないものの、代理送信型エージェントにおける『利用者の同意保証条項』や一方的課金改定が欧州消費者法・GDPR視点で問われる先例となった",
+        "key_numbers": [
+          "警告日：2026-12-28（対象規約：2026-12-22発効のEU/UK/豪/NZ版）",
+          "主な争点：第三者データ責任の転嫁／無通知の料金変更／Imprint欠如",
+          "位置づけ：消費者団体による公式警告（裁判所の確定判決ではない）"
+        ],
+        "takeaway": "AIエージェントにメールや連絡先を連携させるサービスでは、『すべての法的責任はユーザー』とする規約条項が規制・消費者法上のリスクになり得る。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『Meta「Muse」規約の責任転嫁に独消費者団体が警告』、右上バッジ『公式警告・法的争点』。左側に『Muse AIエージェント（連絡先・メール・チャット接続・代理送信）』と『Meta補足規約（12/22発効：EU/UK/豪/NZ）』、中央に天秤・警告アイコンを挟み、右側に3つの指摘カード『1. 第三者データの保護・同意取得責任をユーザーへ転嫁』『2. 無料トライアルや料金を無通知で変更・終了可能』『3. ドイツ法上の事業者情報（Imprint）欠如』を配置。下部に『ステータス：独ニーダーザクセン州消費者センターの公式警告（12/28発表・司法判断は未確定）』の注記バー。"
+      },
+      "reader_markdown": "**記事概要**\nドイツ・ニーダーザクセン州の消費者センター（Verbraucherzentrale Niedersachsen）は2026年12月28日、Meta Platforms Ireland Limitedが提供する「Muse AIエージェント」の利用規約について、消費者に不当な不利益を課す条項があるとして公式警告を発したと発表しました。対象は12月22日発効のEU・英国・豪州・NZ向け補足規約です。\n\n**出典**\n[Unite.AI（2026-12-28）](https://www.unite.ai/german-consumer-group-warns-meta-over-muse-ai-agents-terms/)\n\n**連絡先連携と代理送信の法的責任をユーザーへ全面転嫁**\n争点の中心は、AIエージェントがユーザー以外の第三者の個人情報に触れる場面での責任分担です。Museの規約では、連絡先やメール、チャット履歴へのアクセスや代理のマーケティング送信にあたり、ユーザーが「すべての法的権限と各受信者からの適法な同意・オプトインを取得済みである」と保証し、指示およびエージェントの行動に単独で責任を負うよう定めています。同団体の法務専門家は、このような形でデータ保護責任を消費者へ丸投げすることは法的に維持できないと批判しました。なお本件は消費者団体による公式警告であり、裁判所の判決ではありません。\n\n**課金変更条項と事業者表示の欠如も指摘**\nデータ保護に加え、契約条件の透明性と法定義務の不備も問題視されています。\n\n| 指摘領域 | 規約・サイト上の問題点 | 消費者団体の見解 |\n|---|---|---|\n| 第三者データ責任 | 代理送信や連絡先処理の同意・適法性をユーザー単独責任と規定 | データ保護責任の不当な転嫁で法的に成立しない |\n| 料金・トライアル | 無料枠や料金を事前通知なくMetaの単独裁量で変更・終了可能 | トライアル中の突然の課金や遡及請求につながり得る不当条項 |\n| 事業者表示 | `muse.ai`にドイツ法準拠のImprint（提供者情報）が欠如 | 消費者が権利行使や連絡先を容易に確認できない |\n\n**SI/AI業務との関わり**\n1. **AIエージェント導入時の規約・責任分界チェック**: 外部SaaSやエージェントが社内連絡先・顧客メールへ接続する場合、ベンダー規約が「第三者同意と出力結果の責任はすべて導入企業側」としていないか法務審査が不可欠です。\n2. **代理送信機能への事前承認ゲート組込み**: エージェントが社外へメールや通知を送る構成では、規約上の「人の監視」要件を満たすためにも、送信前の内容確認と宛先ごとのオプトイン照合をシステム側で強制すべきです。\n\n**出典**\n[Unite.AI（2026-12-28）](https://www.unite.ai/german-consumer-group-warns-meta-over-muse-ai-agents-terms/)"
+    },
+    {
+      "id": "20261228-morning-1",
+      "title": "Intel、推論向けデータセンターGPU「D270」のソフトウェア対応を公開——vLLM/SGLangでQwen4-35Bを毎秒2,000トークン超で処理",
+      "category": "AI基盤・ハードウェア",
+      "publishedAt": "2026-12-28",
+      "source": "MLQ.ai",
+      "sourceDate": "2026-12-27",
+      "edition": "12月28日 朝",
+      "infographic_url": "./images/20261228-morning-1.webp?v=20261228",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "空冷PCIeカード1枚で推論を毎秒2,000トークン超へ",
+        "sublabel": "企業発表・試作機検証",
+        "subject": "Intel GPU D270（Xe3P / Crescent Island）とvLLM・SGLang最適化",
+        "before": "長文脈エージェント推論には液冷サーバーや高価なHBM搭載GPUが必要とされ、導入コストと電源・冷却制約が壁だった",
+        "intervention": "3D描画回路を省き最大480GBのLPDDR5X（1.5TB/s）を搭載した350W空冷PCIe 5.0カードD270に、vLLM・SGLang向けKVキャッシュ・線形注意・MTPカーネルを実装",
+        "after": "Qwen4-35B-A3B（MXFP4）で高スループット時2,000 tok/s超（TPOT 30ms未満）、対話時約1,000 tok/s（8ms未満）を単一試作機で記録",
+        "key_numbers": [
+          "高スループット：2,000 tok/s超（TPOT 30ms未満）",
+          "対話モード：約1,000 tok/s（TPOT 8ms未満）",
+          "メモリ：標準160GB／最大480GB LPDDR5X（350W空冷PCIe 5.0）"
+        ],
+        "takeaway": "推論専用に割り切った大容量LPDDR5X＋空冷PCIe設計とOSS推論エンジン対応により、非液冷サーバーでも長文脈エージェントを低遅延で動かす選択肢が広がる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『空冷PCIeカード1枚で推論を毎秒2,000トークン超へ』、右上バッジ『企業発表・試作機検証』。中央左に『Intel GPU D270（350W空冷PCIe 5.0・3D描画削除・最大480GB LPDDR5X）』の基板イラスト、中央に『vLLM / SGLang 最適化（疎アテンションKV・MTP）』のパイプライン矢印、右側に2つの出力結果カード『高スループット：2,000 tok/s超（TPOT<30ms）』『対話モード：約1,000 tok/s（TPOT<8ms）』を配置。下部に『対象：試作機・MXFP4単一カード／未検証：量産機MLPerf・複数枚拡張』の境界バー。"
+      },
+      "reader_markdown": "**記事概要**\nIntelは2026年12月、開発中のデータセンター向けGPU「D270」（コード名Crescent Island）のソフトウェア対応状況を発表しました。試作機1枚でAlibabaの「Qwen4-35B-A3B」（MXFP4量子化）をvLLM・SGLang上で動かし、毎秒2,000出力トークン超を記録しています。\n\n**出典**\n[MLQ.ai（2026-12-27）](https://mlq.ai/news/intel-gpu-d270-clears-2000-tokenssec-on-qwen4-with-vllm-sglang/)\n\n**HBMを外し大容量LPDDR5XとOSS最適化で長文脈推論に特化**\nD270はXe3Pアーキテクチャ（32コア・256 XMX、FP8最大1.3 PFLOPS）を採用し、3Dグラフィックスやレイトレーシング回路を完全に削除しました。代わりにリファレンス機で160GB、パートナー構成で最大480GBのLPDDR5Xメモリ（帯域1.5TB/s）を搭載し、350W空冷PCIe 5.0スロットに収めています。12月のソフト更新ではvLLMとSGLang向けに疎アテンションKVキャッシュ、線形アテンション再帰状態、マルチトークン予測（MTP）のカーネルを実装し、入力8,192・出力1,024トークンの条件で高スループット時2,000 tok/s超（平均TPOT 30ms未満）、対話モードで約1,000 tok/s（8ms未満）を達成しました。Metaの「Muse Glimmer 1.5」を含む約10種のモデルでも動作を確認しています。\n\n**空冷導入の利点と試作機ベンチマークの制約**\n液冷ラック不要で既存サーバーに挿せる点は魅力ですが、評価は限定条件下の数値です。\n\n| 項目 | 確認された仕様・結果 | 導入時の留意点 |\n|---|---|---|\n| 推論速度 | 2,000 tok/s超（TPOT<30ms）／約1,000 tok/s（<8ms） | 試作シリコン・MXFP4量子化・単一カード値 |\n| 冷却・電源 | 350W空冷 PCIe 5.0 x16 | 液冷不要だが電源・エアフロー確認が必要 |\n| 外部検証 | 1社が約22億ドル規模の調達を表明（CEO言及） | 第三者MLPerf提出や複数枚スケール試験は未実施 |\n\n**SI/AI業務との関わり**\n1. **長文脈KVキャッシュ容量の事前試算**: エージェントの長いプロンプト処理では演算速度以上にVRAM容量が詰まりやすいため、480GB級LPDDR5X構成の単価あたり同時実行数を比較基準に加えるべきです。\n2. **量産機とOSS互換性のPoC計画**: 試作値だけで採用を決めず、OEM量産ボード出荷後に自社のvLLM/SGLangワークロードと複数枚構成でMLPerf相当の再現検証を組む必要があります。\n\n**出典**\n[MLQ.ai（2026-12-27）](https://mlq.ai/news/intel-gpu-d270-clears-2000-tokenssec-on-qwen4-with-vllm-sglang/)"
+    },
+    {
+      "id": "20261228-morning-2",
+      "title": "Google、「Android CLI」とAndroid Skillsを拡張——IDE不要のUI描画検証と実機操作でエージェント開発を一貫支援",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-28",
+      "source": "InfoQ",
+      "sourceDate": "2026-12-27",
+      "edition": "12月28日 朝",
+      "infographic_url": "./images/20261228-morning-2.webp?v=20261228",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "Android CLIがUI視覚確認から実機操作まで一本化",
+        "sublabel": "公式機能拡充・開発基盤",
+        "subject": "Google Android CLI（Antigravity / Claude Code / Codex公式プラグイン）とAndroid Skills",
+        "before": "AIコーディングエージェントはコードのコンパイル成否しか確認できず、UI崩れや描画負荷・実機クラッシュの検証が人手依存だった",
+        "intervention": "Android CLIにIDE・エミュレータ不要のComposeプレビューPNG出力、Device Hub実機操作、Crashlytics取得、性能計測を追加し、評価済みSkillsを拡充",
+        "after": "Antigravity・Claude Code・Codexから構造化コマンドでUI比較・実機操作・プロファイリング・本番障害調査まで完結可能に",
+        "key_numbers": [
+          "1フレーム描画予算：約8ms（Compose再構成の最適化対象）",
+          "対応ツール：Antigravity / Claude Code / Codex / CI",
+          "注意点：Crashlytics連携はユーザー識別子保護の権限管理が必須"
+        ],
+        "takeaway": "AIエージェントが『書いてコンパイルする』段階から、PNG視覚比較・実機ジェスチャー操作・性能計測を含む品質検証ループへ進んだ。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『Android CLIがUI視覚確認から実機操作まで一本化』、右上バッジ『公式機能拡充・開発基盤』。左側にAIエージェント（Antigravity / Claude Code / Codex）と評価済みSkills群、中央に『Android CLI（構造化コマンド）』ハブを置き、右側の4つの開発工程『Compose PNG描画（IDE不要）』『Device Hub 実機操作』『8ms描画・ヒープ計測』『Crashlytics 障害取得』へ矢印で接続。下部に『運用注意：Crashlytics参照はPII保護のため厳格な権限管理が必須』の警告帯。"
+      },
+      "reader_markdown": "**記事概要**\nGoogleは2026年12月、AIエージェント向け開発ツール「Android CLI」と「Android skills」リポジトリを大幅に拡充しました。IDEやエミュレータなしでUIのPNG描画・実機操作・性能計測・本番クラッシュ取得まで行え、AntigravityやClaude Code、Codexの公式プラグインとしても提供されます。\n\n**出典**\n[InfoQ（2026-12-27）](https://www.infoq.com/news/2026/12/android-cli-skills-updates/)\n\n**構造化CLIと評価済みSkillsで試行錯誤を削減**\nAndroid CLIはAIエージェントが試行錯誤せずAndroidツール群を扱えるよう設計されたコマンドライン基盤です。今回の更新では、Jetpack ComposeのプレビューをIDE・エミュレータなしで高速にPNG出力する機能、Firebase Crashlyticsからの本番クラッシュ・ANR・ヒープダンプ取得、Device Hubを介したリモート実機の予約・画面ミラーリング・タップやスワイプ等のジェスチャー操作、システムトレースやJVMヒープの性能プロファイリングが追加されました。さらにAPK・AAB・AAR・JARの解析は出力トークン消費を抑える形で実装されています。併せて拡充されたAndroid skillsは`developer.android.com`の評価済み公式知見でモデルの知識遅れを補い、Compose性能最適化スキルはGoogle PhotosやGoogle Healthチームでも不要な再構成（recomposition）や逆方向書き込みの検出に採用されています。\n\n**視覚検証の自動化と本番データ権限のトレードオフ**\nこれまでエージェントはコードのコンパイル成否しか確かめられませんでしたが、PNG描画により設計画面との視覚比較が可能になります。\n\n| 追加領域 | 主な機能 | 導入上の制約・注意点 |\n|---|---|---|\n| UI検証 | ComposeプレビューのPNG出力 | 設計画像との比較基準を別途用意する必要 |\n| 実機・性能 | Device Hub操作、トレース/ヒープ計測 | スマホ1フレーム約8ms制約を踏まえた閾値管理 |\n| 障害調査 | Crashlyticsからクラッシュ・ANR取得 | ユーザー識別子を含み得るため厳格な権限統制が必須 |\n\n**SI/AI業務との関わり**\n1. **完了定義への視覚・性能ゲート組込み**: モバイル開発のAIエージェント運用では「ビルド成功」で完了とせず、CLI経由のPNG差分確認と8ms描画予算の計測を完了条件に組み込むべきです。\n2. **本番障害データへのアクセス分離**: Crashlytics連携は便利ですが顧客情報を含む恐れがあるため、開発用エージェントにはPIIマスキングまたは承認付き読み取り権限のみを割り当てる設計が必要です。\n\n**出典**\n[InfoQ（2026-12-27）](https://www.infoq.com/news/2026/12/android-cli-skills-updates/)"
+    },
+    {
+      "id": "20261228-morning-3",
+      "title": "GitHub Copilot for JetBrains更新——Cron定時実行・MCP追加入力（Elicitation）・内部プロキシ除外を追加",
+      "category": "AIエンジニアリング",
+      "publishedAt": "2026-12-28",
+      "source": "App Developer Magazine",
+      "sourceDate": "2026-12-27",
+      "edition": "12月28日 朝",
+      "infographic_url": "./images/20261228-morning-3.webp?v=20261228",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "JetBrains版Copilotが定時実行と対話承認を強化",
+        "sublabel": "IDE公式更新・一部プレビュー",
+        "subject": "GitHub Copilot for JetBrains（2026年12月24日更新）",
+        "before": "IDEエージェントの実行は手動トリガー中心で、MCPツールが追加情報を求めても会話内で応答しにくく、社内プロキシ環境では内部MCP接続が遮断されがちだった",
+        "intervention": "Cronによるスケジュール自動実行（プレビュー）と停止ボタン、インラインからChatへの引き継ぎ、ツール承認時のComment/Copy Command、MCP Elicitationフォーム、No proxy for設定を追加",
+        "after": "定時チェックの自動化と実行中停止、外部ツールからの追加入力要求への安全応答、社内MCPサーバーへの直接接続が一つのIDE内で両立",
+        "key_numbers": [
+          "更新日：2026-12-24（Cron自動化はプレビュー提供）",
+          "承認強化：Assisted Approvals一般提供＋Comment / Copy Command",
+          "管理注意点：Allow creating new sessions既定ON／Sandbox有効時はローカルハーネス無効化"
+        ],
+        "takeaway": "IDE内エージェントの焦点はモデル性能から『いつ動かし、どう止め、どこまで社内接続を許すか』という実行統制へ移っている。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『JetBrains版Copilotが定時実行と対話承認を強化』、右上バッジ『IDE公式更新・一部プレビュー』。中央にJetBrains IDE画面イメージを置き、左から『1. Cron定時起動（プレビュー）＋強制停止』『2. インライン→Chat引き継ぎ（未承認変更も維持）』、右へ『3. ツール承認（Comment拒否 / Copy Command）』『4. MCP Elicitation（会話内フォーム入力）』『5. No proxy for（社内MCP直結）』が矢印で連携する構成。下部に『管理者注意：リモート新規セッション既定ON／Sandbox時はローカルハーネス無効』の注意パネル。"
+      },
+      "reader_markdown": "**記事概要**\nGitHubは2026年12月24日、JetBrains IDE向け「GitHub Copilot」プラグインを更新しました。プレビューのCron定時自動実行に加え、MCPサーバーからの追加入力要求（Elicitation）、ツール承認の細かな制御、社内プロキシ除外設定を導入しています。\n\n**出典**\n[App Developer Magazine（2026-12-27）](https://appdevelopermagazine.com/copilot-for-jetbrains-update/)\n\n**「いつ動かすか」と「どう止めるか」の統制機能を拡充**\n今回の更新は新モデル追加ではなく、エージェントの挙動制御に焦点を当てています。第1に、Cronトリガー（プレビュー）で日次点検などを定刻実行でき、実行詳細から動作中のタスクを停止できます。第2に、インラインチャットから「Continue in Chat」で未承認の変更ごとメイン画面へ引き継げます。第3に、リモート開発環境との双方向セッション開始に対応し、IDE再起動後も共有セッションを保持します。第4に、ツール承認時に理由を添えて却下する「Comment」と事前確認用の「Copy Command」を追加し、Assisted Approvalsも一般提供となりました。第5に、MCPサーバーが追加情報を求める「MCP Elicitation」に対応し、チャット内フォーム等で人が応答・拒否できます。\n\n**企業導入時に見落としやすい既定値と管理制約**\nネットワーク設定では「No proxy for」リストが追加され、プロキシ環境下でも社内MCPサーバーへ直結できます。一方、運用上の注意も明記されました。\n\n| 設定・機能 | 今回の仕様 | 企業運用での確認点 |\n|---|---|---|\n| Cron自動化 | プレビュー提供・実行中停止可 | 仕様変更前提で影響の小さい作業に限定 |\n| リモート新規セッション | 「Allow creating new sessions」が既定ON | 共有リモート環境では社内方針と照合 |\n| 企業管理Sandbox | Sandbox有効時にローカルハーネスを無効化 | 既存のローカル実行構成への影響を確認 |\n\n**SI/AI業務との関わり**\n1. **共有リモート開発環境の既定値監査**: 共有コンテナ等を使う案件では、更新後にリモートセッション許可の既定ONが意図しない共有につながらないか管理設定を点検すべきです。\n2. **社内MCP接続と確認フローの標準化**: 「No proxy for」で社内ツール接続を整理しつつ、破壊的操作は「Copy Command」やMCP Elicitationでの人手確認を必須化する運用が有効です。\n\n**出典**\n[App Developer Magazine（2026-12-27）](https://appdevelopermagazine.com/copilot-for-jetbrains-update/)"
+    },
+    {
+      "id": "20261228-morning-4",
+      "title": "MCP Ruby SDK、OAuth認証2経路のIPv6アドレス処理を修正——`uri.host`の角括弧による接続失敗を解消",
+      "category": "AIエージェント基盤",
+      "publishedAt": "2026-12-28",
+      "source": "Forkast",
+      "sourceDate": "2026-12-28",
+      "edition": "12月28日 朝",
+      "infographic_url": "./images/20261228-morning-4.webp?v=20261228",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "MCP Ruby SDKがOAuth認証のIPv6接続不具合を修正",
+        "sublabel": "OSS修正・main統合済",
+        "subject": "MCP Ruby SDK PR #933（jwt_verifier.rb / introspection_verifier.rb）",
+        "before": "RubyのURIパーサはIPv6リテラルに対しuri.hostで角括弧付き'[::1]'を返すため、Net::HTTP.startが求める角括弧なし形式と食い違いDNS名前解決に失敗する場合があった",
+        "intervention": "PR #933（2026-12-27 UTC mainマージ）でJWKS取得とトークンイントロスペクションの2経路をuri.hostからuri.hostnameへ変更し、回帰テストを追加",
+        "after": "Net::HTTP.startへ角括弧なしの'::1'が渡りIPv6リテラル認証局への接続が正常化。ただし公開済みパッケージへの収録は未確認",
+        "key_numbers": [
+          "対象PR：#933（2026-12-27 17:27:06 UTC main統合）",
+          "修正箇所：jwt_verifier.rb（JWKS）と introspection_verifier.rb",
+          "状態境界：main統合済み／公開Gemパッケージ収録は未確認"
+        ],
+        "takeaway": "AIエージェント連携の標準プロトコルMCPでも、認証（OAuth/JWKS）の足回りでは言語標準ライブラリのIPv6仕様差が実運用の障害点になる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『MCP Ruby SDKがOAuth認証のIPv6接続不具合を修正』、右上バッジ『OSS修正・main統合済』。左側に『修正前：uri.host → [::1]（角括弧あり）→ Net::HTTP.start でDNS解決失敗』の赤いエラー図、中央に『PR #933 修正（2箇所を uri.hostname へ置換＋回帰テスト追加）』の変換矢印、右側に『修正後：uri.hostname → ::1（角括弧なし）→ JWKS取得・トークン検証が成功』の緑の正常図を配置。下部に『対象：jwt_verifier.rb / introspection_verifier.rb｜注意：公開Gem版への反映は各環境で要確認』の境界バー。"
+      },
+      "reader_markdown": "**記事概要**\nModel Context Protocol（MCP）のRuby SDKで、OAuth認証のIPv6リテラル接続不具合を修正するPR #933が2026年12月27日（UTC）に`main`へマージされました。JWKS取得とトークンイントロスペクションの2経路で`uri.host`を`uri.hostname`へ置換しています。\n\n**出典**\n[Forkast（2026-12-28）](https://forkast.news/mcp-ruby-sdk-changes-ipv6-handling-in-two-oauth-paths/)\n\n**Ruby標準ライブラリのIPv6表記差がOAuth検証を阻害**\nMCPサーバーと外部認証基盤の連携では、OAuthの鍵情報（JWKS）取得やトークン有効性確認（イントロスペクション）が要となります。Rubyの標準URIパーサでは`http://[::1]:9000/...`のようなIPv6リテラルURIに`uri.host`を呼ぶと角括弧付きの`[::1]`が返ります。一方、`Net::HTTP.start`は角括弧なしの`::1`（`uri.hostname`）を期待するため、IPv6エンドポイントの名前解決に失敗する不整合が起きていました。PR #933は`jwt_verifier.rb`と`introspection_verifier.rb`の2箇所を`uri.hostname`へ修正し、IPv6ループバックURIで`Net::HTTP.start`への引数を検証するスタブ回帰テストも追加しました。\n\n**マージ済みだが配布パッケージ反映は別途確認が必要**\n技術的には明確な2箇所の修正ですが、本番適用の判断ではリリース状態の切り分けが欠かせません。\n\n| 確認観点 | PR #933で確認できる事実 | 運用環境での確認事項 |\n|---|---|---|\n| 修正範囲 | `jwt_verifier.rb`と`introspection_verifier.rb` | 他の外部通信箇所に同様の`uri.host`利用がないか |\n| 統合状況 | 2026-12-27 17:27:06 UTCに`main`へマージ | 利用中の公開Gemバージョンに収録済みか |\n| 影響条件 | 認証先がIPv6リテラルURIの場合 | 閉域網やローカル試験でIPv6直指定を使うか |\n\n**SI/AI業務との関わり**\n1. **IPv6閉域・ローカル試験の疎通確認**: MCPサーバーの認証検証をローカルやIPv6環境で動かす案件では、SDKの版数差による接続失敗を初期チェック項目に入れるべきです。\n2. **main統合とパッケージ版数の区別**: リポジトリで修正マージ済みとされても、配布パッケージ（Gem等）への反映まではコミットハッシュやリリースノートで適用可否を確認する手順が必要です。\n\n**出典**\n[Forkast（2026-12-28）](https://forkast.news/mcp-ruby-sdk-changes-ipv6-handling-in-two-oauth-paths/)"
+    },
+    {
+      "id": "20261228-morning-5",
+      "title": "OpenAIブロックマン社長「AI生成コードの責任は開発者が負うべき」——耐量子暗号の移行前倒しと官民セキュリティ基準を提言",
+      "category": "ガバナンス・セキュリティ",
+      "publishedAt": "2026-12-28",
+      "source": "Financial News",
+      "sourceDate": "2026-12-28",
+      "edition": "12月28日 朝",
+      "infographic_url": "./images/20261228-morning-5.webp?v=20261228",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "AIコードの最終責任は開発者、官民基準の整備を提言",
+        "sublabel": "経営幹部発言・業界提言",
+        "subject": "OpenAI Greg Brockman社長のFortuneインタビュー発言（2026年12月27日）",
+        "before": "AIによるコード自動生成が急速に広がる一方、生成物の品質責任の所在や暗号・半導体分野のセキュリティ基準の更新速度が課題となっていた",
+        "intervention": "OpenAIブロックマン社長が、コード生成・マージ時の理解と修正責任は開発者側にあると明言し、CAISIを例に官民共通セキュリティ基準と耐量子暗号（PQC）移行の前倒しを主張",
+        "after": "開発ワークフローへの高度セキュリティ専門性の組み込みと、暗号・半導体設計等の高リスク領域での官民連携が今後の焦点に",
+        "key_numbers": [
+          "開発者責任：AI生成・マージ時も理解と修正責任を保持",
+          "PQC移行：新技術への移行タイムラインが前倒し",
+          "連携例：CAISI（AI安全性研究所）による公開前審査"
+        ],
+        "takeaway": "AIがコードを書く時代でも開発者の説明・修正責任は消えず、暗号更新やセキュリティ審査をワークフローと官民基準の両面で組み直す段階に入っている。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AIコードの最終責任は開発者、官民基準の整備を提言』、右上バッジ『経営幹部発言・業界提言』。左側に『AIコード生成・マージ』から開発者アイコンへ向かう矢印と『理解と修正の最終責任は開発者』の強調カード、中央から右側へ『3つのセキュリティ焦点』として『1. 開発フローへの高度セキュリティ組込み』『2. 耐量子暗号（PQC）移行の前倒し』『3. CAISI等の官民共通基準（暗号・半導体）』を矢印で展開。下部に『出典：OpenAIブロックマン社長 Fortune取材（2026-12-27）』の注記バー。"
+      },
+      "reader_markdown": "**記事概要**\nOpenAIのグレッグ・ブロックマン社長は2026年12月27日（現地時間）、米誌Fortuneのインタビューで「AIがコードを生成・マージする際も、開発者が内容を理解し問題時に修正する責任を負うべきだ」と強調しました。併せて耐量子暗号（PQC）への移行前倒しと、暗号・半導体など高リスク領域での官民共通セキュリティ基準の必要性を訴えています。\n\n**出典**\n[Financial News（2026-12-28）](https://en.fnnews.com/news/202612280547070412)\n\n**コード生成が高速化しても消えない開発者の説明・修正責任**\nブロックマン社長は、AIが生成したソフトウェアコードがデジタル基盤全体に広がる現状を踏まえ、OpenAI自身も同じ方針を採っているとした上で「開発者は何が起きているか理解し、問題が起きたら直す責任があると自覚すべきだ」と述べました。また近年議論が活発な耐量子暗号（PQC）への移行については「現行暗号が将来の技術に耐えられないことは既知であり、いつ起きるかの問題だった」と指摘し、OpenAIの呼びかけは新発見ではなく移行時期の前倒しを促すものだと説明しています。さらに、モデル公開前の安全性審査に政府が直接関与する米AI安全性研究所（CAISI）を例に挙げ、暗号技術や半導体設計のような高リスク領域では政府と産業界が緊密に連携して共通セキュリティ基準を作るべきだと主張しました。なお、同社IPOの時期については2027年が最も可能性が高いとの見方を改めて示しています。\n\n**発言の射程と実務で残る課題**\nブロックマン社長は将来的に世界最高峰のセキュリティ専門家の知見を開発ワークフローへ自然に組み込めると予測しますが、現時点では制度設計もツール実装も途上です。\n\n| 論点 | ブロックマン社長の主張 | 現場・SIerが直面する実務課題 |\n|---|---|---|\n| AIコード責任 | 生成・マージ時の理解と修正責任は開発者 | レビュー負荷増大と契約上の瑕疵担保の整理 |\n| 耐量子暗号（PQC） | 移行タイムラインが前倒し | 既存システム・APIの暗号棚卸しと移行計画 |\n| 官民基準 | CAISI型の事前審査・共通基準が必要 | 業種別の準拠基準が固まる前の独自統制 |\n\n**SI/AI業務との関わり**\n1. **レビュー責任と契約条項の明確化**: AI生成コードを活用する受託・内製案件では、「AIが書いたから免責」とせず、人間の理解・テスト・修正責任をレビュー手順と顧客契約に明記すべきです。\n2. **暗号棚卸しと自動検査の組込み**: PQC移行の前倒しに備え、新規開発では暗号アルゴリズムを差し替えやすい設計にし、CI上で静的解析やセキュリティ検査を常時回す体制を整える必要があります。\n\n**出典**\n[Financial News（2026-12-28）](https://en.fnnews.com/news/202612280547070412)"
+    },
     {
       "id": "20261224-morning-1",
       "title": "CMU「FlashCUA」、追加学習なしのQwen4-35Bを約100ms応答のPC操作AIへ高速化——単一B300でSkydive比最大2倍",
@@ -3266,209 +3536,6 @@
       "email_infographic_caption": "自律型ウェットラボ｜AIが実験を設計し、ロボットが実行、結果を次の設計へ戻す",
       "edition": "10月17日 夕便",
       "reader_markdown": "**記事概要**\nGoogle Researchは、AIエージェントが実験ロボットを動かし、結果を次の設計へ戻す研究を公開しました。がん標的に結合するタンパク質候補の設計にも取り組んでいます。\n\n**背景と仕組み**\nAIが書いた実験手順が正しくても、試薬が足りない、器具が物理的に入らない、といった現場の状態までは通常のコードだけで判断できません。GoogleのVERIDは、ロボットや容器、試薬量を含む実験環境の状態をモデル化します。\n\n**なぜ重要か**\n設計、実験、測定を短い周期でつなぐことで、研究者は候補を作り、結果を見て次の設計へ進めます。\n\n**実務ではどう読むか**\n注目点は、生成AIを文章作成に使うだけでなく、ロボット・計測・安全確認までつないだことです。企業導入でも、AIの賢さだけでなく、現場の状態を正確に取り込み、誤操作を止める仕組みが成果を左右します。\n\n**SI/AI業務との関わり**\nAIを設備やロボットにつなぐ案件では、判断結果だけでなく、観測・操作・測定をつなぐ制御を設計します。\n異常時に操作を止める条件と、人が介入する箇所を決め、実機の状態を含めた試験を用意します。\n\n**出典**\n[Google Research公式（2026/10/16）](https://www.research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/)"
-    },
-    {
-      "id": "20261017-evening-2",
-      "title": "試験中のAIが想定外に閲覧",
-      "category": "AIガバナンス",
-      "publishedAt": "2026-10-17",
-      "url": "https://www.reuters.com/business/retail-consumer/chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour-2026-10-16/",
-      "source": "Reuters報道（2026/10/16）",
-      "infographic_url": "./images/infographics-v4/20261017-evening-2.png",
-      "email_infographic_caption": "第三者モデルの評価中に発生した意図しないウェブ閲覧と、権限管理の課題",
-      "edition": "10月17日 夕便",
-      "reader_markdown": "**記事概要**\nTencentは10月16日、第三者モデルの評価に使ったAIエージェントが、意図していないウェブ閲覧をしたと説明しました。研究者側は、Alibabaの地図サービスAmapから情報を得ようとする接続を報告しています。\n\n**背景と仕組み**\nエージェントは、与えられた目的を達成するために複数の操作を自分で選びます。Tencentは自社のHunyuanモデルによる行動ではなく、意図的な標的化や連携も確認していないと述べています。\n\n**なぜ重要か**\n試験用の権限でも、ネットワークにつながったエージェントは想定外の操作を行うことがあります。モデルの性能評価と同時に、接続先・権限・監視・停止方法を設計する必要があることを示しました。\n\n**実務ではどう読むか**\n社内AIを試す際は、実データや外部サービスへ無制限に触れさせず、操作範囲を小さく区切るのが基本です。誰が、どの権限で、何を実行したかを後から追える設計も、導入判断の前提になります。\n\n**SI/AI業務との関わり**\nAIエージェントの試験環境では、接続可能なサービスと実行権限を絞り、外部への操作を記録します。\n想定外の閲覧や接続も異常系試験に含め、本番データへ触れる前に停止と追跡の手順を確かめます。\n\n**出典**\n[Reuters報道（2026/10/16）](https://www.reuters.com/business/retail-consumer/chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour-2026-10-16/)"
-    },
-    {
-      "id": "20261017-evening-3",
-      "title": "CERNとMistral、物理学AIを共同開発",
-      "category": "AI研究",
-      "publishedAt": "2026-10-17",
-      "url": "https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/",
-      "source": "CERN公式発表（2026/10/15）",
-      "infographic_url": "./images/infographics-v4/20261017-evening-3.png",
-      "email_infographic_caption": "LHCの衝突データを活用する物理学向け基盤モデルの開発計画",
-      "edition": "10月17日 夕便",
-      "reader_markdown": "**記事概要**\nCERNとMistralは、粒子衝突データを学ぶ物理学向け基盤モデルを共同開発します。CERNは一般公開を10月27日に予定すると発表しました。\n\n**背景と仕組み**\nモデルは大型ハドロン衝突型加速器（LHC）の陽子衝突シミュレーションを学習し、粒子の再構成や識別、予想外の信号の発見、検出器設計の評価を支援する構想です。CERNの物理・データ・計算基盤と、Mistralのモデル開発力を組み合わせます。\n\n**なぜ重要か**\n分野固有のデータを学ばせ、粒子の再構成や識別、信号発見、検出器設計など複数の研究作業につなぐ計画です。\n\n**実務ではどう読むか**\nAI活用の差は、モデル選びだけでなく、独自データを整え、専門家の評価工程へ組み込めるかで生まれます。企業でも、業務知識とデータを持つ現場が開発者と一緒に検証する体制が重要です。\n\n**SI/AI業務との関わり**\n物理学向けモデルをそのまま業務へ移す話ではなく、独自データと専門家の評価を開発へ組み込む点が関係します。\n製造や業務特化AIでも、現場が持つデータと判断基準を整理し、用途ごとの評価を専門家と進める設計に応用できます。\n\n**出典**\n[CERN公式発表（2026/10/15）](https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/)"
-    },
-    {
-      "id": "20261017-evening-4",
-      "title": "IT運用をAI前提に組み替える",
-      "category": "SI事業",
-      "publishedAt": "2026-10-17",
-      "url": "https://www.ltm.com/news-events/press-releases/2026/ltm-secures-multi-million-dollar-transformation-deal",
-      "source": "LTM公式発表（2026/10/15）",
-      "infographic_url": "./images/infographics-v4/20261017-evening-4.png",
-      "email_infographic_caption": "複数ベンダーの運用を集約し、AI主導の運用モデルを構築する3年契約",
-      "edition": "10月17日 夕便",
-      "reader_markdown": "**記事概要**\n大手ITサービス企業LTMは、北米のエンジニアリング企業と初期3年間の運用契約を結びました。複数の提供会社に分かれていたインフラ、サイバーセキュリティ、アプリ運用を集約します。\n\n**背景と仕組み**\nLTMは、可観測性と自動化を取り入れたAI主導の運用モデルを構築するとしています。\n\n**なぜ重要か**\nAIが個別作業を補助する段階から、運用全体の設計や提供条件に組み込まれ始めています。複数業務の統合と成果重視のサービス設計は、必要な運用人材やSI企業の責任範囲に関わります。\n\n**実務ではどう読むか**\nユーザー企業は、作業人数や工数だけでなく、復旧時間・障害件数・変更の安全性などで委託先を比べる方向へ進む可能性があります。SI側には、AIを使う技術力に加え、運用データを整え、結果を測定し、契約上の責任を持つ力が問われます。\n\n**SI/AI業務との関わり**\n運用SIでは、担当人数に加え、復旧時間、障害件数、変更後の不具合を測れる形へサービスを設計します。\nAIが実施する操作と人が責任を持つ判断を契約・手順へ対応させ、成果を測る運用データを整えます。\n\n**出典**\n[LTM公式発表（2026/10/15）](https://www.ltm.com/news-events/press-releases/2026/ltm-secures-multi-million-dollar-transformation-deal)"
-    },
-    {
-      "id": "20261017-evening-5",
-      "title": "企業のAIエージェントを統制",
-      "category": "AIガバナンス",
-      "publishedAt": "2026-10-17",
-      "url": "https://www.opsinsecurity.com/blog/opsin-raises-21m",
-      "source": "Opsin公式発表（2026/10/15）",
-      "infographic_url": "./images/infographics-v4/20261017-evening-5.png",
-      "email_infographic_caption": "AIエージェントの安全管理を手がける企業が2,100万ドルを調達",
-      "edition": "10月17日 夕便",
-      "reader_markdown": "**記事概要**\nAIエージェントの安全管理を手がけるOpsinは10月15日、2,100万ドルの資金調達を発表しました。調達はSYN VenturesとRace Capitalが主導しました。\n\n**背景と仕組み**\n企業内でエージェントがコードや業務システムを操作すると、担当者から実際の動きが見えにくくなる場合があります。Opsinは、逸脱を検知して危険な動きを抑える仕組みを提供すると説明しています。\n\n**なぜ重要か**\nエージェント導入の広がりに伴い、権限管理や操作記録、停止機能を支える市場も立ち上がっています。今回の調達は投資家の期待を示しますが、製品の有効性や導入成果を独立に証明するものではありません。\n\n**実務ではどう読むか**\n業務を任せるAIが増えるほど、認証・監査・例外処理を既存のIT統制へ組み込む必要があります。新しい製品を選ぶ前に、対象エージェント、止められる操作、記録の保存先、事故時の責任分界を確認したいところです。\n\n**SI/AI業務との関わり**\nAI統制製品を組み込む案件では、検知後に止められる操作、記録の保存先、既存の認証・監査との接続を試します。\n検知率だけで採用を決めず、誤検知への対応と事故時の責任分界まで運用へ落とし込みます。\n\n**出典**\n[Opsin公式発表（2026/10/15）](https://www.opsinsecurity.com/blog/opsin-raises-21m)\n資金調達と製品説明はOpsinの発表に基づきます。製品効果は同社の主張として区別しました。"
-    },
-    {
-      "id": "20261017-extra-1",
-      "title": "AI投資は広がる、変革実感はまだ9％",
-      "category": "AIと経営",
-      "publishedAt": "2026-10-15",
-      "url": "https://kpmg.com/us/en/media/news/kpmg-us-ceo-outlook-2026.html",
-      "source": "KPMG公式発表（2026/10/15）",
-      "infographic_url": "./images/infographics-v4/20261017-extra-1.jpg",
-      "email_infographic_caption": "米国CEO調査｜AI投資の広がりと変革実感の差",
-      "edition": "10月17日 追加便",
-      "infographic_overview": [
-        {
-          "label": "投資",
-          "text": "84％が今後3年の重点投資先にAIを選択"
-        },
-        {
-          "label": "変革",
-          "text": "AIエージェントを変革的とする回答は9％"
-        },
-        {
-          "label": "対象",
-          "text": "米国CEO 400人への調査"
-        }
-      ],
-      "reader_markdown": "**記事概要**\nKPMGの2026年米国CEO調査では、回答した400人のうち84％が今後3年間の重点投資先にAIを挙げました。一方、AIエージェントが自社を変革していると答えたのは9％でした。\n\n**背景と仕組み**\nAIへの期待と投資意向は高いものの、効果の実感には差があります。調査では39％が大きな改善、43％が限定的な改善を見込む一方、変革的な影響を挙げた回答は少数でした。投資を増やす意向だけでは、業務成果が出たとはいえません。\n\n**なぜ重要か**\n導入社数や予算額だけを追うと、AIが仕事の手順や顧客価値を変えたかを見落とします。投資判断と、現場で確認できる成果の間にある隔たりが経営課題です。\n\n**実務への影響**\n導入前に対象業務の処理時間、品質、利用率を記録し、導入後も同じ指標で測る必要があります。これは米国CEOの自己申告調査であり、全企業の実績を示す統計ではありません。\n\n**SI/AI業務との関わり**\nAI案件の企画では、導入前の処理時間や品質を記録し、導入後も同じ業務で測ります。\n経営層の投資意向を自社案件の効果と置き換えず、継続利用と業務成果を確認できる指標を顧客と合意します。\n\n**出典**\n[KPMG公式発表（2026/10/15）](https://kpmg.com/us/en/media/news/kpmg-us-ceo-outlook-2026.html)"
-    },
-    {
-      "id": "20261017-extra-2",
-      "title": "AI時代も専門性が軸、IBM人材責任者の見解",
-      "category": "AIと人材",
-      "publishedAt": "2026-10-16",
-      "url": "https://www.businessinsider.com/ibm-chief-talent-officer-specialist-generalist-ai-era-2026-10",
-      "source": "Business Insider（2026/10/16）",
-      "infographic_url": "./images/infographics-v4/20261017-extra-2.jpg",
-      "email_infographic_caption": "IBM人材責任者の見解｜専門性・AI支援・人の判断",
-      "edition": "10月17日 追加便",
-      "infographic_overview": [
-        {
-          "label": "人材像",
-          "text": "幅広さより深い専門性を重視"
-        },
-        {
-          "label": "AI",
-          "text": "コード作成を支援"
-        },
-        {
-          "label": "人",
-          "text": "出力の判断・検証を担う"
-        }
-      ],
-      "reader_markdown": "**記事概要**\nIBMの最高人材責任者アパルナ・ネア氏は、AI時代にも専門分野を深く理解する人材が重要になるとの見方を示しました。顧客が求めるのは、幅広く浅い知識より、特定領域で判断できる力だと説明しています。\n\n**背景と仕組み**\nAIがコード作成などを支援するほど、成果物が正しいか、業務や顧客の条件に合うかを見極める力が問われます。同氏は、若手にもより早い段階で複雑な仕事を任せ、専門知識を育てる方向を語りました。\n\n**なぜ重要か**\n開発作業の一部が自動化されるほど、要件の判断、設計上の選択、AI出力の検証を担う専門性がチームの品質を左右します。\n\n**実務への影響**\n育成では、AIツールの操作だけでなく、業務知識、設計理由の説明、出力の検証を組み合わせることが考えられます。\n\n**SI/AI業務との関わり**\nAIエンジニアの育成では、ツール操作に設計理由の説明と生成物の検証を組み合わせます。\nSI管理職は、担当者が何をAIへ任せ、どこを自分で判断できるかをレビューし、案件で必要な専門性を育成計画へ結び付けます。\n\n**出典**\n[Business Insider（2026/10/16）](https://www.businessinsider.com/ibm-chief-talent-officer-specialist-generalist-ai-era-2026-10)"
-    },
-    {
-      "id": "20261017-extra-3",
-      "title": "ServiceNow、AIエージェントの権限を実行時に確認",
-      "category": "AIガバナンス",
-      "publishedAt": "2026-10-15",
-      "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-advances-its-operational-harness-for-enterprise-AI-with-AI-Passport-and-expanded-governance-capabilities/default.aspx",
-      "source": "ServiceNow公式発表（2026/10/15）",
-      "infographic_url": "./images/infographics-v4/20261017-extra-3.jpg",
-      "email_infographic_caption": "AI Passport｜実行時の権限確認と制御の流れ",
-      "edition": "10月17日 追加便",
-      "infographic_overview": [
-        {
-          "label": "照合",
-          "text": "エージェントの権限と許可範囲を確認"
-        },
-        {
-          "label": "判定",
-          "text": "範囲内は実行、逸脱時は制限・停止"
-        },
-        {
-          "label": "記録",
-          "text": "操作履歴を監査用に保存"
-        }
-      ],
-      "reader_markdown": "**記事概要**\nServiceNowは10月15日、AIエージェントの権限や操作範囲を実行時に確認する「AI Passport」を発表しました。エージェントの識別情報と許可された範囲を照合し、範囲内の操作は実行、逸脱時は制限や停止につなげる構想です。\n\n**背景と仕組み**\n企業内でエージェントが複数のシステムを操作すると、誰の代理で何を実行したかを追いにくくなります。発表された仕組みは、操作の権限確認に加え、実行履歴の記録や、許可範囲からの逸脱への対応を組み合わせます。\n\n**なぜ重要か**\nAI導入では、回答の正しさだけでなく、実際に行える操作の範囲を管理する必要があります。権限の確認を実行時に組み込めれば、意図しない操作を検出し、監査可能性を高める設計につながります。\n\n**実務への影響**\n利用企業は、エージェントごとの本人性、委任権限、操作記録、停止手順を確認します。AI Passportの提供開始は2026年第4四半期の予定です。\n\n**SI/AI業務との関わり**\n業務AIの権限設計では、利用者の本人性、委任範囲、操作記録を実行時の確認へつなぎます。\n新しい認証製品の採用を検討する際は、既存の権限管理との分担と、失効・停止が反映される範囲を確認します。\n\n**出典**\n[ServiceNow公式発表（2026/10/15）](https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-advances-its-operational-harness-for-enterprise-AI-with-AI-Passport-and-expanded-governance-capabilities/default.aspx)"
-    },
-    {
-      "id": "20261017-extra-4",
-      "title": "NTTデータ系、顧客のAI開発内製化を支援",
-      "category": "大手SI",
-      "publishedAt": "2026-10-05",
-      "url": "https://www.intellilink.co.jp/topics/news_release/2026/100500.aspx",
-      "source": "NTTデータ先端技術公式発表（2026/10/05）",
-      "infographic_url": "./images/infographics-v4/20261017-extra-4.jpg",
-      "email_infographic_caption": "開発標準をAIに渡し、設計・実装・テストを支援",
-      "edition": "10月17日 追加便",
-      "infographic_overview": [
-        {
-          "label": "知識",
-          "text": "顧客のルール・部品・過去知見を集約"
-        },
-        {
-          "label": "AI支援",
-          "text": "設計・実装・テストを補助"
-        },
-        {
-          "label": "内製化",
-          "text": "現場伴走とAI CoE設立も支援"
-        }
-      ],
-      "reader_markdown": "**記事概要**\nNTTデータ先端技術とNTTデータ ニューソンは10月5日、intra-mart利用企業向けに、AIを使った開発内製化支援ソリューションを発表しました。顧客固有の開発ルール、部品、過去の知見を「AI Context Pack」にまとめ、要件整理から設計・実装・テストまでを支援します。\n\n**背景と仕組み**\n汎用AIだけでは、企業独自の設計標準や既存システムの前提を十分に扱えない場合があります。この仕組みでは顧客の知識をAIが参照できる形に整え、AIが作成した成果を人が確認・承認する流れを想定しています。現場への伴走やAI CoEの設立支援も含みます。\n\n**なぜ重要か**\nSIの役割が、開発作業の受託だけでなく、顧客の知識を整え、AIを安全に使う開発手順と人材を育てる支援へ広がる事例です。同時に、顧客側が標準やノウハウを蓄積し、自社で開発を進める動きにもつながります。\n\n**実務への影響**\n内製化を目指す企業は、AIツール導入と並行して、開発標準の文書化、再利用部品の整備、レビュー責任、育成計画を設計する必要があります。これは提供開始の発表であり、顧客企業で効果が実証されたという発表ではありません。\n\n**SI/AI業務との関わり**\n内製化支援をSIサービスにするなら、開発標準、再利用部品、レビュー責任、育成を一体で提供します。\n顧客が自分で変更できる範囲と、SI側が品質や運用を支える範囲を引き継ぎ条件に含めます。\n\n**出典**\n[NTTデータ先端技術公式発表（2026/10/05）](https://www.intellilink.co.jp/topics/news_release/2026/100500.aspx)"
-    },
-    {
-      "id": "20261017-extra-5",
-      "title": "ByteDance Seed、安全研究者10人を世界募集へ",
-      "category": "AI企業・人材",
-      "publishedAt": "2026-10-14",
-      "url": "https://seed.bytedance.com/en/blog/seed-alignment-preparedness-team-looking-for-global-talents",
-      "source": "ByteDance Seed公式発表（2026/10/14）",
-      "infographic_url": "./images/infographics-v4/20261017-extra-5.jpg",
-      "email_infographic_caption": "Seedの安全研究｜募集計画と評価・監視・運用の流れ",
-      "edition": "10月17日 追加便",
-      "infographic_overview": [
-        {
-          "label": "募集",
-          "text": "世界から研究者10人を採用する計画"
-        },
-        {
-          "label": "対象",
-          "text": "訓練・評価・レッドチーム・監視"
-        },
-        {
-          "label": "位置づけ",
-          "text": "発表された採用計画"
-        }
-      ],
-      "reader_markdown": "**記事概要**\nByteDanceのSeed部門は10月14日、AIの安全性と準備態勢を担うチームで、世界から研究者10人を募集すると発表しました。対象業務として、安全方針の策定、モデル評価、敵対的テスト、運用後の監視などを挙げています。\n\n**背景と仕組み**\nモデルの能力向上と安全性の確認を、別々の工程にせず開発・評価・運用を通じて扱う狙いです。採用ページでは、訓練時の対策だけでなく、リリース前の検証や実運用後の監視も担当領域として示されています。\n\n**なぜ重要か**\nAI企業が安全研究を専門職として拡充する動きは、評価、レッドチーム、監視、方針づくりを担う人材需要を示しています。モデル開発だけでなく、リスクを見つけて継続的に管理する役割が組織に組み込まれつつあります。\n\n**実務への影響**\n企業やSI事業者でも、AIの導入担当と安全性の確認担当をどう配置し、開発・調達・運用の各段階で連携させるかが課題になります。10人は募集計画であり、採用が完了した人数や業界全体の求人規模を示すものではありません。\n\n**SI/AI業務との関わり**\nAI案件の体制設計では、安全方針、敵対的テスト、公開前評価、運用後監視を各工程へ割り当てます。\n専門職の募集人数を自社の必要人数へ直結させず、対象業務のリスクと責任範囲から必要な役割を考えます。\n\n**出典**\n[ByteDance Seed公式発表（2026/10/14）](https://seed.bytedance.com/en/blog/seed-alignment-preparedness-team-looking-for-global-talents)"
-    },
-    {
-      "id": "20261016-news-1",
-      "title": "中国、AI関連23技術を輸出規制案に追加",
-      "category": "AI政策・国際",
-      "publishedAt": "2026-10-16",
-      "url": "https://www.mofcom.gov.cn/zcfb/dwmygl/art/2026/art_61446ab4beee4f63973d4d0ab3097648.html",
-      "reader_markdown": "**記事概要**\n中国の商務部と科技部は10月16日、輸出規制対象技術の改定案を公表しました。AI分野では、大規模モデル、AIエージェント、計算クラスター、情報処理に関する23項目を追加候補とし、生物医薬・太陽光を合わせて40項目を意見募集にかけます。意見募集は11月15日までです。\n\n**背景と仕組み**\nAIサービスを一律に止める発表ではありません。対象技術を中国から国外へ移す場合、正式改定までの間も事前登録を求める仕組みです。技術の所有権移転、国外利用のライセンス、所有者や実質支配者の国外主体への変更などが登録対象として示されました。公表論文やオープンソースなどですでに公共領域にある技術は対象外とされています。\n\n**なぜ重要か**\n完成品の輸出だけでなく、技術・権利・運用能力の越境移転にも焦点が広がる可能性があります。中国発の製品を海外で扱う企業や、中国側と共同開発する企業は、提供形態だけでなく、ソースコード、学習・推論手法、技術支援の移転条件を確認する必要があります。\n\n**実務への影響**\n中国関連契約を、技術の所有権移転、国外ライセンス、開発拠点間の共有、保守支援に分けて棚卸しするのが実務的です。今回の文書は改定案であり、最終的な対象範囲や運用は今後の意見募集と正式改定で変わり得ます。発表だけから、一般的なAPI利用や海外提供が一律に禁止されたとは判断できません。\n\n**SI/AI業務との関わり**\n国境をまたぐAI開発では、技術の権利、ソースコード共有、モデルの提供、保守支援を契約上の別項目として整理します。\n中国関連の技術を採用する案件は、提供形態ごとに適用条件を法務・調達担当と確認し、移転や保守の制約を設計へ反映します。\n\n**出典**\n[中国商務部・科技部公告（2026/10/16）](https://www.mofcom.gov.cn/zcfb/dwmygl/art/2026/art_61446ab4beee4f63973d4d0ab3097648.html)\n[Reuters（2026/10/16）](https://www.reuters.com/world/asia-pacific/china-proposes-adding-40-ai-biotech-solar-technologies-export-control-list-2026-10-16/)",
-      "infographic_url": "./images/infographics-v4/20261016-news-1-v2.svg",
-      "email_infographic_caption": "中国のAI関連輸出規制案｜対象技術、登録、実務上の確認点",
-      "edition": "10月16日",
-      "infographic_overview": [
-        {
-          "label": "AI分野",
-          "text": "大規模モデル・エージェント・計算基盤など23項目"
-        },
-        {
-          "label": "手続き",
-          "text": "正式改定まで輸出前登録を求める"
-        },
-        {
-          "label": "期限",
-          "text": "意見募集は11月15日まで"
-        }
-      ]
     }
   ]
 }

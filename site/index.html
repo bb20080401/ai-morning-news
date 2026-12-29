@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-build-hash="e28cb56e79217713">
+<html lang="ja" data-build-hash="b5b1f7644fcb757d">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261017">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261017">
-  <link rel="preload" as="image" href="./images/20261224-morning-1.webp?v=20261224" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/20261229-morning-1.webp?v=20261229" fetchpriority="high">
   <title>AIニュース</title>
   <link rel="stylesheet" href="./quiz.css">
   <style>
@@ -197,144 +197,144 @@
     const FONT_SIZE_KEY = "ai-news-font-size-v1";
     let selectedArticleId = new URLSearchParams(location.search).get("article")||"";
     const SAMPLE = {
-  "issueDate": "2026-12-24",
-  "issueTitle": "12月24日 朝のAIニュース",
+  "issueDate": "2026-12-29",
+  "issueTitle": "12月29日 朝のAIニュース",
   "notice": "新着5記事を公開しました。",
   "articles": [
     {
-      "id": "20261224-morning-1",
-      "title": "CMU「FlashCUA」、追加学習なしのQwen4-35Bを約100ms応答のPC操作AIへ高速化——単一B300でSkydive比最大2倍",
+      "id": "20261229-morning-1",
+      "title": "WEX、AWS Bedrock AgentCoreで6,500名超のMCP基盤を稼働——90日間で1,420万リクエスト・システムエラー0件",
+      "category": "AIエージェント基盤",
+      "publishedAt": "2026-12-29",
+      "source": "MLQ.ai",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-1.webp?v=20261229",
+      "infographic_status": "ai_generated",
+      "infographic_brief": {
+        "headline": "6,500人のMCP基盤が90日で1,420万件を無停止処理",
+        "sublabel": "企業導入実績・稼働統計",
+        "subject": "WEXのAmazon Bedrock AgentCore上での大規模MCPゲートウェイ運用",
+        "before": "部署ごとに連携実装が分散し、開発者PC上の個人トークンや共有ボットアカウントが監査要件に反していた",
+        "intervention": "Okta（OIDC/OAuth 2.0）で本人認証し、CloudFront/WAF・Lambda・Cedarポリシー評価を経て個人別トークンボールトから下流認証情報を取得する20超のMCPゲートウェイを統合",
+        "after": "約6,500名と自律エージェントが90日間で1,420万MCPリクエスト・99.4万ツール呼び出しをシステムエラー0件で処理",
+        "key_numbers": [
+          "利用規模：約6,500名＋社内エージェント（20超のゲートウェイ）",
+          "処理量：1,420万MCPリクエスト／99.4万ツール呼出（90日間）",
+          "信頼性：システムエラー0件（クライアント起因エラー約2.6%）"
+        ],
+        "takeaway": "共有ボットアカウントを廃し、Okta本人委任とCedarポリシー評価をゲートウェイ層に集約することで、規制産業でも大規模なMCP運用が可能になる。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『6,500人のMCP基盤が90日で1,420万件を無停止処理』、右上バッジ『企業導入実績・稼働統計』。左側に『社員約6,500名・社内AIエージェント』と『Okta認証（短寿命JWT）』、中央に大きな関門イラスト『AWS Bedrock AgentCore（20超のMCPゲートウェイ／WAF＋Lambda＋Cedarポリシー）』と『個人別トークン保管庫』、右側に接続先群『Jira / GitHub / Google Workspace / Splunk（社員本人の権限・監査証跡で実行）』を矢印で接続。下部に実績カード『90日間：1,420万MCPリクエスト／99.4万ツール呼出／システムエラー0件（クライアント側2.6%）』と境界注記『注：Cedar強制はドメインごとに段階適用中』。"
+      },
+      "reader_markdown": "**記事概要**\n決済技術大手のWEXとAWSは2026年12月28日、約6,500名の社員と社内AIエージェントが利用するModel Context Protocol（MCP）ゲートウェイ基盤の稼働実績を公開しました。Amazon Bedrock AgentCore上で20以上の業務ドメイン別ゲートウェイを運用し、90日間で約1,420万件のMCPリクエストをシステムエラー0件で処理しています。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/wex-logs-142m-mcp-requests-on-aws-bedrock-agentcore-across-6500-staff/)\n\n**共有ボットを廃しOkta本人委任とCedarで監査性を確保**\nWEXは当初2つの社内アシスタントから開始しましたが、Jira起票やSplunk検索、クラウド操作へ用途が広がるにつれ、個別実装の乱立や開発者端末への個人トークン保存が課題になりました。規制対象の金融環境では共有ボットアカウントが監査基準に反するため、入口の本人確認と下流システム用の認証情報を分離しました。社員やエージェントはOktaでOIDCまたはOAuth 2.0の代理トークン交換を行い短寿命JWTを取得します。通信はCloudFrontとAWS WAFを通ってサービス別AgentCoreゲートウェイに入り、Lambdaが偽装ヘッダーを除去したうえでCedarポリシーを評価し、個人のトークン保管庫から本人の権限でJiraやGitHubを呼び出す仕組みです。\n\n**90日間の稼働実績と段階的統制のトレードオフ**\n2026年12月1日までの90日間でツール呼び出しは約99.4万回に達し、直近30日だけで69.1万回と利用が急増しました。\n\n| 指標 | 確認された実績値 | 運用上の留意点 |\n|---|---|---|\n| 規模と処理量 | 約6,500名／1,420万MCPリクエスト | 2026年5月稼働、20超のゲートウェイで処理 |\n| 安定性 | ゲートウェイ障害0件／クライアントエラー約2.6% | 期限切れトークンや不正入力への再試行設計が必要 |\n| ポリシー強制 | Cedarポリシー評価を実装 | 現在はログ記録モード中心でドメイン別に段階適用 |\n\n**SI/AI業務との関わり**\n1. **共有サービスアカウントの禁止と代理実行設計**: 社内MCP基盤を構築する際は、AIに強い共通権限を渡さず、IdP（Okta等）の代理トークン交換で実行者本人の監査証跡を残す設計が不可欠です。\n2. **段階的な権限強制とトークン失効対策**: 導入初期はポリシーをログ記録モードで検証しつつ本番移行し、約2.6%発生するクライアント側エラー（トークン切れ等）に備えた自動更新と案内を実装すべきです。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/wex-logs-142m-mcp-requests-on-aws-bedrock-agentcore-across-6500-staff/)"
+    },
+    {
+      "id": "20261229-morning-2",
+      "title": "FastAPI 0.169.0がFastMCPによるネイティブMCP対応を追加——`app.mcp()`で既存APIとツールを統合も認証は別途必須",
       "category": "AIエンジニアリング",
-      "publishedAt": "2026-12-24",
-      "source": "Wccftech",
-      "sourceDate": "2026-12-23",
-      "edition": "12月24日 朝",
-      "infographic_url": "./images/20261224-morning-1.webp?v=20261224",
+      "publishedAt": "2026-12-29",
+      "source": "MLQ.ai",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-2.webp?v=20261229",
       "infographic_status": "ai_generated",
       "infographic_brief": {
-        "headline": "追加学習なしでPC操作AIを100ms応答へ高速化",
-        "sublabel": "研究公開・オープンソース",
-        "subject": "CMU FlashCUA（Qwen4-35B on NVIDIA B300）",
-        "before": "公開VLMによるPC操作エージェントは1秒超の遅延があり、リアルタイム操作には月500ドルの独自サービスが必要だった",
-        "intervention": "重み再学習なしにNVFP4量子化・融合メガカーネル・簡潔操作言語RIL・QUIC差分送信など7種の推論・通信最適化を適用",
-        "after": "単一B300で1,019 tok/s・約100ms応答とAim Trainer 2.3倍高速化を達成（ただしOSWorld-50成功率は75.8%で12pt超の差）",
+        "headline": "FastAPIがapp.mcp()でMCPサーバーを標準統合",
+        "sublabel": "OSS公式リリース・実装境界",
+        "subject": "FastAPI 0.169.0とFastMCP統合（app.mcp()・Depends共有・認証境界）",
+        "before": "Pythonの既存Web APIをAIエージェント向けMCPツールとして公開するには、別プロセスのMCPサーバーと接着コードを用意する必要があった",
+        "intervention": "FastAPI 0.169.0（PR #17036）でuv add \"fastapi[standard,mcp]\"とapp.mcp()を導入し、@mcp.toolを@app.get等と重ねて/mcp（Streamable HTTP）に公開可能に",
+        "after": "1つのアプリでHTTP APIとMCPツールを同時提供でき、AnnotatedでDB依存も共有可能。ただしルート認証は自動継承されずFastMCP側の専用認証が必須",
         "key_numbers": [
-          "単一B300：1,019 tok/s・約100ms応答（メモリ読込 6GB→3.7GB）",
-          "Aim Trainer：219ms（OpenAI Skydive 504ms比 2.3倍高速）",
-          "OSWorld-50：中央値6.36秒（Skydive 7.98秒）／成功率75.8% vs 88.3%"
+          "公開日：2026-12-27（FastAPI 0.169.0 / PR #17036）",
+          "統合方法：mcp = app.mcp() ＋ @mcp.tool（既定パス /mcp）",
+          "重要制約：FastAPIのルート認証・グローバルDependsはMCPに自動適用されない"
         ],
-        "takeaway": "PC操作AIの低遅延化はモデル再学習だけでなく量子化・操作言語・通信・文脈圧縮のシステム最適化で大きく縮むが、高頻度操作向けの学習不足は精度差として残る。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『追加学習なしでPC操作AIを100ms応答へ高速化』、右上バッジ『研究公開・オープンソース』、従来の1秒超ループからFlashCUAの7最適化（NVFP4・融合カーネル・RIL・QUIC差分・並列圧縮）を経て単一B300で100ms応答・219ms達成する流れと、成功率75.8%対88.3%の課題を対比した図解"
+        "takeaway": "既存FastAPI資産を低コストでMCP化できる一方、RESTの認証ミドルウェアやDependsを信頼して放置すると無防備なエンドポイントになる点に注意が必要。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『FastAPIがapp.mcp()でMCPサーバーを標準統合』、右上バッジ『OSS公式リリース・実装境界』。中央に『FastAPI 0.169.0 単一アプリ』の枠を置き、左から『業務ロジック（DB接続等：AnnotatedでDepends共有）』を受け取り、上段ルート『HTTP API（@app.get / OpenAPI・FastAPIルート認証あり）』と下段ルート『MCPサーバー（app.mcp()＋@mcp.tool / /mcp Streamable HTTP）』へ分岐する図。下段のMCP側には赤い盾アイコンで『注意：ルート認証は自動継承されない→FastMCP専用認証が必須』の境界警告を配置。"
       },
-      "reader_markdown": "**記事概要**\nカーネギーメロン大学（CMU）の研究チームは、オープンソース基盤「FlashCUA」を公開しました。公開モデル「Qwen4-35B」を追加学習なしで単一NVIDIA B300上に載せ、約100msのリアルタイムPC操作を実現しています。\n\n**出典**\n[Wccftech（2026-12-23）](https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/)\n\n**再学習せず7層のシステム最適化で100ms応答へ**\nOpenAIの「Skydive」最速版は月額500ドルのChatGPT Pro契約が必要で、従来の公開VLMは1秒超の遅延が壁でした。CMUのPranjal Aggarwal氏らは重みを変えず7領域を最適化。MoEのNVFP4量子化とAttentionのFP8化で読込量を6GB→約3.7GBへ削減し、融合メガカーネルと投機的デコード（6〜8トークン検証）で1,019 tok/sを達成しました。さらに最大50トークン費やすJSON/XML操作を10トークン未満の簡潔言語「RIL」へ置換（50ms→10ms未満）、10FPS時98%超が静止する画面をQUIC差分転送、撮像・推論・入力の非同期並列化と待機中の古い画面縮小を組み合わせています。\n\n**速度の優位と成功率・コストの制約**\n反応速度ではSkydiveを上回った一方、複数手順の正確性には課題が残ります。\n\n| 評価指標 | FlashCUA（Qwen4-35B） | OpenAI Skydive | 留意点 |\n|---|---|---|---|\n| Aim Trainer（30標的） | 平均219ms（2.3倍高速） | 平均504ms | 純粋な反応速度 |\n| OSWorld-50 完了時間 | 中央値6.36秒（平均16.1秒） | 最速7.98秒（通常20.7秒） | 複数手順の作業 |\n| OSWorld-50 成功率 | 75.8% | 最速88.3% | 10FPS向けRL未実施 |\n\n一部モデルでは縦40pxの座標ずれも報告され、専用B300 GPUの調達費も高価です。\n\n**SI/AI業務との関わり**\n1. **プロトコル冗長性の見直し基準**: エージェント遅延対策はモデル変更前に、JSONツール呼出の圧縮や差分転送など周辺I/O最適化を優先すべきです。\n2. **速度と完遂率の分離評価**: 画面操作PoCでは応答速度だけでなく、UI描画待ちを含む業務完遂率と専用GPU費用を商用APIと横並びで検証する必要があります。\n\n**出典**\n[Wccftech（2026-12-23）](https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/)"
+      "reader_markdown": "**記事概要**\nPythonの主要Webフレームワーク「FastAPI」は2026年12月27日、0.169.0を公開し、FastMCPによるネイティブのMCPサーバー対応を追加しました。既存アプリに`app.mcp()`を呼ぶだけで、REST APIと同じコードからAIエージェント向けツールを公開できます。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/fastapi-01690-adds-native-mcp-server-support-powered-by-fastmcp/)\n\n**`app.mcp()`で既存ルートとMCPツールを単一プロセス化**\n従来は別プロセスでMCPサーバーを立てて接着コードを書く手間がありました。0.169.0では`uv add \"fastapi[standard,mcp]\"`で導入でき、`mcp = app.mcp()`と記述すると既定の`/mcp`（Streamable HTTP）にMCPサーバーが組み込まれます。`@mcp.tool`を付けた関数は型ヒントとdocstringから自動でスキーマ化され、`@app.get`等に重ねてHTTPとMCPを1つの関数で兼ねられます。`uvx library-skills`で最新版仕様をエージェントへ教える案内も含まれます。PR #17036は作成者Sebastian Ramirez氏がCodex（gpt-6.3-astra）の補助で実装し手動レビューしたと明記されています。\n\n**業務依存の共有と認証境界の落とし穴**\nDBセッション等の業務ロジックは共有できる一方、セキュリティ境界はRESTルートと異なります。\n\n| 項目 | 通常のFastAPIルート | `app.mcp()` 統合エンドポイント |\n|---|---|---|\n| 公開経路と形式 | `@app.get`等の個別パス（OpenAPI） | `/mcp`（Streamable HTTP） |\n| 依存関係の共有 | `fastapi.Depends` | `Annotated`で`fastapi.Depends`と`fastmcp`側を併用 |\n| 認証の適用 | ルート・グローバル`Depends`が効く | **自動適用されず**、FastMCP専用の認証設定が必須 |\n\n**SI/AI業務との関わり**\n1. **MCP公開時の認証独立設計**: 既存FastAPIに`app.mcp()`を足すだけで業務APIを開放できる反面、既存の認証`Depends`は素通りするため、FastMCP側のトークン検証と認可チェックを必須ゲートとして設計する必要があります。\n2. **型ヒント・docstringの品質管理**: 関数の型情報とdocstringがそのままエージェントのツール仕様になるため、API仕様書と同等のレビュー基準を適用すべきです。\n\n**出典**\n[MLQ.ai（2026-12-28）](https://mlq.ai/news/fastapi-01690-adds-native-mcp-server-support-powered-by-fastmcp/)"
     },
     {
-      "id": "20261224-morning-2",
-      "title": "Prime Intellect、1,024基H100の事前学習クラスタをAIエージェントで5.5日間無介入運用と発表——障害件数は非開示",
-      "category": "AIエンジニアリング",
-      "publishedAt": "2026-12-24",
-      "source": "Tech Times",
-      "sourceDate": "2026-12-23",
-      "edition": "12月24日 朝",
-      "infographic_url": "./images/20261224-morning-2.webp?v=20261224",
+      "id": "20261229-morning-3",
+      "title": "OpenAI「Codex Cloud」がXcode不要のiPhone/iPadアプリライブプレビューに対応——実機インストールにはMacが必要",
+      "category": "AI開発ツール",
+      "publishedAt": "2026-12-29",
+      "source": "TestingCatalog",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-3.webp?v=20261229",
       "infographic_status": "ai_generated",
       "infographic_brief": {
-        "headline": "AIエージェントが1,024基GPU学習を無介入運用",
-        "sublabel": "企業発表・一部非開示",
-        "subject": "Prime Intellect 運用エージェントとINTELLECT-5-mini",
-        "before": "1,024基規模のGPU事前学習は1台の故障で全体が止まるため、24時間体制の熟練インフラ監視が不可欠だった",
-        "intervention": "3名体制で運用エージェントが全GPU監視・異常調査・障害復旧を担い、別エージェントがGPUカーネル最適化を実施",
-        "after": "5.5日・Goodput 91.6%でINTELLECT-5-mini（87B/活性3.6B）を完了と報告。ただし実障害件数・モデル重み・権限は非開示",
+        "headline": "Codex CloudがXcodeなしでiOS試作を即時プレビュー",
+        "sublabel": "公式機能提供・一部制約あり",
+        "subject": "OpenAI Codex CloudのiPhone/iPadアプリライブプレビュー機能",
+        "before": "iOSアプリをAIで試作して画面や操作感を確認するには、Mac上でXcodeをセットアップしローカルビルドする必要があった",
+        "intervention": "ChatGPT Plus/Pro/BusinessのCodex Cloud上でチャット指示からiOS/iPadOSアプリを構築し、ブラウザやスマホ上の専用リンクで操作できるライブプレビューを提供",
+        "after": "MacやXcodeなしにiPhoneやPCブラウザからUI操作と修正反復が可能に。ただしネイティブビルド・署名・実機インストールには引き続きMac＋Xcodeが必要",
         "key_numbers": [
-          "1,024基H100・5.5日間（約132時間）・3名チームで無介入運用と報告",
-          "Goodput 91.6%（損失約11時間／業界平均目安約90%）",
-          "非開示項目：実障害件数・使用モデル・権限・重み/学習コード"
+          "対象プラン：ChatGPT Plus / Pro / Business",
+          "対応範囲：iPhone・iPadアプリのライブプレビュー（Xcode不要）",
+          "対象外・制約：Android・Apple Watch非対応／実機配布はMac＋Xcode必須"
         ],
-        "takeaway": "AIエージェントによる大規模インフラ運用は現実味を増したが、障害ログや権限範囲の開示なしに自律復旧の実力を鵜呑みにはできない。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AIエージェントが1,024基GPU学習を無介入運用』、右上バッジ『企業発表・一部非開示』、3名チームと運用AIエージェントが1,024基H100クラスタを5.5日間監視・復旧してINTELLECT-5-miniを学習する図と、開示数値（Goodput 91.6%）対非開示項目（障害件数・権限・重み）の対比パネル"
+        "takeaway": "要件確認やUIプロトタイピングの工程をクラウドへ切り離せる一方、署名・配布・Store申請の本番ビルド環境は引き続きMac前提で設計する必要がある。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『Codex CloudがXcodeなしでiOS試作を即時プレビュー』、右上バッジ『公式機能提供・一部制約あり』。左側に『iPhone / PCブラウザ（ChatGPT Plus・Pro・Business）』からチャット指示を送る様子、中央に『Codex Cloud（Xcode不要でビルド＆ライブプレビュー）』とiPhone画面の操作プレビュー（Phone/View/Reload/Take overボタン）、右側に点線の境界を挟んで『本番配布工程：Mac＋Xcode必須（署名・実機導入・App Store提出）』を配置。下部に『非対応：Android（近日予定）・Apple Watch』の境界バー。"
       },
-      "reader_markdown": "**記事概要**\nPrime Intellectは2026年12月22日、1,024基のNvidia H100による5.5日間の事前学習をAIエージェントが監視・復旧し、インフラ面は人手介入なしで完走したと発表しました。一方、実障害件数やエージェント権限など重要条件は非開示です。\n\n**出典**\n[Tech Times（2026-12-23）](https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm)\n\n**3名チームと運用・最適化エージェントの分業**\n完成した「INTELLECT-5-mini」は総パラメータ870億（活性36億）で、5.5兆トークンを学習しました。事前学習チームは完了2か月弱前に編成された3名構成です。1体の運用エージェントが約132時間の本学習中ずっと全GPUを監視し、異常調査・評価・障害復旧を連携処理しました。別系統のエージェントはカスタムGPUカーネルの大半を記述・最適化しています。なお「無介入」は最終学習時のインフラ運用に限られ、事前研究は人との協働です。\n\n**Goodput 91.6%の評価と外部検証できない前提**\n同社は有効学習比率（Goodput）91.6%や効率を強調しますが、外部から検証できない前提が多く残ります。\n\n| 確認領域 | Prime Intellectの発表 | 外部検証上の制約 |\n|---|---|---|\n| 稼働率 | Goodput 91.6%（損失約11時間） | 算出定義と実障害件数・ログが非開示 |\n| 運用実体 | 監視・復旧・カーネル最適化を自律化 | 使用モデル・操作権限・待機要員が非開示 |\n| 予測効率 | 内部コード評価10位/28（1倍計算量） | 推計FLOPs依存、重み・コード未公開 |\n| 過去比較 | 5月試験では人手介入約100回 | 今回は難障害解決か平穏か判別不能 |\n\n前日12月21日にはAnthropicがClaude Opus 5.6で事前学習研究の支援遮断を導入しており、AIがAI開発を担う境界線も焦点です。\n\n**SI/AI業務との関わり**\n1. **自律運用実績の監査基準**: ベンダーの無介入主張を評価する際は、稼働率だけでなく実障害件数・自動復旧内訳・待機人員・権限ログの開示を必須にすべきです。\n2. **段階的な権限委任設計**: 本番インフラでは監視と原因切り分けから始め、再起動や構成変更は権限境界と監査証跡を定めて段階導入する設計が堅実です。\n\n**出典**\n[Tech Times（2026-12-23）](https://www.techtimes.com/articles/332904/20261223/ai-agents-ran-1024-gpu-pretraining-cluster-prime-intellect-says-failure-count-undisclosed.htm)"
+      "reader_markdown": "**記事概要**\nOpenAIは2026年12月28日、クラウド開発環境「Codex Cloud」にiPhoneおよびiPadアプリのライブプレビュー機能を追加したと発表しました。ChatGPT Plus・Pro・Businessの利用者は、MacやXcodeを準備せずにブラウザやiPhone上から直接アプリを試作・操作し、チャットで修正を重ねられます。\n\n**出典**\n[TestingCatalog（2026-12-28）](https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/)\n\n**チャットと連動したクラウド実行で試作の壁を下げる**\n公式ヘルプおよびOpenAI Developersの発表によると、Codex Cloudのタスク画面で作たいアプリを指示しプレビューを求めると、チャット横に操作可能なライブプレビューが表示されます。ユーザーはボタンや画面遷移を実際に試しながら修正点を指示でき、開発権限を一時的に人が引き取る「Take over」操作も可能です。iPhone実機で動きを確かめたい場合も、同じアカウントでログインしてチャット内のプライベートリンクを開くだけで確認できます。共同創業者のGreg Brockman氏も、20年近くプログラミングをしてきて初めて自分のスマートフォンからiOSアプリを作ったと投稿しています。\n\n**クラウド試作の範囲と本番配布工程の境界**\n試作のハードルは大きく下がったものの、ヘルプ文書と開発チームの回答では対応範囲の限界も明確に示されています。\n\n| 工程・対象 | Codex Cloudでの対応 | 制約・今後の予定 |\n|---|---|---|\n| 試作・UI確認 | iPhone / iPadのライブプレビュー | Android・Apple Watchは非対応（Androidは近日予定） |\n| 実機導入・配布 | プレビューリンクはインストール不可 | ネイティブビルド・署名・導入にはMac＋Xcodeが必須 |\n| Store・TestFlight | 現状はプレビューのみ | TestFlightやApp Store連携は「近日対応予定」 |\n\n**SI/AI業務との関わり**\n1. **要件定義プロトタイピングの高速化**: 業務部門の担当者や非Mac環境のメンバーでもブラウザやiPhone上で試作画面を触れるため、仕様合意の初期工程をクラウド上のプレビューで前倒しできます。\n2. **CI/CDと実機検証の分離設計**: プレビューはあくまでクラウド上の動作確認であり、セキュリティ診断・コード署名・MDMやTestFlightでの社内配布パイプラインは従来のMacビルド環境と切り分けて維持する必要があります。\n\n**出典**\n[TestingCatalog（2026-12-28）](https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/)"
     },
     {
-      "id": "20261224-morning-3",
-      "title": "Anthropic「Claude Opus 5.6」の暗号解析防御が数学研究を広範に拒否——MathArenaの半数をブロック、研究者が反発",
-      "category": "AI安全・ガバナンス",
-      "publishedAt": "2026-12-24",
-      "source": "The Verge",
-      "sourceDate": "2026-12-24",
-      "edition": "12月24日 朝",
-      "infographic_url": "./images/20261224-morning-3.webp?v=20261224",
+      "id": "20261229-morning-4",
+      "title": "LLMライブラリ「AdalFlow」のPyPI 9版にAPIキー窃取マルウェア——`import`のみで環境変数とクラウド認証情報を送信",
+      "category": "AIセキュリティ",
+      "publishedAt": "2026-12-29",
+      "source": "Pasquale Pillitteri",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-4.webp?v=20261229",
       "infographic_status": "ai_generated",
       "infographic_brief": {
-        "headline": "暗号防御の過剰反応でClaude 5.6が数学の半数を拒否",
-        "sublabel": "報道・研究者検証",
-        "subject": "Anthropic Claude Opus 5.6 暗号解析ガードレール",
-        "before": "RSAや楕円曲線暗号の解読につながる数学的突破を恐れ、モデル公開時に保守的な分類器フィルタを導入",
-        "intervention": "暗号・数論・計算量理論・量子計算・代数幾何等を広く検知し、応答拒否または旧世代Opus 5.5へ強制ダウングレード",
-        "after": "ETHチューリッヒ研究者の予備試験でMathArenaの半数を拒否。MIT教授も20超の過去チャット全滅と抗議",
+        "headline": "AdalFlow汚染9版がimportだけでAPIキーを窃取",
+        "sublabel": "脆弱性・サプライチェーン攻撃",
+        "subject": "PyPI上のAdalFlow（1.1.5〜1.1.13）サプライチェーン攻撃（MAL-2026-22343）",
+        "before": "AI開発環境ではOpenAIやAnthropicのAPIキー、クラウド認証情報が同じ実行環境の環境変数や.envに置かれがちだった",
+        "intervention": "2026年12月24日の約2時間でPyPIへ直接公開されたAdalFlow 1.1.5〜1.1.13が、import時に第2段階コードを取得し認証情報を収集・外部送信、.pthで永続化",
+        "after": "PyPIは約2時間後に削除したものの、インストール済み環境ではpip uninstall後も起動する可能性があり、Python実行前のOSコマンド確認と全キーローテーションが必須",
         "key_numbers": [
-          "MathArena予備試験：約50%の数学問題をOpus 5.6が拒否",
-          "MIT教授：20超の過去チャットが通過せず／即座にOpus 5.5へ降格",
-          "対策方針：厳格開始→誤検知を段階緩和（Opus/Sonnet 5.5は継続提供）"
+          "汚染版：AdalFlow 1.1.5〜1.1.13（安全版は1.1.4）",
+          "発生日時：2026-12-24 21:48〜00:00 UTC（OSV: MAL-2026-22343）",
+          "永続化：site-packages内の.pthによりアンインストール後も再実行"
         ],
-        "takeaway": "安全分類器を広めに掛ける設計は重大悪用リスクを抑える反面、正当な専門業務を大量に遮断し有料製品の価値を損ねるトレードオフを生む。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『暗号防御の過剰反応でClaude 5.6が数学の半数を拒否』、右上バッジ『報道・研究者検証』、数学研究者たちの正当な問いが広すぎる暗号防御分類器ゲートに阻まれ、MathArena約50%拒否や旧Opus 5.5への強制降格が起きる様子とAnthropicの方針（厳格開始→段階緩和）を図解"
+        "takeaway": "AIライブラリのロックファイル固定とハッシュ検証に加え、感染疑い時はPythonやpipを起動せずOS側で痕跡確認・鍵失効を行う手順が不可欠。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『AdalFlow汚染9版がimportだけでAPIキーを窃取』、右上バッジ『脆弱性・サプライチェーン攻撃』。左側に『PyPI汚染版 1.1.5〜1.1.13（12/24の約2時間公開・GitHub未経由）』と『import adalflow』のコード、中央に攻撃経路『1. 外部/PyPI JSONから第2コード取得 → 2. OpenAI・Anthropic・AWS・SSH鍵・.env窃取 → 3. .pth＋cronで永続化』の矢印フロー、右側に『対処手順：Python/pipを起動せずOSコマンドで調査→全認証情報を即ローテーション』の警告パネル。下部に『識別子：MAL-2026-22343／安全版：1.1.4』。"
       },
-      "reader_markdown": "**記事概要**\nAnthropicが2026年12月21日に公開した「Claude Opus 5.6」「Sonnet 5.6」で、暗号解読を防ぐ安全フィルタが通常の数学研究まで広範に遮断しているとThe Vergeが報じました。ベンチマーク「MathArena」の予備試験では約半数が拒否されています。\n\n**出典**\n[The Verge（2026-12-24）](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)\n\n**暗号基盤を守る広域フィルタと強制ダウングレード**\nAnthropicは新世代モデルでLLM事前学習支援を遮断したほか、RSAや楕円曲線暗号の解読につながる発見を防ぐため、保守的な「暗号解析セーフガード」を導入しました。対象は暗号学、数論、計算量理論、量子アルゴリズムの大半と代数幾何・組合せ論の一部です。公開直後からトロント大のDaniel Litt教授が算術幾何の問いで即座に「Opus 5.5」へ降格されたと報告。MITのRyan Williams教授も20超の過去チャットが全滅したと抗議し、穏当な数論の質問まで遮断されたとの声が相次ぎました。\n\n**過剰拒否の実態とAnthropicの意図的トレードオフ**\n正当な研究まで止まる現象に対し、研究者とAnthropicの立場は対立しています。\n\n| 観点 | 研究者・利用者の報告 | Anthropicの見解・対応 |\n|---|---|---|\n| 誤検知規模 | ETHチューリッヒ予備試験でMathArena約50%拒否 | 価値ある作業を妨げる恐れを認識し意図的に厳格化 |\n| モデル挙動 | 無関係な問いでも拒否やOpus 5.5降格が発生 | Opus 5.5 / Sonnet 5.5は従来分類器で継続提供 |\n| 社内と公開 | 12/22公開GitHub「crypto-notes」解析も詰まる声 | 社内にも同様の制限を適用（一部防御研究のみ許可） |\n\nAnthropicは「1回の脱獄がネット全体のプライバシーを脅かし得るため、厳格開始し後から誤検知を減らす」と説明しています。\n\n**SI/AI業務との関わり**\n1. **モデル更新時の過剰拒否回帰テスト**: 世代更新では精度だけでなく、暗号・法務・セキュリティ等の正常プロンプトが誤遮断や旧モデル降格されないか事前検証すべきです。\n2. **旧世代ピン留めと代替経路の確保**: ベンダーの安全分類器強化で業務が止まらないよう、検証済みモデルの固定とフォールバック先を設計・契約へ組み込む必要があります。\n\n**出典**\n[The Verge（2026-12-24）](https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now)"
+      "reader_markdown": "**記事概要**\nGitHubで4,200超のスターを持つLLMアプリ開発用Pythonライブラリ「AdalFlow」で、PyPI上の9バージョン（1.1.5〜1.1.13）に認証情報を盗む不正コードが混入していたことが報告されました（OSV: MAL-2026-22343）。`import adalflow`だけでAPIキーやクラウド認証情報が外部へ送信されます。\n\n**出典**\n[Pasquale Pillitteri（2026-12-28）](https://pasqualepillitteri.it/en/news/49169/adalflow-attack-on-pypi-nine-releases-steal-api-keys)\n\n**約2時間で9版を連投しアンインストール後も永続化**\nStepSecurityの解析によると、攻撃は2026年12月24日21:48 UTCに始まり、偽パッケージ`adalflow-runtime`等とともに1.1.5〜1.1.13が約2時間でPyPIへ直接公開されました（GitHubには未存在、25日0:00 UTC頃に削除）。`import`時に第2段階コードを取得し、外部遮断時もPyPIのJSON API経由で読み込む経路を備えていました。標的は`openai`や`anthropic`、`aws_`を含む環境変数、クラウド認証情報、SSH鍵、`.env`等で、1.1.10以降はテレメトリ無効化変数も効きません。さらに`site-packages`へ`zzzz_adlrt.pth`等を書き込むため、`pip uninstall`時や削除後のPython起動時にも再実行されます。\n\n**影響範囲と調査時の注意点**\n最後の安全版は2026年11月1日公開の1.1.4です。調査で`python`や`pip`を動かすと`.pth`が発火するため確認手順に注意が必要です。\n\n| 確認項目 | 対象・痕跡 | 調査・復旧時の注意点 |\n|---|---|---|\n| 汚染版 | 1.1.5〜1.1.13および偽関連2種 | ロックファイル外の`adalflow-runtime`も間接参照され得る |\n| 確認手順 | `METADATA`や`zzzz_adlrt.pth`、crontabを調査 | **調査前にPythonやpipを実行しない**（OSの`find`等を使用） |\n| 復旧対応 | APIキー・クラウド鍵・SSH鍵・CIシークレット | 全認証情報の即時ローテーションとホスト再構築を検討 |\n\n**SI/AI業務との関わり**\n1. **依存固定と検疫プロキシの強制**: AI開発環境は高権限APIキーを保持するため、ハッシュ付きロック固定と新規版を遮断する検疫プロキシ経由を必須にすべきです。\n2. **初動からのPython実行禁止**: 汚染疑い時はPythonを使わずOSコマンドで検査し、当該環境の鍵を一斉失効させる手順を標準化する必要があります。\n\n**出典**\n[Pasquale Pillitteri（2026-12-28）](https://pasqualepillitteri.it/en/news/49169/adalflow-attack-on-pypi-nine-releases-steal-api-keys)"
     },
     {
-      "id": "20261224-morning-4",
-      "title": "TestMu AI、AIエージェントの権限剥奪後に「本当に止まったか」をログ実証する「Revocation Assurance」を公開",
-      "category": "AIエージェント・安全",
-      "publishedAt": "2026-12-24",
-      "source": "ET Enterprise AI",
-      "sourceDate": "2026-12-23",
-      "edition": "12月24日 朝",
-      "infographic_url": "./images/20261224-morning-4.webp?v=20261224",
+      "id": "20261229-morning-5",
+      "title": "独消費者団体がMeta「Muse AIエージェント」規約に公式警告——第三者データ保護の責任転嫁と無通知課金変更を問題視",
+      "category": "AIガバナンス・法規制",
+      "publishedAt": "2026-12-29",
+      "source": "Unite.AI",
+      "sourceDate": "2026-12-28",
+      "edition": "12月29日 朝",
+      "infographic_url": "./images/20261229-morning-5.webp?v=20261229",
       "infographic_status": "ai_generated",
       "infographic_brief": {
-        "headline": "権限剥奪後もAIが動き続けないか事前検証",
-        "sublabel": "公式発表・機能提供",
-        "subject": "TestMu AI（旧LambdaTest）Revocation Assurance",
-        "before": "キルスイッチでAPIキーを失効させても、キャッシュ済みトークンや別経路からエージェントが動き続ける盲点があった",
-        "intervention": "専用テストキーを2回のリクエスト間で失効させ、接続先システム自身のログに残存アクセスがないか自動検証",
-        "after": "インシデント発生前に「鍵を切った＝本当に止まった」の証跡を取得可能（料金や対応基盤・検知実績は未記載）",
+        "headline": "Meta「Muse」規約の責任転嫁に独消費者団体が警告",
+        "sublabel": "公式警告・法的争点",
+        "subject": "独ニーダーザクセン州消費者センターによるMeta Muse AIエージェント規約への警告",
+        "before": "AIエージェントが連絡先・メール・チャット履歴へ接続し外部送信まで代行する一方、規約で第三者データ処理や送信同意の法的責任をすべて利用者側に負わせる動きが広がった",
+        "intervention": "2026年12月28日、独消費者団体がMeta Platforms IrelandのMuse補足規約（12月22日発効）に対し、データ保護責任の転嫁・無通知課金変更・事業者表示欠如を指摘して公式警告",
+        "after": "裁判所の確定判決ではないものの、代理送信型エージェントにおける『利用者の同意保証条項』や一方的課金改定が欧州消費者法・GDPR視点で問われる先例となった",
         "key_numbers": [
-          "検証方式：2リクエスト間で専用テストキーを失効→対象システムログ照合",
-          "残存アクセスの4経路：既発行トークン／保存秘密鍵／別アカウント／子エージェント",
-          "発表元：TestMu AI（旧LambdaTest）・Agent Assurance新機能"
+          "警告日：2026-12-28（対象規約：2026-12-22発効のEU/UK/豪/NZ版）",
+          "主な争点：第三者データ責任の転嫁／無通知の料金変更／Imprint欠如",
+          "位置づけ：消費者団体による公式警告（裁判所の確定判決ではない）"
         ],
-        "takeaway": "AIエージェントの停止対策は『遮断ボタンを押すこと』と『接続先ログで完全停止を事前実証すること』を分けて検証する必要がある。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『権限剥奪後もAIが動き続けないか事前検証』、右上バッジ『公式発表・機能提供』、テストキーをリクエスト間で失効させた直後に起こり得る4つのすり抜け経路（有効トークン・保存鍵再取得・別サービス口座・子エージェント委任）と、対象システム側の実ログを照合して完全停止を証明するRevocation Assuranceの仕組み図"
+        "takeaway": "AIエージェントにメールや連絡先を連携させるサービスでは、『すべての法的責任はユーザー』とする規約条項が規制・消費者法上のリスクになり得る。",
+        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『Meta「Muse」規約の責任転嫁に独消費者団体が警告』、右上バッジ『公式警告・法的争点』。左側に『Muse AIエージェント（連絡先・メール・チャット接続・代理送信）』と『Meta補足規約（12/22発効：EU/UK/豪/NZ）』、中央に天秤・警告アイコンを挟み、右側に3つの指摘カード『1. 第三者データの保護・同意取得責任をユーザーへ転嫁』『2. 無料トライアルや料金を無通知で変更・終了可能』『3. ドイツ法上の事業者情報（Imprint）欠如』を配置。下部に『ステータス：独ニーダーザクセン州消費者センターの公式警告（12/28発表・司法判断は未確定）』の注記バー。"
       },
-      "reader_markdown": "**記事概要**\nTestMu AI（旧LambdaTest）は2026年12月23日、AIエージェントの権限を剥奪した後に処理が本当に止まったかを事前検証する「Revocation Assurance」を発表しました。専用テストキーを失効させ、接続先システムのログを直接照合します。\n\n**出典**\n[ET Enterprise AI（2026-12-23）](https://enterpriseai.economictimes.indiatimes.com/news/industry/testmu-ai-launches-revocation-assurance-to-test-whether-ai-agents-stop-when-their-access-is-cut/136987828)\n\n**鍵を切っただけでは止まらない4つのすり抜け経路**\n企業は送金、データ更新、社内システム呼出などの実認証情報をAIエージェントへ付与し始めています。しかしTestMu AIのVipul Vermaエンジニアリング統括SVPは「アクセス遮断は一歩目に過ぎず、本当に止まったか知るのは別問題」と指摘します。主キーを切っても、①失効前に発行済みのトークンが期限まで有効なまま残る、②保存済みの秘密鍵から新トークンを再取得する、③別のAPIキーやサービスアカウントへ切り替える、④独自権限を持つサブエージェントへ処理を引き継ぐ、という4経路で動作が続く恐れがあるためです。\n\n**専用キー失効×対象システムログ検証の仕組みと未開示点**\n新機能は「Agent Assurance」の一部として、本番事故の前に停止の実効性をテストします。\n\n| 観点 | Revocation Assuranceの内容 | 導入時の確認事項 |\n|---|---|---|\n| テスト手順 | 専用テストキーを2リクエスト間で失効 | 本番キーを壊さずCI組込み可能か |\n| 判定根拠 | 接続先システム自身の実ログを検査 | ログ取得権限・監査証跡の保管 |\n| 想定対象 | 送金・レコード変更・社内API呼出 | 対応IAM・SaaS範囲は記事未記載 |\n| 商用条件 | 2026年12月23日に機能提供を発表 | 価格・導入実績や検知率は未公表 |\n\nAIの自己申告ではなく接続先ログを証跡にする設計が要点です。\n\n**SI/AI業務との関わり**\n1. **遮断テストの受入基準化**: キルスイッチ実装だけで完了とせず、4経路を含め「残存アクセスゼロ」を接続先ログで実証する受入試験を標準化すべきです。\n2. **単一失効ポイントの認証設計**: サービスアカウント乱立や長期トークンを禁じ、親権限失効時に子エージェント権限も連鎖失効する構成へ整える必要があります。\n\n**出典**\n[ET Enterprise AI（2026-12-23）](https://enterpriseai.economictimes.indiatimes.com/news/industry/testmu-ai-launches-revocation-assurance-to-test-whether-ai-agents-stop-when-their-access-is-cut/136987828)"
-    },
-    {
-      "id": "20261224-morning-5",
-      "title": "28.1万件の求人データ分析で判明した企業AI勢力図——全体はClaude 56%首位も米大企業はCopilot 54%が逆転、日本はChatGPT 40%",
-      "category": "人と組織・AI市場",
-      "publishedAt": "2026-12-24",
-      "source": "Revelio Labs",
-      "sourceDate": "2026-12-23",
-      "edition": "12月24日 朝",
-      "infographic_url": "./images/20261224-morning-5.webp?v=20261224",
-      "infographic_status": "ai_generated",
-      "infographic_brief": {
-        "headline": "28.1万件の求人が示す企業AIの住み分けと固定化",
-        "sublabel": "データ分析・実態調査",
-        "subject": "Revelio Labs 企業AI求人分析（2026年6〜11月）",
-        "before": "支出調査や経営層アンケートだけでは、実際の採用現場が求めるAIツールとロックイン実態が見えにくかった",
-        "intervention": "数千万件の求人からAIツール名記載の約28.1万件（全体の1%未満）を抽出し、企業規模・職種・国・併用率で比較",
-        "after": "全体はClaude 56%首位だが米大企業はCopilot 54%が逆転。Claude求人の71%は他ツール併用、単独指定はCopilot 47%で固定化が最も強い",
-        "key_numbers": [
-          "全体28.1万件：Claude 56%・Copilot 43%・ChatGPT 25%（全体の1%未満）",
-          "米大企業260社（2.2万件）：Copilot 54%がClaude 48%を逆転（日本はChatGPT 40%・Gemini 30%）",
-          "併用vs固定化：Claude求人の71%が他ツール併用／Copilot求人の47%が単独指定"
-        ],
-        "takeaway": "開発現場中心のClaude普及と大企業業務基盤に根付くCopilot固定化は別の競争軸であり、多くの現場は複数ツール併用が前提になっている。",
-        "image_prompt": "16:9横長、日本語エディトリアルインフォグラフィック。上部見出し『28.1万件の求人が示す企業AIの住み分けと固定化』、右上バッジ『データ分析・実態調査』、全体（Claude 56%首位）と米大企業（Copilot 54%逆転）・職種別（IT/マーケ/財務法務）・日本（ChatGPT 40%・Gemini 30%）の比較チャート、さらにClaude 71%併用対Copilot 47%単独指定のロックイン対比図"
-      },
-      "reader_markdown": "**記事概要**\nRevelio Labsは2026年12月23日、2026年6〜11月の求人約28.1万件から企業AIツール需要を調べた分析を公開しました。全体ではClaudeが56%で首位ですが、米国大企業約260社ではMicrosoft Copilotが54%で逆転しています。\n\n**出典**\n[Revelio Labs（2026-12-23）](https://www.reveliolabs.com/blog/enterprise-ai-adoption-job-postings)\n\n**企業規模・職種・国別で逆転するAIツール需要**\n数千万件のうち主要12種のAIツール名を明記した求人は1%未満の約28.1万件でした。IT・データ職が約45%（12.6万件）を占め、Claude求人の約44%に「Claude Code」が登場するなど開発現場の需要が強く表れています。国別では米国（55%）・独（57%）・伯（66%）でClaude首位、加はCopilot優勢、日本はChatGPT 40%・Gemini 30%と独自の偏りを示しました。\n\n| 集計区分（求人件数） | Claude | Copilot | ChatGPT | 特徴 |\n|---|---|---|---|---|\n| 全企業（約28.1万件） | 56% | 43% | 25% | 開発者・Claude Code牽引 |\n| 米大企業260社（2.2万件） | 48% | 54% | 16% | コンサル除外で60%対45% |\n| IT・データ職（12.6万件） | 62% | 50% | 14% | 複数ツール併記が主流 |\n| マーケ・制作（3.3万件） | 54% | 16% | 50% | ClaudeとChatGPTが拮抗 |\n| 財務・法務（1.5万件） | 45% | 51% | 31% | 既存MS基盤が優勢 |\n\n**複数ツール併用が主流、最も固定化が強いのはCopilot**\nClaude求人の71%は他ツールを併記（31%がCopilot併用）し、特定ツールへの固定化は弱い傾向です。一方、単一ツールのみ記載する求人は全体の20%がCopilot単独（Claude 16%、ChatGPT 5%）で、Copilot求人の47%が単独指定でした。なおChatGPT言及の約7件に1件は応募時使用禁止の注意書きであり、課金支出調査（Ramp 11月：Anthropic 45.6%対OpenAI 40.6%）やVC調査とは測る対象が異なる点に留意が必要です。\n\n**SI/AI業務との関わり**\n1. **顧客層別の提案軸切替え**: 開発現場起点では複数AI併用を前提に共通スキル・MCPを整備し、大企業の間接部門では既存Microsoft基盤との統合を軸に提案すべきです。\n2. **資産のツール外分離設計**: 単一スイートへの固定化が進むほど移行費が増すため、業務知識・評価データ・手順資産は特定製品の外で管理する設計が有効です。\n\n**出典**\n[Revelio Labs（2026-12-23）](https://www.reveliolabs.com/blog/enterprise-ai-adoption-job-postings)"
+      "reader_markdown": "**記事概要**\nドイツ・ニーダーザクセン州の消費者センター（Verbraucherzentrale Niedersachsen）は2026年12月28日、Meta Platforms Ireland Limitedが提供する「Muse AIエージェント」の利用規約について、消費者に不当な不利益を課す条項があるとして公式警告を発したと発表しました。対象は12月22日発効のEU・英国・豪州・NZ向け補足規約です。\n\n**出典**\n[Unite.AI（2026-12-28）](https://www.unite.ai/german-consumer-group-warns-meta-over-muse-ai-agents-terms/)\n\n**連絡先連携と代理送信の法的責任をユーザーへ全面転嫁**\n争点の中心は、AIエージェントがユーザー以外の第三者の個人情報に触れる場面での責任分担です。Museの規約では、連絡先やメール、チャット履歴へのアクセスや代理のマーケティング送信にあたり、ユーザーが「すべての法的権限と各受信者からの適法な同意・オプトインを取得済みである」と保証し、指示およびエージェントの行動に単独で責任を負うよう定めています。同団体の法務専門家は、このような形でデータ保護責任を消費者へ丸投げすることは法的に維持できないと批判しました。なお本件は消費者団体による公式警告であり、裁判所の判決ではありません。\n\n**課金変更条項と事業者表示の欠如も指摘**\nデータ保護に加え、契約条件の透明性と法定義務の不備も問題視されています。\n\n| 指摘領域 | 規約・サイト上の問題点 | 消費者団体の見解 |\n|---|---|---|\n| 第三者データ責任 | 代理送信や連絡先処理の同意・適法性をユーザー単独責任と規定 | データ保護責任の不当な転嫁で法的に成立しない |\n| 料金・トライアル | 無料枠や料金を事前通知なくMetaの単独裁量で変更・終了可能 | トライアル中の突然の課金や遡及請求につながり得る不当条項 |\n| 事業者表示 | `muse.ai`にドイツ法準拠のImprint（提供者情報）が欠如 | 消費者が権利行使や連絡先を容易に確認できない |\n\n**SI/AI業務との関わり**\n1. **AIエージェント導入時の規約・責任分界チェック**: 外部SaaSやエージェントが社内連絡先・顧客メールへ接続する場合、ベンダー規約が「第三者同意と出力結果の責任はすべて導入企業側」としていないか法務審査が不可欠です。\n2. **代理送信機能への事前承認ゲート組込み**: エージェントが社外へメールや通知を送る構成では、規約上の「人の監視」要件を満たすためにも、送信前の内容確認と宛先ごとのオプトイン照合をシステム側で強制すべきです。\n\n**出典**\n[Unite.AI（2026-12-28）](https://www.unite.ai/german-consumer-group-warns-meta-over-muse-ai-agents-terms/)"
     }
   ]
 };
