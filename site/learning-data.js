@@ -2918,14 +2918,14 @@ globalThis.LEARNING_DATA = {
       "follows": []
     },
     "20261206-morning-3": {
-      "article_sha256": "e92f96fe8e50ab16cecdfc664e4cc821a3d6838bbc6d58bcc885b6ae231ce61f",
-      "topic": "application",
-      "role": "act",
-      "short_title": "athletedata MCP：前処理と40超連携",
-      "stage": "提供開始",
-      "source_date": "2026-12-06",
-      "date_kind": "source",
-      "event_key": "https://insider.fitt.co/press-release/athletedata-passes-100000-athletes-and-launches-its-mcp-server-connecting-more-than-40-fitness-apps-to-claude-and-chatgpt/",
+      "article_sha256": "64163a29d124b61a87314acfccf7a6a3f799821eeab2f306d6c1e552e81831f2",
+      "topic": "people",
+      "role": "organization",
+      "short_title": "AIペース辞任の拡大",
+      "stage": "業界動向",
+      "source_date": "2026-12-25",
+      "date_kind": "記事公開日",
+      "event_key": "ai-pace-quitting-trend-2026",
       "follows": []
     },
     "20261206-morning-4": {
@@ -3123,17 +3123,17 @@ globalThis.LEARNING_DATA = {
       "customer_question": "長期間動くAIエージェントの評価で、メモリ削減だけでなく情報取得率と最終回答の正答率を分けて測っていますか？"
     },
     "20261215-morning-5": {
-      "article_sha256": "6ec7b46d4b5a1d5a4d50b34def49284809dcfe519e94a7ffe63c0dc81a161996",
-      "topic": "compute",
-      "role": "processor",
-      "short_title": "TSMC：2029年HBM5Eと直上積層メモリ計画",
-      "stage": "ロードマップ",
-      "source_date": "2026-12-14",
-      "date_kind": "source",
-      "event_key": "https://superpowerdaily.com/posts/tsmc-targets-a-major-ai-memory-bandwidth-jump-by-2029-with-stacked-chips",
-      "follows": [],
-      "team": "推論需要の拡大に向けて大容量HBMの横拡張と低電力・広帯域の直上積層メモリを組み合わせる2029年までのハードウェア進化計画です。",
-      "customer_question": "数年単位で推論ハードウェアが世代交代する前提で、自社AI基盤の調達期間と実測ベンチマーク基準をどう決めますか？"
+      "article_sha256": "94a17ebcd9c8e8c8e84308abf027e14c1bf86c84b6d4edcc921b3142e89fea5b",
+      "topic": "architecture",
+      "role": "execution",
+      "short_title": "Gemini Agentマルチモデル統制",
+      "stage": "一般提供",
+      "source_date": "2026-12-15",
+      "date_kind": "展開時期",
+      "event_key": "google-cloud-gemini-agent-multimodel",
+      "follows": [
+        "20261215-morning-1"
+      ]
     },
     "20261223-morning-1": {
       "article_sha256": "8fde629d51052b7d4a4a7651364f6857da357f1e58d8118113348386618217e9",
@@ -3385,6 +3385,64 @@ globalThis.LEARNING_DATA = {
       "team": "連絡先連携や代理送信の第三者同意責任を利用者へ負わせるMuse規約に対し、独消費者団体が公式警告を発しました。",
       "customer_question": "社外送信や連絡先連携を行うAIエージェント導入で、規約上の責任分界と送信前の人手承認をどう担保しますか？",
       "article_sha256": "7025bc30a1ee6e87f34b241b1bd6813f398afec0eed8b07c32dbe8697e904cac"
+    },
+    "20261230-morning-1": {
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "Gemini 4コード流出公表",
+      "stage": "事案公表",
+      "source_date": "2026-12-29",
+      "date_kind": "公表日",
+      "event_key": "google-gemini4-testing-env-breach",
+      "follows": [],
+      "article_sha256": "3d584d775824259e72b257d066677b560ace5f0a5ca54469278c3ad2bcb85f22"
+    },
+    "20261230-morning-2": {
+      "topic": "governance",
+      "role": "identity",
+      "short_title": "Claude隠し検査機能削除",
+      "stage": "是正対応",
+      "source_date": "2026-12-29",
+      "date_kind": "報道日",
+      "event_key": "anthropic-claude-desktop-umber-finch",
+      "follows": [],
+      "article_sha256": "7e024624ce01aed59ef907807e52793c7b3ed9ae14c17154a9522dbc119a3919"
+    },
+    "20261230-morning-3": {
+      "topic": "society",
+      "role": "policy",
+      "short_title": "米議会AI大手5社召喚",
+      "stage": "招集発表",
+      "source_date": "2026-12-29",
+      "date_kind": "発表日",
+      "event_key": "us-house-ai-five-ceo-hearing-2027",
+      "follows": [
+        "20261223-morning-4",
+        "20261206-morning-2"
+      ],
+      "article_sha256": "9ea0bed44e1b81e507789d87407358400417b3abf723d9e7c9d4e6a537998a23"
+    },
+    "20261230-morning-4": {
+      "topic": "society",
+      "role": "investment",
+      "short_title": "OpenAI 135億ドル消費報道",
+      "stage": "報道分析",
+      "source_date": "2026-12-29",
+      "date_kind": "報道日",
+      "event_key": "openai-q4-cash-burn-ft-report-2026",
+      "follows": [],
+      "article_sha256": "f26cf74801a8e8b2746e5d7e780a5970c0032c70a7b7c84725fda6148e838428"
+    },
+    "20261230-morning-5": {
+      "topic": "governance",
+      "role": "monitoring",
+      "short_title": "AI業務を誰が監視するか",
+      "stage": "国内解説",
+      "source_date": "2026-12-30",
+      "date_kind": "公開日",
+      "event_key": "keymansnet-who-monitors-ai-agents-2026",
+      "follows": [],
+      "article_sha256": "97fa23fffc3a0c3db3cd8de3b07a9a0b91c55fb274481ce1aabcc707f3226345"
     }
   }
 };
