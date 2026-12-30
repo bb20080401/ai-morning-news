@@ -3388,61 +3388,68 @@ globalThis.LEARNING_DATA = {
     },
     "20261230-morning-1": {
       "topic": "governance",
-      "role": "monitoring",
-      "short_title": "Gemini 4コード流出公表",
-      "stage": "事案公表",
-      "source_date": "2026-12-29",
-      "date_kind": "公表日",
-      "event_key": "google-gemini4-testing-env-breach",
+      "role": "identity",
+      "short_title": "AIエージェント＝内部脅威",
+      "stage": "調査・警鐘",
+      "source_date": "2026-12-30",
+      "date_kind": "source",
+      "event_key": "https://eu.36kr.com/en/p/4134335695054341",
       "follows": [],
-      "article_sha256": "3d584d775824259e72b257d066677b560ace5f0a5ca54469278c3ad2bcb85f22"
+      "team": "AIエージェントを社員の個人トークンで動かすと、退職後稼働や監視外APIの温床になります。非人間IDとして責任者と失効期限を紐付けます。",
+      "customer_question": "稼働中のAIエージェントに責任者と自動失効の仕組みは紐付いていますか？",
+      "article_sha256": "99f20573263a745d67d7cd6e6086721dfbea87ca3f794cc755da4156700fcc2f"
     },
     "20261230-morning-2": {
       "topic": "governance",
-      "role": "identity",
-      "short_title": "Claude隠し検査機能削除",
-      "stage": "是正対応",
-      "source_date": "2026-12-29",
-      "date_kind": "報道日",
-      "event_key": "anthropic-claude-desktop-umber-finch",
+      "role": "permission",
+      "short_title": "Stage-Only MCP設計",
+      "stage": "運用パターン",
+      "source_date": "2026-12-30",
+      "date_kind": "source",
+      "event_key": "https://hackernoon.com/designing-a-stage-only-remote-mcp-server-letting-ai-agents-prep-cold-outreach-without-touching-smtp",
       "follows": [],
-      "article_sha256": "7e024624ce01aed59ef907807e52793c7b3ed9ae14c17154a9522dbc119a3919"
+      "team": "プロンプトで禁止するのではなく、MCPツール一覧から送信や削除を物理的に外します。AIは下書き起票と決定論的リント修正までを担います。",
+      "customer_question": "取り消せない業務操作を、AIのツール定義から物理的に分離できていますか？",
+      "article_sha256": "ee4888a41755dc5db6cff5f03984fcbcdff7964041f75689c75517d3ca7cd9cb"
     },
     "20261230-morning-3": {
-      "topic": "society",
-      "role": "policy",
-      "short_title": "米議会AI大手5社召喚",
-      "stage": "招集発表",
-      "source_date": "2026-12-29",
-      "date_kind": "発表日",
-      "event_key": "us-house-ai-five-ceo-hearing-2027",
-      "follows": [
-        "20261223-morning-4",
-        "20261206-morning-2"
-      ],
-      "article_sha256": "9ea0bed44e1b81e507789d87407358400417b3abf723d9e7c9d4e6a537998a23"
-    },
-    "20261230-morning-4": {
-      "topic": "society",
-      "role": "investment",
-      "short_title": "OpenAI 135億ドル消費報道",
-      "stage": "報道分析",
-      "source_date": "2026-12-29",
-      "date_kind": "報道日",
-      "event_key": "openai-q4-cash-burn-ft-report-2026",
-      "follows": [],
-      "article_sha256": "f26cf74801a8e8b2746e5d7e780a5970c0032c70a7b7c84725fda6148e838428"
-    },
-    "20261230-morning-5": {
       "topic": "governance",
       "role": "monitoring",
-      "short_title": "AI業務を誰が監視するか",
-      "stage": "国内解説",
+      "short_title": "Opus 5.6 30日保持必須化",
+      "stage": "仕様変更",
       "source_date": "2026-12-30",
-      "date_kind": "公開日",
-      "event_key": "keymansnet-who-monitors-ai-agents-2026",
+      "date_kind": "source",
+      "event_key": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
       "follows": [],
-      "article_sha256": "97fa23fffc3a0c3db3cd8de3b07a9a0b91c55fb274481ce1aabcc707f3226345"
+      "team": "最新モデル切替え時は単価や精度だけでなく、安全監視用の保持要件が変わる点を確認します。非学習と一時保持を分けて顧客へ説明します。",
+      "customer_question": "モデル更新時にデータ保持区分やZDR適格性の再確認を工程へ入れていますか？",
+      "article_sha256": "9b5d6f742f92052a3059b87e33684c4e9be331802d4a0795701208c1ded270fc"
+    },
+    "20261230-morning-4": {
+      "topic": "compute",
+      "role": "processor",
+      "short_title": "エージェント基盤 CPU2:GPU1",
+      "stage": "基盤予測",
+      "source_date": "2026-12-30",
+      "date_kind": "source",
+      "event_key": "https://www.calcalistech.com/ctechnews/article/b1icq00mg7x",
+      "follows": [],
+      "team": "エージェント基盤ではサンドボックス起動や外部API連携が重く、CPUやI/O不足でGPUが遊びやすくなります。全体の待機時間を計測します。",
+      "customer_question": "GPU性能だけでなく、ツール実行待ちやコンテナ起動のCPU余裕を見積もっていますか？",
+      "article_sha256": "c5efc4f749a9942401b2d21b72f6de1a616120f4405ad42c3f9466457ace0071"
+    },
+    "20261230-morning-5": {
+      "topic": "people",
+      "role": "organization",
+      "short_title": "Lean-SaaSとAI Pod体制",
+      "stage": "業界動向",
+      "source_date": "2026-12-30",
+      "date_kind": "source",
+      "event_key": "https://enterpriseai.economictimes.indiatimes.com/news/industry/sonata-software-sees-opportunities-in-building-lean-saas-for-enterprises/137158995",
+      "follows": [],
+      "team": "肥大SaaSを削りコア＋AI内製へ移る顧客に対し、SIは少人数Podで課題分解・テスト・安定運用を担います。若手育成もPod内へ組み込みます。",
+      "customer_question": "人月ピラミッド前提を改め、少人数Podでの開発と若手育成へ切り替えられますか？",
+      "article_sha256": "5cdb73909c9dbd9381547f629cba5fdec43204019d9b62f2277787112c2857c5"
     }
   }
 };
