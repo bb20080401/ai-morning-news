@@ -158,7 +158,7 @@
   <main class="shell">
     <nav class="app-switcher" aria-label="アプリ内の画面">
       <span class="app-switcher-current" aria-current="page">AIニュース</span>
-      <a id="editorialLink" href="./editorial/">Discussion 6 <span aria-hidden="true">›</span></a>
+      <a id="editorialLink" class="ronkairo-link" href="https://claude.ai/artifact/2nCz1j6AXsWkQggBE4cRTw" target="_blank" rel="noopener">RONKAIRO <span aria-hidden="true">›</span></a>
     </nav>
     <section id="newsView">
       <div id="feedError" class="feed-error hidden" role="status" aria-live="polite"><span id="feedErrorText">最新の記事を取得できません。通信状態を確認して、再試行してください。</span><button id="retryFeed" type="button">再試行</button></div>
@@ -370,8 +370,7 @@
       let index=shown.findIndex(item=>articleKey(item)===selectedArticleId);
       if(index<0){index=0;selectedArticleId=shown[0]?articleKey(shown[0]):"";}
       const discussionItem=shown[index]||articles[0];
-      const discussionLink=$("editorialLink");
-      if(discussionLink){const discussionURL=new URL("./editorial/",location.href);if(discussionItem)discussionURL.searchParams.set("article",articleKey(discussionItem));discussionLink.href=discussionURL.pathname+discussionURL.search;}
+      if($("editorialLink")&&discussionItem)$("editorialLink").dataset.articleKey=articleKey(discussionItem);
       $("position").textContent=shown.length?(String(index+1).padStart(2,"0")+" / "+String(shown.length).padStart(2,"0")):"";
       $("prevArticle").disabled=!shown.length||index===0;
       $("nextArticle").disabled=!shown.length||index===shown.length-1;
@@ -425,7 +424,7 @@
     function renderQuiz(item) {
       const id=articleKey(item),active=learningOpen.get(id)||"",quiz=QUIZ_DATA.articles[id];
       const html=ArticleLearning.render({data:LEARNING_DATA,feed,id,active,hasQuiz:Boolean(quiz),quizHTML:quiz?ArticleQuiz.render(id,quiz,quizProgress[id],quizOpen.has(id)):"",expandedRoles:learningExpandedRoles.get(id),timelineExpanded:learningExpandedTimeline.has(id)});
-      const discussionLink='<a class="learning-tool learning-discussion" href="./editorial/?article='+encodeURIComponent(id)+'" aria-label="この記事をDiscussion 6で話す"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Discussion 6</span></a>';
+      const discussionLink='<a class="learning-tool learning-discussion ronkairo-link" href="https://claude.ai/artifact/2nCz1j6AXsWkQggBE4cRTw" target="_blank" rel="noopener" data-article-key="'+escapeHTML(id)+'" aria-label="この記事をRONKAIROで話す"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>RONKAIRO</span></a>';
       return html.replace('</div><div class="learning-pane',discussionLink+'</div><div class="learning-pane');
     }
     function handleQuizAction(event) {
@@ -535,6 +534,8 @@
       button.removeAttribute("data-enlarge");button.setAttribute("aria-label","画像を表示できません");
     },true);
     ["searchInput","categoryGroup","categoryFilter","dateFilter","quizFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",()=>{if(id==="categoryGroup")$("categoryFilter").value="";selectedArticleId="";render();}));
+    // RONKAIROは記事を受け取れないため、記事の題とリンクを写してから開く
+    document.addEventListener("click",event=>{const link=event.target.closest("a.ronkairo-link");if(!link||!navigator.clipboard)return;const item=(feed.articles||[]).find(a=>articleKey(a)===link.dataset.articleKey);if(!item)return;navigator.clipboard.writeText([item.title,item.url||(String(item.reader_markdown||"").match(/\*\*出典\*\*\s*\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/)||[])[1]].filter(Boolean).join("\n")).then(()=>toast("記事の題とリンクを写しました"),()=>{});});
     document.addEventListener("click",event=>{const link=event.target.closest('a[href*="/editorial/"]');if(link&&new URL(link.href,location.href).origin===location.origin){const state=readingState(),card=link.closest('[data-article-id]');if(card)state.articleId=card.dataset.articleId;sessionStorage.setItem("ai-news-reading-state",JSON.stringify(state));}},true);
     document.addEventListener("change",event=>{
       const control=event.target.closest(".reader-size");
