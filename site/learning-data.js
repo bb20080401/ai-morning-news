@@ -3515,6 +3515,71 @@ globalThis.LEARNING_DATA = {
       "team": "価格比較と発注、申請書作成と提出の境界を誤らないよう、AI識別IDに加えて本人が与えた権限スコープと操作記録を取引双方で確認できる設計を進めます。",
       "customer_question": "外部と取引・申請を行うAI連携で、本人が許可した権限の範囲を相手先と事後に証明できますか？",
       "article_sha256": "e8c557a890eb1de67b4b03a886c726c0aa6c431548e3fbc95e5d19cb8c7e837c"
+    },
+    "20270102-morning-1": {
+      "topic": "development",
+      "role": "build",
+      "short_title": "PayPal：協調AIでUI刷新",
+      "stage": "事例報告",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/",
+      "follows": [],
+      "team": "1体のAIに全面書換えを任せず、調査・並列実装・比較検証・データ供給に役割を分けます。先にCIのマージ阻止テストと並存ゲートを組むのが要点です。",
+      "customer_question": "刷新案件でAIを使う前に、新旧の挙動一致を確かめる自動検証ハーネスとルート単位の切り戻し境界を用意できていますか？",
+      "article_sha256": "6657511ffb075e50de5c8d3e18a9ed2be0217574bb84ed86834f9412888bbb58"
+    },
+    "20270102-morning-2": {
+      "topic": "compute",
+      "role": "processor",
+      "short_title": "Grok 5 β：ループ推論",
+      "stage": "β版公開",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://spacexsi.com/news/grok-5",
+      "follows": [],
+      "team": "ループ型推論と独自CUDA基盤で実装タスク単価を抑える一方、難問推論や端末操作では他社最上位が上回る指標もあり工程別の使い分けが要ります。",
+      "customer_question": "開発や分析の各工程で、モデル単価・長文倍率・得意領域の差を踏まえたルーティング基準を持っていますか？",
+      "article_sha256": "b05c7d03b4e47d4b3af304a88ef2fae92fa0d2c9143003e191ff50462f06f846"
+    },
+    "20270102-morning-3": {
+      "topic": "development",
+      "role": "verify",
+      "short_title": "AI開発：3段階リスク承認",
+      "stage": "講演解説",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://www.infoq.com/news/2026/12/AI-work-software-engineer/",
+      "follows": [],
+      "team": "コード生成が潤沢になるとレビュー待ちが詰まります。API境界と受入基準を人間が握り、変更リスクを3段階に分けて承認密度を変えます。",
+      "customer_question": "PRの量ではなく顧客への到達時間と切り戻し実績を見ながら、低リスク自動承認と高リスク必須承認を分けられていますか？",
+      "article_sha256": "7e244c1f4e557dc72c5c445884451393b6ef79298b6d02f8d310beed3dbea707"
+    },
+    "20270102-morning-4": {
+      "topic": "society",
+      "role": "policy",
+      "short_title": "NY RAISE法：72時間報告",
+      "stage": "法規制施行",
+      "source_date": "2027-01-01",
+      "date_kind": "source",
+      "event_key": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101",
+      "follows": [],
+      "team": "米NY州で主要6社への安全枠組公開と72時間報告が発効しました。直接の対象は開発元でも、公開情報と障害通知を自社の調達・切替え手順に繋ぎます。",
+      "customer_question": "採用中のフロンティアAI開発元が重大インシデントを公表した際、代替モデルへ切り替える運用手順がありますか？",
+      "article_sha256": "32376f153f39611fcbad6173bd4e94a01d29c02a6f9e77f73006347f6252d7bb"
+    },
+    "20270102-morning-5": {
+      "topic": "insourcing",
+      "role": "si",
+      "short_title": "AX推進：CoEと3線防衛",
+      "stage": "国内推進論",
+      "source_date": "2027-01-01",
+      "date_kind": "source",
+      "event_key": "https://www.itmedia.co.jp/business/articles/2701/01/news005.html",
+      "follows": [],
+      "team": "情シスは認証や監査基盤に専念し、試行支援やスキル展開は支援型CoEが担います。専用アプリ開発は基幹業務と共通顧客接点に絞ります。",
+      "customer_question": "AI推進を情シスへ丸投げせず、CoEによる現場支援と汎用ツール＋スキル化優先の審査基準を持てていますか？",
+      "article_sha256": "7aac5b26f3594b1ff05562b007faec85ae2496e8c283663bb7f92d010196aa32"
     }
   }
 };
