@@ -42,13 +42,22 @@ def main() -> int:
 
         # Local images are guaranteed for all migrated/new articles >= 2026-11-22
         if pub >= "2026-11-22":
+            min_bytes = 15_000 if pub >= "2027-01-01" else 10_000
             img_url = str(a.get("infographic_url", "")).split("?", 1)[0]
             if img_url.startswith("./"):
                 img_path = SITE / img_url[2:]
-                if not img_path.is_file() or img_path.stat().st_size < 10_000:
-                    errors.append(f"{aid}: missing or tiny image {img_path}")
+                if not img_path.is_file() or img_path.stat().st_size < min_bytes:
+                    errors.append(f"{aid}: missing or tiny image (<{min_bytes}B) {img_path}")
             else:
                 errors.append(f"{aid}: unexpected infographic_url {img_url}")
+
+            status = str(a.get("infographic_status") or "")
+            if pub >= "2027-01-01":
+                if status not in ("ai_generated", "ai_sheet_composited"):
+                    errors.append(
+                        f"{aid}: disallowed infographic_status '{status}' "
+                        "(must be 'ai_generated' or 'ai_sheet_composited'; fallback images are prohibited)"
+                    )
 
         md = a.get("reader_markdown", "")
         if pub >= "2026-12-05":

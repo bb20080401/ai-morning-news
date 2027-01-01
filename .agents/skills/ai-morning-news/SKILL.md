@@ -7,20 +7,21 @@ description: Generate daily AI morning news articles and rich 16:9 Japanese visu
 
 This skill executes the end-to-end daily AI Morning News generation inside an Antigravity Remote Agent (cloud, zero extra API cost within Google AI Pro/Ultra baseline quota).
 
-## Delivery Continuity Policy（原則として配信を止めない）
+## Delivery Continuity Policy & Quality Floor（低品質フォールバック禁止・1日1クレジット厳守）
 
-本配信は**公開情報をもとに限定された読者向けに AI ニュースを整理・要約するもの**であり、クリティカルな停止条件は原則として発生しない。
+本配信は**公開情報をもとに限定された読者向けに AI ニュースを整理・要約するもの**である。
 
-**いかなる非クリティカルエラー（画像未生成・5時間枠上限・品質や文字数逸脱・一次ソース取得失敗・スクリプトや検証エラー等）を理由にも配信を止めてはならない。** 問題が発生した場合は、再実行・代替回避・データまたはスクリプトの修正を行って必ず当日分の `commit` & `push` まで完遂すること：
-- **見た目・インフォグラフィックの問題**（未生成、生成ツールエラー、文字崩れ、無料枠上限 HTTP 429 等）→ 再生成リトライ、または Python/Pillow で文字ラベル部分をパッチ修正する。ツール障害やクォータ上限等で AI 画像が生成できない場合でも配信を止めず、`apply_daily_update.py --generate-fallback-images` で代替画像を生成して当日配信を完遂し、実行記録に残す（枠リセット後に AI 生成へ戻す）。
+- **原則禁止：低品質フォールバック画像（Pillow の青枠テキストカード）**：`--generate-fallback-images` は通常運用で**使用禁止**とする（`apply_daily_update.py` は `--allow-emergency-fallback` を併用しない限り拒否し、`check_site.py` も `2027-01-01` 以降は `fallback_generated` をエラーとして落とす）。
+- **1日5記事＝AI画像生成 1クレジット（`generate_image` 1回のみ）厳守**：5記事を個別に生成してクォータを枯渇させないこと。必ず **「2×3・文字ゼロ（Zero-Text）の純アートコンタクトシート 1枚」** を `generate_image` 1回だけ呼び出して生成し、常設スクリプト `scripts/compose_daily_sheet.py`（Pillow スライス + Chromium 高精細ガラスモーフィズム合成）で5枚の `1376x768` WebP インフォグラフィックを仕上げる。文字・数値・見出し・レイアウトの修正は**0クレジット**で `infographic_brief` を直して再合成する（`generate_image` の再呼出しはしない）。
 - **記事の品質・形式問題**（文字数逸脱、見出し不足、検証エラー、一次ソース取得失敗等）→ 記事のリライト・別候補への差し替え・Web 検索での本文補完を行って基準を満たし、続行する。
-- **スクリプト・検証ツールのエラー**（`apply_daily_update.py` や `check_site.py` の失敗）→ エラー内容を確認し、データまたはスクリプト自体を修正して再実行し、必ず配信を完了する。
+- **スクリプト・検証ツールのエラー**（`compose_daily_sheet.py`、`apply_daily_update.py`、`check_site.py` の失敗）→ エラー内容を確認し、データまたはスクリプト自体を修正して再実行する。
+- **クォータ上限等で1枚のシートすら生成できない場合**：低品質な Pillow カードを黙って公開せず、記事・quiz2・learning・editorial データの準備まで完了したうえで、エラー内容と回復予定時刻をユーザーへ明確に報告する。
 
 ## Unattended Automation Command Rules（無人自動実行のコマンド規約）
 
 - リポジトリ直下（ローカル Windows は `c:\Tame\AI\apps\ai-morning-news`、クラウド Remote Agent はワークスペースルート）で直接作業し、他ドライブの探索を行わない。
-- **コマンドを連結しない**：`;`、`&&`、`||`、`if ($?)`、`Set-Location ...; ...` などの連結表現は自動権限照合（prefix matching）を壊すため禁止。各コマンドを 1 バイナリずつ単独で実行する（例：`py -3 scripts/prepare_daily_candidates.py ...`、`py -3 scripts/apply_daily_update.py --input-dir ...`、`py -3 scripts/check_site.py`、`git add site/`、`git commit -m "..."`、`git push origin main`）。
-- 毎日の `site/` 一括反映にはアドホックな一時スクリプトではなく、リポジトリ常設の `scripts/apply_daily_update.py` を使用する。
+- **コマンドを連結しない**：`;`、`&&`、`||`、`if ($?)`、`Set-Location ...; ...` などの連結表現は自動権限照合（prefix matching）を壊すため禁止。各コマンドを 1 バイナリずつ単独で実行する（例：`python3 scripts/prepare_daily_candidates.py ...`、`python3 scripts/compose_daily_sheet.py ...`、`python3 scripts/apply_daily_update.py --input-dir ...`、`python3 scripts/check_site.py`、`git add site/`、`git commit -m "..."`、`git push origin main`）。
+- 毎日の `site/` 一括反映にはアドホックな一時スクリプトではなく、リポジトリ常設の `scripts/compose_daily_sheet.py` と `scripts/apply_daily_update.py` を使用する。
 
 ## Reader Interest Profile & Editorial Selection Rules（読者の関心領域と選定基準）
 
@@ -45,13 +46,15 @@ This skill executes the end-to-end daily AI Morning News generation inside an An
 
 ## Core Non-Negotiable Rules
 
-1. **Real AI-Generated Editorial Artwork ONLY (`image-generator` required — NO flat 2D PowerPoint slides)**:
-   - **NEVER** generate code-drawn 3-box cards, Pillow text boxes, HTML/CSS slide templates, **OR flat 2D vector PowerPoint-style diagrams** (plain white/gray solid backgrounds, thin 1px outline boxes, generic monochrome line-art icons, numbered bullet-list cards).
-   - Every article **MUST** have a unique, 16:9 horizontal rich editorial infographic generated via the `image-generator` subagent, matching the visual craft, spatial depth, lighting, and storytelling density of the **4 mandatory gold-standard reference images** stored in `.agents/skills/ai-morning-news/references/`:
-     - `ref-1-3d-glass-infra.jpg`: **3D Glass Infrastructure** (isometric translucent hub, glowing optical conduits, frosted cards, sunlit glass atrium, dark bottom stat pills)
-     - `ref-2-photo-field-overlay.jpg`: **Photorealistic Scene + Step Overlay** (vivid full-bleed real-world editorial photo, crisp overlaid flow, bold bottom summary banner)
-     - `ref-3-cinematic-lab-3d.jpg`: **Cinematic 3D Lab / Hero Object** (dramatic lighting & atmosphere, luminous foreground centerpiece, high-contrast hero metric ribbon + red caveat pill)
-     - `ref-4-3d-architectural-story.jpg`: **3D Architectural Narrative** (sunlit glass interior, 3D protagonist/metaphor vs translucent 3D shield/gate, bottom-right framed visual card)
+1. **1 Credit / Day — Zero-Text AI Artwork Sheet + Chromium Glassmorphism Compositing**:
+   - **NEVER** burn 5–10 image credits by calling `generate_image` once per article or retrying text typos.
+   - **NEVER** publish plain flat 2D PowerPoint slides or Pillow fallback text cards (`fallback_generated`).
+   - Call `generate_image` **ONCE ONLY** per daily run (`AspectRatio: "4:3"`, strict `2x3` grid = 2 columns × 3 rows with thin solid `#000000` divider lines) to create **5 unique, ZERO-TEXT pure 3D / photorealistic editorial hero backgrounds** (Cells 1–5) + 1 clean unused filler cell (Cell 6), referencing the visual craft, depth, and lighting of `.agents/skills/ai-morning-news/references/`:
+     - `ref-1-3d-glass-infra.jpg`: **3D Glass Infrastructure** (`glass-infra` / `glass-infra-warm`)
+     - `ref-2-photo-field-overlay.jpg`: **Photorealistic Scene + Step Overlay** (`photo-overlay`)
+     - `ref-3-cinematic-lab-3d.jpg`: **Cinematic 3D Lab / Hero Object** (`cinematic-lab`)
+     - `ref-4-3d-architectural-story.jpg`: **3D Architectural Narrative** (`architectural-story`)
+   - Then run `scripts/compose_daily_sheet.py` to slice, upscale (`LANCZOS` + gentle `UnsharpMask`) to `1376x768`, and composite razor-sharp `Noto Sans CJK JP` frosted glassmorphism overlays with zero garbled kanji and `infographic_status: "ai_sheet_composited"`.
 2. **Exclude Error / Unverified Pages**:
    - Never write an article from a Cloudflare `Error 520`, `403`, paywall stub, or unresolved `news.google.com` redirect. Skip to another candidate with verified body text.
 3. **Fact Integrity**:
@@ -66,9 +69,9 @@ py -3 scripts/prepare_daily_candidates.py --site-dir site --output daily_candida
 ```
 Read `daily_candidates.json`. Pick **5 independent, high-value news events** (including at least 2 AI engineering/agent architecture items) that:
 - Do NOT duplicate `recent_published_titles`
-- Have `fetched.valid == true` (if you want a candidate that wasn't in the initial 18, fetch its real page or verify body facts via web search first; never halt delivery if a single source fails — pick the next verified candidate).
+- Have `fetched.valid == true` (if you want a candidate that wasn't in the initial 18, fetch its real page or verify body facts via web search first; if RSS collection fails in a restricted cloud VM, use web search + browse tools to verify real primary sources).
 
-### Step 2: Write Articles (`reader_markdown`)
+### Step 2: Write Articles (`reader_markdown`) & Structured `infographic_brief`
 For each of the 5 selected news items (`YYYYMMDD-morning-1` .. `5`), write `reader_markdown` (800–1,400 Japanese chars) with these exact bold section headers:
 - `**記事概要**`
 - `**出典**` (`[媒体名（YYYY-MM-DD）](実記事URL)`)
@@ -77,30 +80,45 @@ For each of the 5 selected news items (`YYYYMMDD-morning-1` .. `5`), write `read
 - `**SI/AI業務との関わり**`（実務の判断基準2つ以上＋具体的設計アクション）
 - `**出典**`
 
-### Step 3: Design & Generate 16:9 Infographics via `image-generator`
-Assign each of the 5 daily articles one of the **4 mandatory gold-standard visual archetypes** in `.agents/skills/ai-morning-news/references/` (vary archetypes across the 5 articles so the daily feed never looks like one sterile repeated template):
+In each article's `infographic_brief`, provide crisp, accurate fields consumed by `scripts/compose_daily_sheet.py`:
+- `headline`: action-oriented Japanese verb phrase explaining *what changes* (18–30 chars recommended)
+- `sublabel`: status/certainty pill text + short date (e.g. `国内調査・権限統制 1/1`)
+- `subject`: concise 1-line subheadline
+- `takeaway`: crisp bottom-banner / card summary
+- `key_numbers`: 3 concise `項目名：数値・要点` strings (verified facts only)
+- `caveat` (optional): boundary/disclaimer text for `cinematic-lab`
+- `archetype` (optional): `glass-infra` | `architectural-story` | `photo-overlay` | `cinematic-lab` | `glass-infra-warm` (defaults cycle across all 5 in order)
+
+### Step 3: Generate ONE Zero-Text 2×3 AI Artwork Sheet (STRICTLY 1 `generate_image` Call)
+Call `generate_image` **EXACTLY ONCE** for the entire day (`AspectRatio: "4:3"`), passing these 3 style references in `ImagePaths`:
 - `.agents/skills/ai-morning-news/references/ref-1-3d-glass-infra.jpg`
-- `.agents/skills/ai-morning-news/references/ref-2-photo-field-overlay.jpg`
 - `.agents/skills/ai-morning-news/references/ref-3-cinematic-lab-3d.jpg`
 - `.agents/skills/ai-morning-news/references/ref-4-3d-architectural-story.jpg`
 
-**CRITICAL**: Instruct every `image-generator` subagent (you can launch 5 in parallel) to **FIRST inspect its assigned reference image(s) via `read_file`**, pass it as style reference if supported, and call `generate_image` **ONCE only** per invocation (no internal multi-pass edit/retry loop).
+*(Note: Never pass text-heavy prompts or ask the AI to draw Japanese text inside the grid — that guarantees 0% kanji garbling and 0 retries.)*
 
-Each brief to `image-generator` MUST specify:
-1. **Explicit Bans**: NO flat 2D vector PowerPoint slides, NO plain white/solid backgrounds, NO thin 1px outline rectangles, NO monochrome line-art icons, NO bullet-list text boxes.
-2. **Atmosphere, Spatial Depth & Lighting**: Real 3D isometric / photorealistic / frosted glassmorphism / sunlit architectural or cinematic lab backdrop matching the assigned `ref-1..4` image.
-3. **Action-oriented Japanese Headline** at the top (verb phrase explaining *what changes*, not a generic noun label) + crisp subheadline.
-4. **Top-right Status/Certainty Badge** (warm frosted-glass pill, e.g., `公式発表・一般提供`, `共同声明・移行計画`, `調査報告・実証段階`, `公式警告・法的争点`).
-5. **Concrete Hero Protagonist & Glowing Causal Flow**: Physical 3D devices, translucent glass gates, luminous optical conduits, characters/scenes, and frosted-glass cards.
-6. **High-Contrast Bottom Metric Ribbon / Caveat Pill**: Exact verified numbers, dates, or `対象 / 非対応` conditions readable at `390px` smartphone width.
+**Prompt Blueprint (adapt Panel 1–5 scenes to the 5 selected articles):**
+```text
+Create a strict 2 columns x 3 rows contact sheet grid (6 equal landscape panels) separated ONLY by thin crisp solid #000000 black horizontal and vertical divider lines (no outer margins, no rounded frames, no drop shadows). ABSOLUTELY ZERO TEXT, NO letters, NO numbers, NO Japanese characters, NO English words, NO labels, NO icons with text, NO watermarks, NO speech bubbles, NO UI text anywhere in any panel. Pure visual 3D/photorealistic editorial artwork matching the craft, lighting, and spatial depth of the reference images. Leave generous clean breathing room along the top 20% and bottom 18% of every panel for later typography overlay.
+- Top-Left (Panel 1, glass-infra style): [Isometric 3D translucent frosted-glass hub, glowing cyan/emerald optical conduits in sunlit glass atrium, representing Article 1]
+- Top-Right (Panel 2, architectural-story style): [Sunlit modern glass architectural interior, 3D robot/human metaphor and glowing translucent security gate, representing Article 2]
+- Middle-Left (Panel 3, photo-overlay style): [Vivid full-bleed photorealistic real-world editorial scene with main subject framed on the left 40% and soft bokeh depth on the right 60%, representing Article 3]
+- Middle-Right (Panel 4, cinematic-lab style): [Dramatic cinematic 3D research lab, luminous violet/indigo glowing hero centerpiece in left foreground, atmospheric lighting, representing Article 4]
+- Bottom-Left (Panel 5, glass-infra-warm style): [Warm sunlit ivory, navy, and gold isometric 3D glass institutional/enterprise hub with glowing amber conduits, representing Article 5]
+- Bottom-Right (Panel 6, unused filler): Clean solid matte dark navy #0b1424 gradient panel with nothing inside.
+```
 
-### Step 4: High-Resolution Visual Craft Gate & WebP Conversion
-For every generated image:
-1. View the generated image with `read_file(ImageOptions={"MediaResolution": "high"})` and compare it directly against `.agents/skills/ai-morning-news/references/ref-1..4-*.jpg`:
-   - **Visual Craft Check**: Reject and regenerate (up to 1 retry per article with stronger 3D/photo direction) if the output looks like a flat 2D white-background PowerPoint diagram, thin outline boxes, or sterile clipart instead of matching `ref-1..4`.
-   - **Japanese Typography Check**: Check every Japanese character for garbled kanji/katakana, typos, and readability at `390px` width.
-2. If only minor 1–2 character artifacts exist inside a clean solid/glass badge, cleanly patch just that label strip locally with Python/Pillow using a bold CJK font and re-verify the cropped repair via `read_file`. If major text garbling occurs, regenerate that image (up to 1 retry; per the Delivery Continuity Policy, never abort the whole daily delivery).
-3. Convert the approved image to `1376x768` RGB WebP (`quality=88`) at `site/images/<article_id>.webp` atomically (`.tmp.webp` -> `os.replace`). Append `?v=<YYYYMMDD>` (or `?v=<YYYYMMDD>r2` on same-day regeneration) to `infographic_url` in `latest.json` and bump `CACHE` in `service-worker.js`.
+### Step 4: Slice, Composite (`0` Credits) & Visually Inspect All 5 WebP Images
+1. Run the deterministic slicer + Chromium glassmorphism compositor (Windows: `py -3`, Linux/cloud: `python3`):
+   ```bash
+   python3 scripts/compose_daily_sheet.py --sheet <generated_sheet_path> --articles <draft_dir>/today_articles.json --site-dir site --grid 2x3 --version <YYYYMMDD> --update-articles-json
+   ```
+   *(If you later need to regenerate only 1–4 missing images on a single `2x2` sheet, pass `--grid 2x2 --article-ids id1,id2,id3 --version <YYYYMMDD>r2`.)*
+2. Inspect all 5 generated `site/images/<article_id>.webp` images at high resolution with `view_file` / `read_file`:
+   - Check that **zero black divider lines or neighbor-panel bleed** remain on any edge.
+   - Check that the 3D/photorealistic artwork shines clearly through the frosted glassmorphism overlays with crisp contrast, readable at `390px` smartphone width.
+   - Check Japanese wrapping, line breaks, and accuracy of every number/fact.
+3. If ANY headline, number, card wording, or archetype choice needs refinement, edit `infographic_brief` in `<draft_dir>/today_articles.json` and re-run `scripts/compose_daily_sheet.py` (**0 extra AI credits!**).
 
 ### Step 5: Generate `quiz2`, `learning` & `Discussion 6` Opening Data
 For all 5 new articles, keeping existing entries intact:
@@ -108,13 +126,18 @@ For all 5 new articles, keeping existing entries intact:
 2. **`site/learning-data.js`**: Classify each article into one of the 8 existing `topics` and valid `roles`, adding `short_title`, `stage`, `source_date`, `date_kind`, `event_key`, and `follows` (`[]` unless directly following an earlier reported event).
 3. **`site/feeds/editorial-openings.json`**: Pre-generate 6 opening impressions per article in exact order (`synline`, `varen`, `reflow`, `sivarc`, `carvia`, `polara`) matching `site/editorial/VOICE_SPEC.md` (plain Japanese, Sivarc/Polara natural veteran speech, others soft polite speech, Reflow `🔎`/`📎` and Carvia `🌱`/`✨` never at start of sentence, `link` strictly from article source URLs or `null`).
 
-### Step 6: Atomic Feed Update, Integrity Check & Git Push
-1. Write the 4 daily draft JSON files (`today_articles.json`, `quiz_entries.json`, `learning_entries.json`, `openings_entries.json`) into a working directory (e.g., scratch dir), then run the repo updater (Windows: `py -3`, Linux/cloud: `python3`):
-   - `py -3 scripts/apply_daily_update.py --input-dir <draft_dir>`
-   - (If an AI infographic could not be generated after retries due to tool outage, pass `--generate-fallback-images` so delivery still completes.)
-   - This atomically updates `site/feeds/latest.json` (idempotent by `publishedAt == run_date`, keeping up to 250 articles), `site/quiz-data.js`, `site/learning-data.js`, `site/feeds/editorial-openings.json`, `site/index.html` (`SAMPLE`, preload `<link>`, `data-build-hash`), and `site/service-worker.js` (`CACHE` version bump).
-2. Run `py -3 scripts/check_site.py` and verify exit code 0 (if any non-critical integrity error appears, fix the data or script and re-run until exit code 0).
-3. Stage, commit, and push `site/` as **separate single commands** (never chained) so `deploy-pages.yml` publishes to GitHub Pages:
+### Step 6: Atomic Feed Update, Integrity Check & Git Push / PR
+1. Write the 4 daily draft JSON files (`today_articles.json`, `quiz_entries.json`, `learning_entries.json`, `openings_entries.json`) into a scratch directory, ensure `compose_daily_sheet.py` already wrote all 5 `site/images/<id>.webp` with `infographic_status: "ai_sheet_composited"`, then run:
+   - `python3 scripts/apply_daily_update.py --input-dir <draft_dir>`
+   - *(On same-day image replacement, add `--cache-suffix r2` so `service-worker.js` `CACHE` bumps cleanly.)*
+   - *(Do NOT pass `--generate-fallback-images` / `--allow-emergency-fallback` in normal runs — `apply_daily_update.py` enforces `>= 15KB` real AI-backed WebPs.)*
+2. Run `python3 scripts/check_site.py` and verify exit code `0`.
+3. Stage and commit `site/` as **separate single commands** (never chained):
    - `git add site/`
    - `git commit -m "chore: publish YYYY-MM-DD AI morning news"`
    - `git push origin main`
+4. **Remote Agent `HTTP 403` Push Fallback**: If direct `git push origin main` is blocked by sandbox policy (`HTTP 403`), do NOT ask the user to run `git push` on their local PC (the commit only exists inside the cloud VM). Instead run as separate commands:
+   - `git checkout -b publish/YYYY-MM-DD`
+   - `git push -u origin publish/YYYY-MM-DD`
+   - `gh pr create --base main --head publish/YYYY-MM-DD --title "chore: publish YYYY-MM-DD AI morning news" --body "..."`
+   (and surface the PR URL so the user can merge on GitHub to trigger `deploy-pages.yml`).
