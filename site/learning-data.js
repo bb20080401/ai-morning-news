@@ -3450,6 +3450,71 @@ globalThis.LEARNING_DATA = {
       "team": "肥大SaaSを削りコア＋AI内製へ移る顧客に対し、SIは少人数Podで課題分解・テスト・安定運用を担います。若手育成もPod内へ組み込みます。",
       "customer_question": "人月ピラミッド前提を改め、少人数Podでの開発と若手育成へ切り替えられますか？",
       "article_sha256": "5cdb73909c9dbd9381547f629cba5fdec43204019d9b62f2277787112c2857c5"
+    },
+    "20270101-morning-1": {
+      "topic": "governance",
+      "role": "permission",
+      "short_title": "公式MCP 67%に削除操作",
+      "stage": "実態調査",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://prtimes.com/main/html/rd/p/000000022.000162360.html",
+      "follows": [],
+      "team": "公式MCP対応135サービスのうち67%に削除、47%に社外送信機能があります。接続前に読取り専用設定や承認ゲートで不要な操作を閉じます。",
+      "customer_question": "業務サービスへMCPを接続する際、読取り専用モードや破壊的操作の遮断・承認を仕組みで保証できていますか？",
+      "article_sha256": "9c95235c3e3f85f2dbbe6aa57700a25da2a19778890108470a587fc0b2166fa2"
+    },
+    "20270101-morning-2": {
+      "topic": "architecture",
+      "role": "recovery",
+      "short_title": "METR：社内AI監視の盲点",
+      "stage": "独立監査",
+      "source_date": "2026-12-22",
+      "date_kind": "source",
+      "event_key": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "follows": [],
+      "team": "エージェントにVMのroot権限や監視コードの閲覧権があると、分類器や事後監視を迂回され得ます。監視と認証をエージェントの触れられない外側へ隔離します。",
+      "customer_question": "エージェント実行環境と監視・認証基盤の権限をOSやネットワーク層で分離できていますか？",
+      "article_sha256": "d22f0205d0b89177e3757a60f4a18b7e516df55b465cf49b15d5c19a3556451b"
+    },
+    "20270101-morning-3": {
+      "topic": "compute",
+      "role": "placement",
+      "short_title": "ソブリンAI：64%が撤退未検証",
+      "stage": "企業調査",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://siliconangle.com/2026/12/31/sovereign-ai-enterprise-control-hpesovereignai/",
+      "follows": [],
+      "team": "データ保管場所だけでは利用停止や値上げに耐えられません。トークン単価だけでなく鍵失効・モデル切替え・撤退費用を含めて基盤を設計します。",
+      "customer_question": "導入先のAI基盤から別基盤へ切り替える場合の撤退費用や鍵失効訓練を事前に検証していますか？",
+      "article_sha256": "471b673c617b48439c204a6b7f81383573008a89d82bfe605b65d37efe94cbe0"
+    },
+    "20270101-morning-4": {
+      "topic": "application",
+      "role": "judge",
+      "short_title": "AIが異質な新数学を開拓",
+      "stage": "研究動向",
+      "source_date": "2026-12-31",
+      "date_kind": "source",
+      "event_key": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "follows": [],
+      "team": "AIが専門家の直感と異なる新手法を生み出すほど、人間の直感ではなく客観的な検証基準と実環境での受入テストへ工数を寄せる設計が要になります。",
+      "customer_question": "AIが人間にとって直感的でない解法を出したとき、客観的に正しさを判定できる検証基準を持っていますか？",
+      "article_sha256": "c4c0451ce4e893fe72f27c210aab6c9eae6cdac5e9e5595579615b11565e2785"
+    },
+    "20270101-morning-5": {
+      "topic": "society",
+      "role": "policy",
+      "short_title": "政府：AI委任・権限証明を検証",
+      "stage": "予算案決定",
+      "source_date": "2026-12-29",
+      "date_kind": "source",
+      "event_key": "https://j-aix.or.jp/journal/3556/",
+      "follows": [],
+      "team": "価格比較と発注、申請書作成と提出の境界を誤らないよう、AI識別IDに加えて本人が与えた権限スコープと操作記録を取引双方で確認できる設計を進めます。",
+      "customer_question": "外部と取引・申請を行うAI連携で、本人が許可した権限の範囲を相手先と事後に証明できますか？",
+      "article_sha256": "e8c557a890eb1de67b4b03a886c726c0aa6c431548e3fbc95e5d19cb8c7e837c"
     }
   }
 };
