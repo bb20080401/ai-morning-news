@@ -85,27 +85,33 @@ def generate_fallback_webp(dest: Path, article: dict) -> None:
     draw.rounded_rectangle([88, 92, 520, 146], radius=12, fill=(38, 128, 212))
     draw.text((108, 104), str(article.get("category") or "AI News")[:24], fill=(255, 255, 255), font=font_badge)
 
-    draw.rounded_rectangle([width - 460, 92, width - 88, 146], radius=12, fill=(44, 66, 104), outline=(110, 160, 224), width=2)
-    draw.text((width - 440, 104), sublabel[:18], fill=(224, 238, 255), font=font_badge)
+    sub_text = sublabel[:24]
+    try:
+        sub_bbox = draw.textbbox((0, 0), sub_text, font=font_badge)
+        sub_w = max(240, min(520, (sub_bbox[2] - sub_bbox[0]) + 44))
+    except Exception:
+        sub_w = 372
+    draw.rounded_rectangle([width - 88 - sub_w, 92, width - 88, 146], radius=12, fill=(44, 66, 104), outline=(110, 160, 224), width=2)
+    draw.text((width - 88 - sub_w + 22, 104), sub_text, fill=(224, 238, 255), font=font_badge)
 
     y = 184
-    for line in textwrap.wrap(headline, width=26)[:3]:
+    for line in textwrap.wrap(headline, width=22, break_long_words=False)[:3]:
         draw.text((88, y), line, fill=(255, 255, 255), font=font_title)
-        y += 62
+        y += 64
 
-    y = max(y + 24, 380)
+    y = max(y + 24, 388)
     bullets = [str(item) for item in key_numbers[:3]]
     if not bullets and takeaway:
-        bullets = textwrap.wrap(takeaway, width=38)[:3]
+        bullets = textwrap.wrap(takeaway, width=36, break_long_words=False)[:3]
     for item in bullets:
-        wrapped = textwrap.wrap(f"• {item}", width=40)[:2]
+        wrapped = textwrap.wrap(f"• {item}", width=36, break_long_words=False)[:2]
         for line in wrapped:
             draw.text((96, y), line, fill=(208, 224, 245), font=font_body)
             y += 42
-        y += 8
+        y += 10
 
-    footer = f"{article.get('edition', '')}  |  {article.get('source', '')}  |  Emergency fallback visual"
-    draw.text((88, height - 110), footer.strip(), fill=(148, 174, 208), font=font_meta)
+    footer = "  |  ".join(p for p in (str(article.get("edition") or "").strip(), str(article.get("source") or "").strip()) if p)
+    draw.text((88, height - 110), footer, fill=(148, 174, 208), font=font_meta)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp.webp")
@@ -117,9 +123,10 @@ def replace_sample_in_index(idx_html: str, today: dict, run_date_compact: str) -
     new_articles = today["articles"]
     build_hash = sha256_hex(json.dumps(today, ensure_ascii=False))[:16]
     idx_html = re.sub(r'data-build-hash="[0-9a-f]+"', f'data-build-hash="{build_hash}"', idx_html, count=1)
+    preload_href = str(new_articles[0].get("infographic_url") or f"./images/{new_articles[0]['id']}.webp?v={run_date_compact}")
     idx_html = re.sub(
         r'<link rel="preload" as="image" href="\./images/[^"]+" fetchpriority="high">',
-        f'<link rel="preload" as="image" href="./images/{new_articles[0]["id"]}.webp?v={run_date_compact}" fetchpriority="high">',
+        f'<link rel="preload" as="image" href="{preload_href}" fetchpriority="high">',
         idx_html,
         count=1,
     )
@@ -166,7 +173,17 @@ def main() -> int:
     parser.add_argument(
         "--generate-fallback-images",
         action="store_true",
-        help="Generate clean 1376x768 emergency fallback WebP images for any article whose infographic is missing or tiny",
+        help="Generate 1376x768 emergency fallback WebP images (requires --allow-emergency-fallback)",
+    )
+    parser.add_argument(
+        "--allow-emergency-fallback",
+        action="store_true",
+        help="Explicitly permit low-quality fallback_generated infographics (prohibited in principle)",
+    )
+    parser.add_argument(
+        "--cache-suffix",
+        default="",
+        help="Optional suffix appended to service-worker CACHE date (e.g. r2)",
     )
     args = parser.parse_args()
 
@@ -187,23 +204,45 @@ def main() -> int:
 
     sha_map = {a["id"]: sha256_hex(a["reader_markdown"]) for a in new_articles}
 
-    # Soft non-blocking quality checks (warn only; never halt delivery)
+    # Soft length warnings + hard infographic quality gate
+    min_img_bytes = 15_000
+    allow_fb = bool(args.generate_fallback_images and args.allow_emergency_fallback)
+    img_errors: list[str] = []
     for a in new_articles:
         aid = a["id"]
         ln = len(a.get("reader_markdown", ""))
         if not (800 <= ln <= 1400):
             print(f"WARNING: {aid} reader_markdown length is {ln} (target 800..1400); continuing delivery.", file=sys.stderr)
 
+        status = str(a.get("infographic_status") or "")
+        if status == "fallback_generated" and not allow_fb:
+            img_errors.append(
+                f"{aid}: infographic_status is 'fallback_generated' (prohibited). "
+                "Generate the 1-credit 2x3 AI contact sheet and run scripts/compose_daily_sheet.py."
+            )
+            continue
+
         img_url = str(a.get("infographic_url", "")).split("?", 1)[0]
         if img_url.startswith("./"):
             img_path = site_dir / img_url[2:]
-            if not img_path.is_file() or img_path.stat().st_size < 10_000:
-                if args.generate_fallback_images:
+            if not img_path.is_file() or img_path.stat().st_size < min_img_bytes:
+                if allow_fb:
                     print(f"WARNING: {aid} infographic missing/tiny; generating emergency fallback at {img_path}.", file=sys.stderr)
                     generate_fallback_webp(img_path, a)
                     a["infographic_status"] = "fallback_generated"
                 else:
-                    print(f"WARNING: {aid} infographic missing or tiny at {img_path}.", file=sys.stderr)
+                    img_errors.append(
+                        f"{aid}: infographic missing or tiny (<{min_img_bytes}B) at {img_path}. "
+                        "Generate the 1-credit 2x3 AI contact sheet and run scripts/compose_daily_sheet.py "
+                        "(do NOT use fallback cards)."
+                    )
+        else:
+            img_errors.append(f"{aid}: unexpected infographic_url '{img_url}'.")
+
+    if img_errors:
+        for msg in img_errors:
+            print("ERROR:", msg, file=sys.stderr)
+        return 1
 
     # 1. Update site/feeds/latest.json
     latest_path = site_dir / "feeds" / "latest.json"
@@ -260,9 +299,10 @@ def main() -> int:
     # 6. Update site/service-worker.js
     sw_path = site_dir / "service-worker.js"
     sw_text = sw_path.read_text(encoding="utf-8")
+    cache_tag = f"{run_date_compact}{args.cache_suffix}"
     sw_text = re.sub(
         r'const CACHE = "ai-news-gemini-[^"]+";',
-        f'const CACHE = "ai-news-gemini-{run_date_compact}";',
+        f'const CACHE = "ai-news-gemini-{cache_tag}";',
         sw_text,
         count=1,
     )
